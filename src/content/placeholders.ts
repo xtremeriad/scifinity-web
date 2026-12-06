@@ -130,6 +130,7 @@ export interface OwnerPlaceholders {
   // 11. Images & Brand Assets
   assets: {
     logoPath: string;
+    logoDarkPath: string;
     founderPortraitPath: string;
     founderSignaturePath: string;
     classroomPhotoUttaraPath?: string;
@@ -179,9 +180,9 @@ export const SCIFINITY_OWNER_DATA: OwnerPlaceholders = {
     uttaraDays: 'Saturday – Monday – Wednesday',
     patuatuliDays: 'Sunday – Tuesday – Thursday',
     dawnTiming: '7:00 AM–8:30 AM',
-    zenithTiming: '8:30 AM–10:00 AM',
-    primeTiming: '4:00 PM–5:30 PM',
-    vesperTiming: '5:30 PM–7:00 PM',
+    zenithTiming: '8:45 AM–10:15 AM',
+    primeTiming: '3:30 PM–5:00 PM',
+    vesperTiming: '5:15 PM–6:45 PM',
     intakeStatus: '[UPCOMING INTAKE DATES NOT YET PROVIDED]',
     isScheduleConfirmed: true
   },
@@ -192,8 +193,8 @@ export const SCIFINITY_OWNER_DATA: OwnerPlaceholders = {
     degree: 'BSc in Electrical and Electronic Engineering (EEE), Islamic University of Technology (IUT)',
     mentoringSpan: 'Connected to student mentorship since 2014 (approx. 12 years)',
     approvedStatement: '‘Success is easy to gain, but difficult to hold on to. What truly matters is not reaching the top, but having the discipline, integrity, and dedication to remain there.’',
-    portraitImagePath: '/assets/founder.png',
-    signatureImagePath: '/assets/founder-signature.png',
+    portraitImagePath: '/assets/founder-web.jpg',
+    signatureImagePath: '/assets/founder-signature-transparent-candidate-v2.png',
     isPhotoProvided: true
   },
 
@@ -247,8 +248,9 @@ export const SCIFINITY_OWNER_DATA: OwnerPlaceholders = {
 
   // 11. Images & Brand Assets (Verified Supplied Files)
   assets: {
-    logoPath: '/assets/scifinity-logo.png',
-    founderPortraitPath: '/assets/founder.png',
+    logoPath: '/assets/scifinity-logo-web.webp',
+    logoDarkPath: '/assets/scifinity-logo-dark-web.webp',
+    founderPortraitPath: '/assets/founder-web.jpg',
     founderSignaturePath: '/assets/founder-signature.png',
     classroomPhotoUttaraPath: undefined,
     classroomPhotoPatuatuliPath: undefined,

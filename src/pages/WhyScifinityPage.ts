@@ -6,9 +6,11 @@
    ========================================================================== */
 
 import { WHY_SCIFINITY_CONTENT } from '../content/en/why-scifinity.ts';
+import { SCIFINITY_OWNER_DATA } from '../content/placeholders.ts';
 
 export function renderWhyScifinityPage(): string {
   const c = WHY_SCIFINITY_CONTENT;
+  const signatureUrl = SCIFINITY_OWNER_DATA.founder.signatureImagePath;
 
   return `
     <main id="main-content">
@@ -36,7 +38,7 @@ export function renderWhyScifinityPage(): string {
               ${c.beginning.paragraphs.map(p => `<p class="mb-4 text-body" style="font-size: 17.5px; line-height: 1.75; color: var(--color-ink);">${p}</p>`).join('')}
               <div class="mt-6 pt-4 flex items-center justify-between flex-wrap gap-3" style="border-top: 1px solid var(--color-border);">
                 <span class="text-small" style="font-weight: 700; color: var(--color-navy);">Rashed-Uz-Zaman Noor &bull; Founder & Mentor</span>
-                <img src="/assets/founder-signature.png" alt="Signature of Rashed-Uz-Zaman Noor" style="height: 38px; width: auto; object-fit: contain;" />
+                <img src="${signatureUrl}" alt="Signature of Rashed-Uz-Zaman Noor" style="height: 38px; width: auto; object-fit: contain;" />
               </div>
             </div>
           </div>

@@ -1,67 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://scifinity.edu.bd/</loc>
+    <loc>https://scifinity.vercel.app/</loc>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/why-scifinity</loc>
+    <loc>https://scifinity.vercel.app/why-scifinity</loc>
     <priority>0.9</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/system</loc>
+    <loc>https://scifinity.vercel.app/system</loc>
     <priority>0.9</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/programs</loc>
+    <loc>https://scifinity.vercel.app/programs</loc>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/programs/ssc</loc>
+    <loc>https://scifinity.vercel.app/programs/ssc</loc>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/programs/hsc</loc>
+    <loc>https://scifinity.vercel.app/programs/hsc</loc>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/programs/admission</loc>
+    <loc>https://scifinity.vercel.app/programs/admission</loc>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/founder</loc>
+    <loc>https://scifinity.vercel.app/programs/final-sprint</loc>
+  </url>
+  <url>
+    <loc>https://scifinity.vercel.app/founder</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/success</loc>
+    <loc>https://scifinity.vercel.app/success</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/golden-seat</loc>
+    <loc>https://scifinity.vercel.app/golden-seat</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/vault</loc>
+    <loc>https://scifinity.vercel.app/vault</loc>
     <priority>0.8</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/locations</loc>
+    <loc>https://scifinity.vercel.app/collaboration</loc>
+  </url>
+  <url>
+    <loc>https://scifinity.vercel.app/connect</loc>
+  </url>
+  <url>
+    <loc>https://scifinity.vercel.app/locations</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://scifinity.edu.bd/admission</loc>
+    <loc>https://scifinity.vercel.app/admission</loc>
     <priority>1.0</priority>
     <changefreq>always</changefreq>
   </url>

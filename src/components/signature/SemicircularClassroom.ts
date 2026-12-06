@@ -20,7 +20,7 @@ export function renderSemicircularClassroom(): string {
       </p>
 
       <div style="width: 100%; max-width: 540px; margin: 0 auto; padding: var(--space-6); background: #FAFBFD; border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: var(--shadow-lvl1); text-align: center;">
-        <svg viewBox="0 0 400 200" width="100%" height="auto" style="max-height: 200px;">
+        <svg viewBox="0 0 400 200" width="100%" style="height: auto; max-height: 200px;">
           <!-- Mentor Center Podium -->
           <circle cx="200" cy="170" r="18" fill="#16366B" />
           <text x="200" y="174" fill="#FFFFFF" font-size="10" font-weight="700" text-anchor="middle" font-family="'Manrope', sans-serif">MENTOR</text>

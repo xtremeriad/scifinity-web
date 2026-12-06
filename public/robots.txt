@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://scifinity.edu.bd/sitemap.xml
+Sitemap: https://scifinity.vercel.app/sitemap.xml

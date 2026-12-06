@@ -4,21 +4,17 @@
    ========================================================================== */
 
 import { ADMISSION_CONTENT } from '../../content/en/admission.ts';
-import { SCIFINITY_OWNER_DATA } from '../../content/placeholders.ts';
+import { validateAdmissionForm } from '../../utils/validation.ts';
+import { submitAdmissionApplication } from '../../services/admissionService.ts';
 
 export function renderAdmissionForm(): string {
   const specs = ADMISSION_CONTENT.formSpecs;
-  const isConfigured = SCIFINITY_OWNER_DATA.api.isConfigured;
 
   return `
     <div class="card card-elevated" style="padding: var(--space-8); background: #FFFFFF;" id="admissionFormContainer">
       <div class="mb-6">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
           <span class="badge badge-primary">Admission Application</span>
-          ${isConfigured 
-            ? '<span class="status-tag confirmed">API LIVE</span>' 
-            : '<span class="status-tag placeholder" title="Submission endpoint pending owner backend configuration">[SUBMISSION ENDPOINT PENDING]</span>'
-          }
         </div>
         <h3 class="text-h3" style="font-size: 24px; color: var(--color-ink); margin-top: 4px; margin-bottom: 6px;">Apply for SCIFINITY Batch Placement</h3>
         <p class="text-body text-muted" style="font-size: 14.5px; line-height: 1.6;">
@@ -39,7 +35,7 @@ export function renderAdmissionForm(): string {
             Full Name <span class="required-indicator">*</span>
           </label>
           <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Tanvir Ahmed" required autocomplete="name">
-          <div class="form-error-msg" id="fullNameError" style="display: none;"></div>
+          <div class="form-error-msg" id="fullNameError" role="alert" style="display: none;"></div>
         </div>
 
         <!-- Academic Program -->
@@ -51,14 +47,14 @@ export function renderAdmissionForm(): string {
             <option value="">-- Select Target Program --</option>
             ${specs.programs.map(p => `<option value="${p.value}">${p.label}</option>`).join('')}
           </select>
-          <div class="form-error-msg" id="currentProgramError" style="display: none;"></div>
+          <div class="form-error-msg" id="currentProgramError" role="alert" style="display: none;"></div>
         </div>
 
         <!-- Target Subjects (Checkbox Group) -->
-        <div class="form-group">
-          <label class="form-label">
+        <fieldset class="form-group" style="border: none; padding: 0; margin: 0 0 var(--space-4) 0;">
+          <legend class="form-label" style="padding: 0;">
             Target Subjects of Focus <span class="required-indicator">*</span>
-          </label>
+          </legend>
           <div class="grid grid-2 gap-2 mt-1">
             <label class="flex items-center gap-2" style="font-size: 14.5px; cursor: pointer; color: var(--color-ink);">
               <input type="checkbox" name="targetSubjects" value="Higher Mathematics" checked> Higher Mathematics
@@ -73,7 +69,7 @@ export function renderAdmissionForm(): string {
               <input type="checkbox" name="targetSubjects" value="General Mathematics"> General Mathematics (SSC only)
             </label>
           </div>
-        </div>
+        </fieldset>
 
         <!-- Phone Number & Email Address -->
         <div class="grid grid-2 gap-4">
@@ -82,7 +78,7 @@ export function renderAdmissionForm(): string {
               Contact Phone Number <span class="required-indicator">*</span>
             </label>
             <input type="tel" id="phoneNumber" name="phoneNumber" class="form-input" placeholder="e.g. 01711 997941" required autocomplete="tel">
-            <div class="form-error-msg" id="phoneNumberError" style="display: none;"></div>
+            <div class="form-error-msg" id="phoneNumberError" role="alert" style="display: none;"></div>
           </div>
 
           <div class="form-group">
@@ -90,7 +86,7 @@ export function renderAdmissionForm(): string {
               Email Address <span class="text-muted" style="font-weight: 400; font-size: 12px;">(Optional)</span>
             </label>
             <input type="email" id="email" name="email" class="form-input" placeholder="e.g. student@example.com" autocomplete="email">
-            <div class="form-error-msg" id="emailError" style="display: none;"></div>
+            <div class="form-error-msg" id="emailError" role="alert" style="display: none;"></div>
           </div>
         </div>
 
@@ -104,7 +100,7 @@ export function renderAdmissionForm(): string {
               <option value="">-- Select Center --</option>
               ${specs.locations.map(l => `<option value="${l.value}">${l.label}</option>`).join('')}
             </select>
-            <div class="form-error-msg" id="preferredLocationError" style="display: none;"></div>
+            <div class="form-error-msg" id="preferredLocationError" role="alert" style="display: none;"></div>
           </div>
 
           <!-- Preferred Batch -->
@@ -116,7 +112,7 @@ export function renderAdmissionForm(): string {
               <option value="">-- Select Batch --</option>
               ${specs.batches.map(b => `<option value="${b.value}">${b.label}</option>`).join('')}
             </select>
-            <div class="form-error-msg" id="preferredBatchError" style="display: none;"></div>
+            <div class="form-error-msg" id="preferredBatchError" role="alert" style="display: none;"></div>
           </div>
         </div>
 
@@ -126,17 +122,16 @@ export function renderAdmissionForm(): string {
             <label for="reasonForApplying" class="form-label" style="margin-bottom: 0;">
               Why do you want to study at SCIFINITY? <span class="required-indicator">*</span>
             </label>
-            <span class="text-small text-muted" id="charCount">0 / 250 min</span>
+            <span class="text-small text-muted" id="charCount">0 / 15 min</span>
           </div>
-          <textarea id="reasonForApplying" name="reasonForApplying" rows="4" class="form-textarea" placeholder="Tell us about your learning goals, what you find difficult in current study routines, and why you want conceptual mentorship..." required></textarea>
-          <div class="form-error-msg" id="reasonForApplyingError" style="display: none;"></div>
+          <textarea id="reasonForApplying" name="reasonForApplying" rows="4" class="form-textarea" aria-describedby="charCount" placeholder="Tell us about your learning goals, what you find difficult in current study routines, and why you want conceptual mentorship..." required></textarea>
+          <div class="form-error-msg" id="reasonForApplyingError" role="alert" style="display: none;"></div>
           <p class="form-help-text">We read every statement carefully to understand your mindset and motivation.</p>
         </div>
 
-        <!-- Technical Endpoint Status Notice Box -->
-        <div class="p-4 mb-6" style="background: var(--color-surface-muted); border: 1.5px dashed var(--color-border); border-radius: var(--radius-sm); font-size: 13px; color: var(--color-text-muted); line-height: 1.5;">
-          <strong>Submission Endpoint:</strong> ${isConfigured ? 'Connected to live production endpoint.' : '<span class="status-tag placeholder">[PENDING OWNER BACKEND ENDPOINT CONFIGURATION]</span>'}
-          <p class="text-small text-muted mt-1" style="margin: 0;">Form inputs are strictly validated on client and prepared for webhook/API integration.</p>
+        <div id="formErrorState" role="alert" class="p-4 mb-4" style="display: none; background: var(--color-error-bg); border: 1.5px solid #FECDCA; border-radius: var(--radius-sm); color: #B42318; font-size: 14px; line-height: 1.5;">
+          <strong style="display: block; margin-bottom: 2px;">Submission Failed</strong>
+          <span id="formErrorText"></span>
         </div>
 
         <button type="submit" class="btn btn-primary btn-lg w-full" id="submitBtn">
@@ -160,9 +155,6 @@ export function renderAdmissionForm(): string {
             <strong>Application Reference:</strong>
             <code id="successRefCode" style="font-weight: 700; background: #DCFCE7; padding: 2px 6px; border-radius: 4px;">SCF-DEMO</code>
           </div>
-          <p class="text-small" style="margin-top: 4px; color: #15803D; margin-bottom: 0;" id="successModeNotice">
-            <strong>System Status:</strong> ${isConfigured ? 'Application submitted to live admissions server.' : 'Validated in test prototype mode. Live submission endpoint will be activated once owner configures the backend destination.'}
-          </p>
         </div>
 
         <button type="button" class="btn btn-secondary btn-sm" id="resetFormBtn">
@@ -177,4 +169,211 @@ export function renderAdmissionForm(): string {
       }
     </style>
   `;
+}
+
+/**
+ * Binds query-param pre-population, live character count, validation,
+ * mocked/live submission, and reset handlers for #scifinityAdmissionForm.
+ * Guarded with dataset.bound so repeated renders never register duplicate listeners.
+ */
+export function bindAdmissionFormEvents(): void {
+  const form = document.getElementById('scifinityAdmissionForm') as HTMLFormElement | null;
+  if (!form || form.dataset.bound === 'true') return;
+  form.dataset.bound = 'true';
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const progParam = urlParams.get('prog');
+  const locParam = urlParams.get('loc');
+  const typeParam = urlParams.get('type');
+
+  const programSelect = document.getElementById('currentProgram') as HTMLSelectElement | null;
+  const locationSelect = document.getElementById('preferredLocation') as HTMLSelectElement | null;
+  const reasonTextarea = document.getElementById('reasonForApplying') as HTMLTextAreaElement | null;
+
+  if (progParam && programSelect) {
+    if (progParam === 'ssc') programSelect.value = 'SSC';
+    else if (progParam === 'hsc') programSelect.value = 'HSC';
+    else if (progParam === 'admission') programSelect.value = 'Admission Test';
+  }
+
+  if (locParam && locationSelect) {
+    if (locParam === 'uttara') locationSelect.value = 'Uttara';
+    else if (locParam === 'patuatuli') locationSelect.value = 'Patuatuli';
+  }
+
+  if (typeParam === 'golden-seat' && reasonTextarea) {
+    reasonTextarea.placeholder = 'Please explain your financial context and personal passion for learning (Golden Seat Application)...';
+  } else if (typeParam === 'nomination' && reasonTextarea) {
+    reasonTextarea.placeholder = 'Please specify the name of the peer you are nominating, why they deserve the Golden Seat, and their academic diligence...';
+  } else if (typeParam === 'consultation' && reasonTextarea) {
+    reasonTextarea.placeholder = 'Please describe the topics, study issues, or academic guidance you would like to discuss in your 30-minute consultation (Students & Parents/Guardians welcome)...';
+  }
+
+  const reasonInput = document.getElementById('reasonForApplying') as HTMLTextAreaElement | null;
+  const charCount = document.getElementById('charCount');
+
+  if (reasonInput && charCount) {
+    reasonInput.addEventListener('input', () => {
+      const len = reasonInput.value.length;
+      charCount.textContent = `${len} / 15 min`;
+      charCount.style.color = len >= 15 ? 'var(--color-success)' : 'var(--color-text-muted)';
+    });
+  }
+
+  const clearFieldError = (field: string) => {
+    const errorEl = document.getElementById(`${field}Error`);
+    const inputEl = document.getElementById(field);
+    if (errorEl) {
+      errorEl.textContent = '';
+      errorEl.style.display = 'none';
+    }
+    if (inputEl) {
+      inputEl.classList.remove('is-invalid');
+      inputEl.removeAttribute('aria-invalid');
+      const remaining = (inputEl.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter(id => id && id !== `${field}Error`);
+      if (remaining.length > 0) {
+        inputEl.setAttribute('aria-describedby', remaining.join(' '));
+      } else {
+        inputEl.removeAttribute('aria-describedby');
+      }
+    }
+  };
+
+  const readPayload = () => {
+    const formData = new FormData(form);
+    return {
+      fullName: (formData.get('fullName') as string) || '',
+      email: (formData.get('email') as string) || '',
+      currentProgram: (formData.get('currentProgram') as any) || '',
+      targetSubjects: formData.getAll('targetSubjects') as string[],
+      phoneNumber: (formData.get('phoneNumber') as string) || '',
+      preferredLocation: (formData.get('preferredLocation') as any) || '',
+      preferredBatch: (formData.get('preferredBatch') as any) || '',
+      reasonForApplying: (formData.get('reasonForApplying') as string) || ''
+    };
+  };
+
+  const formFields = ['fullName', 'email', 'currentProgram', 'phoneNumber', 'preferredLocation', 'preferredBatch', 'reasonForApplying'] as const;
+  formFields.forEach(field => {
+    const el = document.getElementById(field);
+    if (!el) return;
+    const onEdit = () => {
+      if (!el.classList.contains('is-invalid')) return;
+      const { errors } = validateAdmissionForm(readPayload());
+      if (!errors[field]) {
+        clearFieldError(field);
+      }
+    };
+    el.addEventListener('input', onEdit);
+    el.addEventListener('change', onEdit);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const honeypot = (formData.get('_website_hp') as string) || '';
+    const payload = readPayload();
+
+    const { isValid, errors } = validateAdmissionForm(payload);
+
+    // Reset errors
+    formFields.forEach(clearFieldError);
+
+    if (!isValid) {
+      Object.entries(errors).forEach(([field, msg]) => {
+        const errorEl = document.getElementById(`${field}Error`);
+        const inputEl = document.getElementById(field);
+        if (errorEl && msg) {
+          errorEl.textContent = msg;
+          errorEl.style.display = 'block';
+        }
+        if (inputEl) {
+          inputEl.classList.add('is-invalid');
+          inputEl.setAttribute('aria-invalid', 'true');
+          const describedBy = (inputEl.getAttribute('aria-describedby') || '')
+            .split(/\s+/)
+            .filter(Boolean);
+          if (!describedBy.includes(`${field}Error`)) {
+            describedBy.push(`${field}Error`);
+          }
+          inputEl.setAttribute('aria-describedby', describedBy.join(' '));
+        }
+      });
+      return;
+    }
+
+    // Show Loading State on Button
+    const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
+    const btnSpinner = document.getElementById('btnSpinner');
+    const btnText = document.getElementById('btnText');
+
+    if (submitBtn && btnSpinner && btnText) {
+      submitBtn.disabled = true;
+      btnSpinner.style.display = 'inline-block';
+      btnText.textContent = 'Submitting Application...';
+    }
+
+    const errorState = document.getElementById('formErrorState');
+    const errorText = document.getElementById('formErrorText');
+    if (errorState) errorState.style.display = 'none';
+
+    try {
+      const result = await submitAdmissionApplication(payload, honeypot);
+
+      if (!result.success) {
+        if (errorState && errorText) {
+          errorText.textContent = result.message || 'Submission could not be completed. Please try again.';
+          errorState.style.display = 'block';
+        }
+        return;
+      }
+
+      const formContainer = document.getElementById('admissionFormContainer');
+      const successState = document.getElementById('formSuccessState');
+      const refCodeEl = document.getElementById('successRefCode');
+      const applicantTextEl = document.getElementById('successApplicantText');
+
+      if (form && successState && formContainer) {
+        form.style.display = 'none';
+        successState.style.display = 'block';
+
+        if (refCodeEl && result.referenceId) {
+          refCodeEl.textContent = result.referenceId;
+        }
+        if (applicantTextEl) {
+          applicantTextEl.textContent = `Thank you, ${result.applicantName || 'Applicant'}. Your application has been logged.`;
+        }
+
+        const resetBtn = document.getElementById('resetFormBtn');
+        if (resetBtn && resetBtn.dataset.bound !== 'true') {
+          resetBtn.dataset.bound = 'true';
+          resetBtn.addEventListener('click', () => {
+            form.reset();
+            formFields.forEach(clearFieldError);
+            if (charCount) {
+              charCount.textContent = '0 / 15 min';
+              charCount.style.color = 'var(--color-text-muted)';
+            }
+            if (errorState) errorState.style.display = 'none';
+            form.style.display = 'block';
+            successState.style.display = 'none';
+          });
+        }
+      }
+    } catch {
+      if (errorState && errorText) {
+        errorText.textContent = 'Submission could not be completed. Please try again.';
+        errorState.style.display = 'block';
+      }
+    } finally {
+      if (submitBtn && btnSpinner && btnText) {
+        submitBtn.disabled = false;
+        btnSpinner.style.display = 'none';
+        btnText.textContent = 'Submit Application for Evaluation';
+      }
+    }
+  });
 }

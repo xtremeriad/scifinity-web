@@ -17,7 +17,7 @@ export function renderLearningSystemFlow(): string {
         </span>
         <span style="font-size: 11px; font-weight: 700; color: var(--color-text-subtle);">${idx + 1}/9</span>
       </div>
-      <h4 class="text-h4" style="font-size: 17.5px; margin-top: 2px; margin-bottom: 6px; color: var(--color-ink);">${s.title}</h4>
+      <h3 class="text-h4" style="font-size: 17.5px; margin-top: 2px; margin-bottom: 6px; color: var(--color-ink);">${s.title}</h3>
       <p class="text-small text-muted" style="margin: 0; line-height: 1.55;">${s.desc}</p>
     </div>
   `).join('');

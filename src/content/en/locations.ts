@@ -39,9 +39,9 @@ export const LOCATIONS_CONTENT = {
       ],
       batches: [
         'Dawn: 7:00 AM–8:30 AM',
-        'Zenith: 8:30 AM–10:00 AM',
-        'Prime: 4:00 PM–5:30 PM',
-        'Vesper: 5:30 PM–7:00 PM'
+        'Zenith: 8:45 AM–10:15 AM',
+        'Prime: 3:30 PM–5:00 PM',
+        'Vesper: 5:15 PM–6:45 PM'
       ]
     },
     {
@@ -59,9 +59,9 @@ export const LOCATIONS_CONTENT = {
       ],
       batches: [
         'Dawn: 7:00 AM–8:30 AM',
-        'Zenith: 8:30 AM–10:00 AM',
-        'Prime: 4:00 PM–5:30 PM',
-        'Vesper: 5:30 PM–7:00 PM'
+        'Zenith: 8:45 AM–10:15 AM',
+        'Prime: 3:30 PM–5:00 PM',
+        'Vesper: 5:15 PM–6:45 PM'
       ]
     }
   ],

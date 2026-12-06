@@ -32,7 +32,7 @@ export function renderVaultPage(): string {
             
             <div class="flex gap-2 flex-wrap" id="vaultCategoryFilters">
               ${c.categories.map((cat, i) => `
-                <button type="button" class="btn btn-sm ${i === 0 ? 'btn-primary' : 'btn-secondary'} vault-filter-btn" data-category="${cat.name}">
+                <button type="button" class="btn btn-sm ${i === 0 ? 'btn-primary' : 'btn-secondary'} vault-filter-btn" data-category="${cat.name}" data-cat-id="${cat.id}">
                   ${cat.name}
                 </button>
               `).join('')}

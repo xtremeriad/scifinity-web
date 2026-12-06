@@ -60,7 +60,7 @@ export function renderSuccessPage(): string {
             ${c.evidenceFramework.steps.map((st, idx) => `
               <div class="card card-interactive" style="padding: var(--space-5); background: #FFFFFF; border-top: 3px solid ${idx % 2 === 0 ? 'var(--color-teal)' : 'var(--color-navy)'};">
                 <span class="badge ${idx % 2 === 0 ? 'badge-teal' : 'badge-primary'} mb-2">Step ${st.step}</span>
-                <h4 class="text-h4" style="font-size: 16px; margin-bottom: 6px; color: var(--color-ink);">${st.title}</h4>
+                <h3 class="text-h4" style="font-size: 16px; margin-bottom: 6px; color: var(--color-ink);">${st.title}</h3>
                 <p class="text-small text-muted" style="margin: 0; line-height: 1.55;">${st.desc}</p>
               </div>
             `).join('')}

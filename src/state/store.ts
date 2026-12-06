@@ -16,7 +16,7 @@ class Store {
   setLanguage(lang: 'en' | 'bn') {
     if (this.currentLang !== lang) {
       this.currentLang = lang;
-      document.documentElement.lang = lang;
+      document.documentElement.lang = 'en';
       this.notify();
     }
   }

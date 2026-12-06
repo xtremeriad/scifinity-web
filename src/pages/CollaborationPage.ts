@@ -133,13 +133,13 @@ export function renderCollaborationPage(): string {
       <!-- ================================================================= -->
       <!-- SECTION 1: SCIFINITY ACADEMIC COLLABORATION (ORIGINAL / UNCHANGED) -->
       <!-- ================================================================= -->
-      <section class="section section-hero section-atmosphere-collab">
+      <section class="section section-hero section-atmosphere-collab" ${isBn ? 'lang="bn"' : ''}>
         <div class="container container-narrow text-center">
           <span class="text-label mb-3" style="display: inline-block;">
             ${isBn ? 'একাডেমিক অংশীদারিত্ব' : 'ACADEMIC PARTNERSHIP & SYNERGY'}
           </span>
           <h1 class="text-h1 display-title mb-4" style="color: var(--color-ink);">
-            ${isBn ? 'सहযোগিতা ও যৌথ উদ্যোগ' : 'Academic Collaboration'}
+            ${isBn ? 'সহযোগিতা ও অংশীদারত্ব' : 'Academic Collaboration'}
           </h1>
           <p class="text-lead max-w-prose mx-auto" style="font-size: 18px; line-height: 1.65; color: var(--color-text-secondary);">
             ${isBn 
@@ -150,7 +150,7 @@ export function renderCollaborationPage(): string {
       </section>
 
       <!-- Collaboration Pathways Grid -->
-      <section class="section">
+      <section class="section" ${isBn ? 'lang="bn"' : ''}>
         <div class="container">
           <div class="text-center max-w-prose mx-auto mb-8">
             <span class="text-label">${isBn ? 'সহযোগিতার ক্ষেত্রসমূহ' : 'COLLABORATION PATHWAYS'}</span>
@@ -186,10 +186,10 @@ export function renderCollaborationPage(): string {
             </div>
 
             <!-- Pathway 2: Institutional Outreach -->
-            <div class="card card-interactive" style="padding: var(--space-6); border-top: 4px solid #6366F1; display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="card card-interactive" style="padding: var(--space-6); border-top: 4px solid var(--color-purple); display: flex; flex-direction: column; justify-content: space-between;">
               <div>
-                <span class="text-label" style="font-size: 11px; margin-bottom: 4px; display: block; color: #6366F1;">PATHWAY 02</span>
-                <h3 class="text-h4 mb-2" style="color: #6366F1; font-size: 20px;">
+                <span class="text-label" style="font-size: 11px; margin-bottom: 4px; display: block; color: var(--color-purple);">PATHWAY 02</span>
+                <h3 class="text-h4 mb-2" style="color: var(--color-purple); font-size: 20px;">
                   ${isBn ? 'প্রতিষ্ঠান ও একাডেমিক আউটরিচ' : 'Institutional Outreach'}
                 </h3>
                 <p class="text-body text-muted mb-4" style="font-size: 14.5px; line-height: 1.6;">
@@ -199,7 +199,7 @@ export function renderCollaborationPage(): string {
                 </p>
               </div>
               <div class="mt-auto pt-3" style="border-top: 1px solid var(--color-border-subtle);">
-                <a href="mailto:${scifinityContact.email}?subject=Institutional%20Collaboration%20Inquiry" class="text-small" style="font-weight: 700; color: #6366F1;">
+                <a href="mailto:${scifinityContact.email}?subject=Institutional%20Collaboration%20Inquiry" class="text-small" style="font-weight: 700; color: var(--color-purple);">
                   ${isBn ? 'প্রস্তাব পাঠান &rarr;' : 'Send Proposal &rarr;'}
                 </a>
               </div>
@@ -249,7 +249,7 @@ export function renderCollaborationPage(): string {
 
             <!-- Primary Taglines -->
             <div class="p-4 mb-5" style="background: var(--color-surface-muted); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
-              <p style="font-size: 18px; font-weight: 700; color: var(--color-ink); margin-bottom: 2px;">
+              <p lang="bn" style="font-size: 18px; font-weight: 700; color: var(--color-ink); margin-bottom: 2px;">
                 কৌতূহল থেকে জ্ঞানের পথে।
               </p>
               <p style="font-size: 15px; color: var(--color-text-muted); font-style: italic; margin: 0;">
@@ -269,7 +269,7 @@ export function renderCollaborationPage(): string {
             <div class="pt-4" style="border-top: 1px solid var(--color-border);">
               <span class="text-label mb-2" style="display: block; font-size: 11px;">OUR LEARNING VALUES</span>
               <div class="flex items-center gap-3 flex-wrap">
-                <span style="font-size: 16px; font-weight: 700; color: var(--color-ink);">
+                <span lang="bn" style="font-size: 16px; font-weight: 700; color: var(--color-ink);">
                   জ্ঞান &bull; কৌতূহল &bull; আনন্দ &bull; বিকাশ
                 </span>
                 <span style="color: #94A3B8; font-size: 14px;">|</span>
@@ -292,7 +292,7 @@ export function renderCollaborationPage(): string {
                 <div class="card card-interactive" style="padding: var(--space-5); display: flex; flex-direction: column; justify-content: space-between;">
                   <div>
                     <h4 class="text-h4 mb-2" style="font-size: 18px; color: var(--color-primary);">${p.title}</h4>
-                    <p class="text-body text-muted" style="font-size: 14px; line-height: 1.55;">${isBn ? p.descBn : p.desc}</p>
+                    <p class="text-body text-muted" style="font-size: 14px; line-height: 1.55;" ${isBn ? 'lang="bn"' : ''}>${isBn ? p.descBn : p.desc}</p>
                   </div>
                 </div>
               `).join('')}
@@ -310,7 +310,7 @@ export function renderCollaborationPage(): string {
                   <p class="text-body" style="font-weight: 600; font-size: 15.5px; color: var(--color-ink); margin-bottom: 4px;">
                     Available through stationery shops and libraries.
                   </p>
-                  <p class="text-small" style="color: var(--color-primary); font-weight: 600; margin: 0;">
+                  <p lang="bn" class="text-small" style="color: var(--color-primary); font-weight: 600; margin: 0;">
                     আজই সংগ্রহ করুন—আপনার নিকটস্থ স্টেশনারি ও লাইব্রেরি থেকে।
                   </p>
                 </div>
@@ -360,6 +360,10 @@ export function renderCollaborationPage(): string {
                 <img 
                   src="${adyantaQrUrl}" 
                   alt="Connect with Adyanta QR Code" 
+                  width="140" 
+                  height="140" 
+                  loading="lazy" 
+                  decoding="async" 
                   style="width: 140px; height: 140px; object-fit: contain; background: #FFFFFF; display: block; margin: 0 auto;" 
                 />
               </div>
@@ -406,7 +410,7 @@ export function renderCollaborationPage(): string {
 
             <div class="grid grid-4 gap-4 mb-4">
               ${collaborationRoles.map(r => `
-                <div class="card card-interactive flex flex-col justify-between" style="padding: var(--space-5);">
+                <div class="card card-interactive flex flex-col justify-between" style="padding: var(--space-5);" ${isBn ? 'lang="bn"' : ''}>
                   <div>
                     <h4 class="text-h4 mb-2" style="font-size: 18px; color: var(--color-ink);">${isBn ? r.roleBn : r.role}</h4>
                     <p class="text-body text-muted" style="font-size: 14px; line-height: 1.55; margin: 0;">
@@ -454,7 +458,7 @@ export function renderCollaborationPage(): string {
 
             <div class="grid grid-4 gap-4">
               ${studentBenefits.map((b, idx) => `
-                <div class="card card-interactive flex flex-col justify-between" style="padding: var(--space-5); border-top: 3px solid var(--color-primary);">
+                <div class="card card-interactive flex flex-col justify-between" style="padding: var(--space-5); border-top: 3px solid var(--color-primary);" ${isBn ? 'lang="bn"' : ''}>
                   <div>
                     <span class="text-label" style="font-size: 11px; display: block; margin-bottom: 4px;">CARD 0${idx + 1}</span>
                     <h4 class="text-h4 mb-2" style="font-size: 17px; color: var(--color-ink);">${isBn ? b.titleBn : b.title}</h4>
@@ -491,7 +495,7 @@ export function renderCollaborationPage(): string {
 
             <div class="grid grid-5 gap-3">
               ${workflowSteps.map(s => `
-                <div class="card card-interactive" style="padding: var(--space-5); text-align: center; background: #FFFFFF;">
+                <div class="card card-interactive" style="padding: var(--space-5); text-align: center; background: #FFFFFF;" ${isBn ? 'lang="bn"' : ''}>
                   <span class="badge badge-primary mb-2" style="font-size: 11px; padding: 2px 8px;">STEP ${s.step}</span>
                   <h4 class="text-h4 mb-1" style="font-size: 16px; color: var(--color-ink);">${isBn ? s.titleBn : s.title}</h4>
                   <p class="text-small text-muted" style="font-size: 13px; line-height: 1.45; margin: 0;">
@@ -523,7 +527,7 @@ export function renderCollaborationPage(): string {
       <!-- ================================================================= -->
       <!-- SECTION 4: GENERAL COLLABORATION DISCUSSION CTA (SCIFINITY)       -->
       <!-- ================================================================= -->
-      <section class="section section-dark text-center">
+      <section class="section section-dark text-center" ${isBn ? 'lang="bn"' : ''}>
         <div class="container container-narrow">
           <h2 class="text-h2 mb-4" style="color: #FFFFFF;">
             ${isBn ? 'যৌথ উদ্যোগ বা আলোচনার জন্য যোগাযোগ করুন' : 'Initiate an Institutional or Academic Discussion'}

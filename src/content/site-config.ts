@@ -54,9 +54,9 @@ export const NAVIGATION_ITEMS: NavItem[] = [
 
 export const BATCHES: BatchDefinition[] = [
   { name: 'Dawn', maxStudents: 15, locations: ['Uttara', 'Patuatuli'], scheduleStatus: '7:00 AM–8:30 AM' },
-  { name: 'Zenith', maxStudents: 15, locations: ['Uttara', 'Patuatuli'], scheduleStatus: '8:30 AM–10:00 AM' },
-  { name: 'Prime', maxStudents: 15, locations: ['Uttara', 'Patuatuli'], scheduleStatus: '4:00 PM–5:30 PM' },
-  { name: 'Vesper', maxStudents: 15, locations: ['Uttara', 'Patuatuli'], scheduleStatus: '5:30 PM–7:00 PM' }
+  { name: 'Zenith', maxStudents: 15, locations: ['Uttara', 'Patuatuli'], scheduleStatus: '8:45 AM–10:15 AM' },
+  { name: 'Prime', maxStudents: 15, locations: ['Uttara', 'Patuatuli'], scheduleStatus: '3:30 PM–5:00 PM' },
+  { name: 'Vesper', maxStudents: 15, locations: ['Uttara', 'Patuatuli'], scheduleStatus: '5:15 PM–6:45 PM' }
 ];
 
 export const LOCATIONS: LocationInfo[] = [

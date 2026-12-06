@@ -159,6 +159,11 @@
   box-shadow: var(--shadow-lvl2-hover);
 }
 
+.card > a.btn:last-child,
+.card > .btn:last-child {
+  margin-top: auto;
+}
+
 .card-interactive {
   cursor: pointer;
 }
@@ -231,7 +236,8 @@
   font-weight: 700;
   letter-spacing: 0.03em;
   line-height: 1.4;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
 }
 
 .badge-primary {
@@ -248,7 +254,7 @@
 
 .badge-teal {
   background-color: var(--color-teal-subtle);
-  color: var(--color-teal);
+  color: var(--color-teal-dark);
   border: 1px solid var(--color-teal-surface);
 }
 
@@ -347,6 +353,16 @@
   display: block;
 }
 
+.brand-wordmark {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #16366B;
+  white-space: nowrap;
+}
+
 .brand-symbol {
   width: 36px;
   height: 36px;
@@ -380,10 +396,10 @@
 }
 
 .nav-link {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-text-secondary);
-  padding: 6px 9px;
+  padding: 6px 7.5px;
   border-radius: var(--radius-xs);
   transition: all var(--transition-fast);
   white-space: nowrap;
@@ -437,6 +453,10 @@
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
+.lang-btn:hover:not(.active) {
+  color: var(--color-ink);
+}
+
 .mobile-nav-toggle {
   display: none;
   padding: 8px;
@@ -451,10 +471,48 @@
   justify-content: center;
 }
 
-@media (max-width: 1360px) and (min-width: 1221px) {
+@media (min-width: 1361px) {
   .nav-link {
-    font-size: 12.5px;
-    padding: 5px 6px;
+    padding: 6px 6.75px;
+  }
+}
+
+@media (max-width: 1360px) and (min-width: 1221px) {
+  .header-inner {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .nav-desktop {
+    gap: 1px;
+  }
+  .nav-link {
+    font-size: 11.5px;
+    padding: 5px 4px;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .header-actions .btn-sm {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+  .lang-btn {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+  .header-actions .btn-sm {
+    padding: 6px 9px;
+    font-size: 11.5px;
   }
 }
 
@@ -508,6 +566,21 @@
 /* --------------------------------------------------------------------------
    5. FOOTER (Modern Tech Ecosystem Design)
    -------------------------------------------------------------------------- */
+.footer-brand-link {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  text-decoration: none;
+  border-radius: var(--radius-xs);
+}
+
+.footer-dark-logo {
+  width: 120px;
+  height: 120px;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 .site-footer {
   background: linear-gradient(180deg, #0D1B36 0%, #081020 100%);
   color: var(--color-text-inverse);
@@ -749,6 +822,28 @@
     opacity: 1 !important;
     transform: none !important;
   }
+  .btn:hover,
+  .card:hover,
+  .flow-step-card:hover,
+  .bridge-step:hover {
+    transform: none !important;
+  }
+}
+
+/* Vault Filter & Card Metadata Visual Polish */
+.vault-filter-btn.btn-primary {
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(22, 54, 107, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.vault-filter-btn.btn-secondary:hover {
+  border-color: var(--color-navy-light);
+  color: var(--color-navy);
+}
+
+#vaultGrid .card > div:last-child {
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 /* --------------------------------------------------------------------------
@@ -811,4 +906,49 @@
 .form-help-text {
   font-size: 13px;
   color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. NON-HEADER RESPONSIVE OVERFLOW & MOBILE TOUCH-TARGET SAFEGUARDS
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  main .btn,
+  .site-footer .btn,
+  .mobile-drawer .btn {
+    white-space: normal;
+    text-align: center;
+    min-height: 44px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  main .btn-sm {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  main .card {
+    min-width: 0;
+    max-width: 100%;
+    padding: var(--space-5) !important;
+  }
+
+  .site-footer .footer-link {
+    min-height: 44px;
+    padding: 10px 0;
+    display: inline-flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+  }
+
+  .form-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .form-group label:has(input[type="checkbox"]) {
+    min-height: 44px;
+    padding: 6px 0;
+  }
 }

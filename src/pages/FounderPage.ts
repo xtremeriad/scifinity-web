@@ -29,7 +29,10 @@ export function renderFounderPage(): string {
                   <img 
                     src="${portraitUrl}" 
                     alt="Rashed-Uz-Zaman Noor — Founder & Mentor, SCIFINITY" 
-                    style="width: 100%; max-width: 320px; border-radius: var(--radius-sm); object-fit: cover; aspect-ratio: 4/5; display: block;" 
+                    width="320" 
+                    height="400" 
+                    fetchpriority="high" 
+                    style="width: 100%; max-width: 320px; height: auto; border-radius: var(--radius-sm); object-fit: cover; aspect-ratio: 4/5; display: block;" 
                   />
                 </div>
               </div>

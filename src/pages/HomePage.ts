@@ -20,15 +20,6 @@ export function renderHomePage(): string {
 
   return `
     <main id="main-content">
-      ${isBn ? `
-        <div class="container mt-4">
-          <div class="p-3" style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: var(--radius-sm); font-size: 13px; color: #92400E; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-lvl1);">
-            <span><strong>বাংলা সংস্করণ:</strong> ${bn.global.translationNotice}</span>
-            <span class="status-tag review">[TRANSLATION_REQUIRED]</span>
-          </div>
-        </div>
-      ` : ''}
-
       <!-- ==================================================================
            Section 01: Hero (Technology + Education 3D Atmosphere)
            ================================================================== -->
@@ -36,7 +27,7 @@ export function renderHomePage(): string {
         <div class="container">
           <div class="grid grid-hero items-center mb-8">
             <!-- Left: Hero Headline, Value Proposition & Actions -->
-            <div class="hero-content-wrap">
+            <div class="hero-content-wrap" ${isBn ? 'lang="bn"' : ''}>
               <div class="inline-flex items-center gap-2 mb-4">
                 <span class="badge badge-primary" style="padding: 5px 12px; font-size: 12px; box-shadow: 0 2px 6px rgba(22, 54, 107, 0.08);">
                   ${isBn ? 'শিক্ষামূলক ইকোসিস্টেম &bull; প্রতিষ্ঠাকাল ২০১৪' : 'EDUCATIONAL ECOSYSTEM &bull; EST. 2014'}
@@ -87,7 +78,7 @@ export function renderHomePage(): string {
         <div class="container container-narrow text-center">
           <div class="card card-elevated" style="padding: var(--space-8); background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-lg);">
             <span class="text-label mb-3" style="display: inline-flex;">${c.fundamentalQuestion.eyebrow}</span>
-            <h2 class="text-h2 mb-4" style="color: var(--color-ink); max-width: 720px; margin-left: auto; margin-right: auto;">
+            <h2 class="text-h2 mb-4" style="color: var(--color-ink); max-width: 720px; margin-left: auto; margin-right: auto;" ${isBn ? 'lang="bn"' : ''}>
               "${isBn ? bn.home.fundamentalQuestion : c.fundamentalQuestion.headline}"
             </h2>
             <p class="text-lead mb-6 mx-auto" style="max-width: 680px;">
@@ -140,14 +131,14 @@ export function renderHomePage(): string {
         <div class="container">
           <div class="text-center max-w-prose mx-auto mb-8">
             <span class="text-label">${c.learningSystem.eyebrow}</span>
-            <h2 class="text-h2 mt-2 mb-3">${isBn ? bn.home.learningSystemHeadline : c.learningSystem.headline}</h2>
+            <h2 class="text-h2 mt-2 mb-3" ${isBn ? 'lang="bn"' : ''}>${isBn ? bn.home.learningSystemHeadline : c.learningSystem.headline}</h2>
             <p class="text-lead">${c.learningSystem.description}</p>
           </div>
 
           ${renderLearningSystemFlow()}
 
           <div class="text-center mt-8">
-            <a href="${c.learningSystem.cta.route}" class="btn btn-primary" data-route="${c.learningSystem.cta.route}">
+            <a href="${c.learningSystem.cta.route}" class="btn btn-primary" data-route="${c.learningSystem.cta.route}" ${isBn ? 'lang="bn"' : ''}>
               ${isBn ? bn.global.exploreSystemCta : c.learningSystem.cta.label} &rarr;
             </a>
           </div>
@@ -161,7 +152,7 @@ export function renderHomePage(): string {
         <div class="container">
           <div class="max-w-prose mx-auto text-center">
             <span class="text-label">${c.tenMinuteBridge.eyebrow}</span>
-            <h2 class="text-h2 mt-2 mb-3">${isBn ? bn.home.bridgeHeadline : c.tenMinuteBridge.headline}</h2>
+            <h2 class="text-h2 mt-2 mb-3" ${isBn ? 'lang="bn"' : ''}>${isBn ? bn.home.bridgeHeadline : c.tenMinuteBridge.headline}</h2>
             <p class="text-lead">${c.tenMinuteBridge.description}</p>
           </div>
 
@@ -179,7 +170,7 @@ export function renderHomePage(): string {
               <span class="text-label">${c.programsSummary.eyebrow}</span>
               <h2 class="text-h2 mt-2">${c.programsSummary.headline}</h2>
             </div>
-            <a href="${c.programsSummary.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.programsSummary.cta.route}">
+            <a href="${c.programsSummary.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.programsSummary.cta.route}" ${isBn ? 'lang="bn"' : ''}>
               ${isBn ? bn.global.exploreProgramsCta : c.programsSummary.cta.label} &rarr;
             </a>
           </div>
@@ -226,9 +217,13 @@ export function renderHomePage(): string {
               <div style="position: relative; display: inline-block;">
                 <div style="position: absolute; inset: -4px; border-radius: calc(var(--radius-md) + 4px); background: linear-gradient(135deg, rgba(108, 63, 209, 0.6), rgba(8, 126, 139, 0.6)); filter: blur(8px); opacity: 0.7;"></div>
                 <img 
-                  src="/assets/founder.png" 
+                  src="/assets/founder-web.jpg" 
                   alt="Rashed-Uz-Zaman Noor — Founder & Mentor, SCIFINITY" 
-                  style="position: relative; width: 100%; max-width: 280px; border-radius: var(--radius-md); object-fit: cover; aspect-ratio: 4/5; box-shadow: var(--shadow-dark-card); border: 2px solid rgba(255, 255, 255, 0.2); display: block;" 
+                  width="280" 
+                  height="350" 
+                  loading="lazy" 
+                  decoding="async" 
+                  style="position: relative; width: 100%; max-width: 280px; height: auto; border-radius: var(--radius-md); object-fit: cover; aspect-ratio: 4/5; box-shadow: var(--shadow-dark-card); border: 2px solid rgba(255, 255, 255, 0.2); display: block;" 
                 />
               </div>
             </div>
@@ -236,7 +231,7 @@ export function renderHomePage(): string {
             <div>
               <span class="text-label" style="color: #93C5FD;">${c.founderSummary.eyebrow}</span>
               <h2 class="text-h2 mt-2 mb-2" style="color: #FFFFFF;">${c.founderSummary.name}</h2>
-              <p class="text-lead" style="color: #E2E8F0; font-weight: 600; margin-bottom: 4px;">
+              <p class="text-lead" style="color: #E2E8F0; font-weight: 600; margin-bottom: 4px;" ${isBn ? 'lang="bn"' : ''}>
                 ${isBn ? 'প্রতিষ্ঠাতা ও মেন্টর' : c.founderSummary.title}
               </p>
               <p class="text-small mb-4" style="color: #94A3B8;">
@@ -252,7 +247,7 @@ export function renderHomePage(): string {
                 </p>
               </div>
 
-              <a href="${c.founderSummary.cta.route}" class="btn btn-outline-white btn-sm" data-route="${c.founderSummary.cta.route}">
+              <a href="${c.founderSummary.cta.route}" class="btn btn-outline-white btn-sm" data-route="${c.founderSummary.cta.route}" ${isBn ? 'lang="bn"' : ''}>
                 ${isBn ? bn.global.meetFounderCta : c.founderSummary.cta.label} &rarr;
               </a>
             </div>
@@ -309,7 +304,7 @@ export function renderHomePage(): string {
                 <span class="badge badge-gold mb-2">${c.goldenSeat.eyebrow}</span>
                 <h2 class="text-h2" style="color: #452102;">${c.goldenSeat.headline}</h2>
               </div>
-              <a href="${c.goldenSeat.cta.route}" class="btn btn-gold" data-route="${c.goldenSeat.cta.route}">
+              <a href="${c.goldenSeat.cta.route}" class="btn btn-gold" data-route="${c.goldenSeat.cta.route}" ${isBn ? 'lang="bn"' : ''}>
                 ${isBn ? bn.global.exploreGoldenSeatCta : c.goldenSeat.cta.label} &rarr;
               </a>
             </div>
@@ -331,7 +326,7 @@ export function renderHomePage(): string {
               <h2 class="text-h2 mt-2">${c.vaultSummary.headline}</h2>
               <p class="text-body text-muted mt-1">${c.vaultSummary.description}</p>
             </div>
-            <a href="${c.vaultSummary.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.vaultSummary.cta.route}">
+            <a href="${c.vaultSummary.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.vaultSummary.cta.route}" ${isBn ? 'lang="bn"' : ''}>
               ${isBn ? bn.global.enterVaultCta : c.vaultSummary.cta.label} &rarr;
             </a>
           </div>
@@ -340,7 +335,7 @@ export function renderHomePage(): string {
             ${c.vaultSummary.categories.map((cat, idx) => `
               <div class="card card-interactive" style="padding: var(--space-5); background: #FFFFFF; border-left: 3.5px solid ${idx === 0 ? 'var(--color-navy)' : idx === 1 ? 'var(--color-purple)' : idx === 2 ? 'var(--color-teal)' : 'var(--color-gold)'};">
                 <span class="badge ${idx === 0 ? 'badge-primary' : idx === 1 ? 'badge-purple' : idx === 2 ? 'badge-teal' : 'badge-gold'} mb-2">Free Resource</span>
-                <h4 class="text-h4" style="font-size: 17px; margin: 0; color: var(--color-ink);">${cat}</h4>
+                <h3 class="text-h4" style="font-size: 17px; margin: 0; color: var(--color-ink);">${cat}</h3>
               </div>
             `).join('')}
           </div>
@@ -422,7 +417,7 @@ export function renderHomePage(): string {
               <h2 class="text-h2 mt-2">${c.locationsSummary.headline}</h2>
               <p class="text-body text-muted mt-1">${c.locationsSummary.description}</p>
             </div>
-            <a href="${c.locationsSummary.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.locationsSummary.cta.route}">
+            <a href="${c.locationsSummary.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.locationsSummary.cta.route}" ${isBn ? 'lang="bn"' : ''}>
               ${isBn ? bn.global.viewLocationsCta : c.locationsSummary.cta.label} &rarr;
             </a>
           </div>
@@ -454,10 +449,10 @@ export function renderHomePage(): string {
             ${c.finalCta.description}
           </p>
           <div class="flex gap-4 justify-center flex-wrap">
-            <a href="${c.finalCta.primary.route}" class="btn btn-primary btn-lg" data-route="${c.finalCta.primary.route}">
+            <a href="${c.finalCta.primary.route}" class="btn btn-primary btn-lg" data-route="${c.finalCta.primary.route}" ${isBn ? 'lang="bn"' : ''}>
               ${isBn ? bn.global.applyCta : c.finalCta.primary.label} &rarr;
             </a>
-            <a href="${c.finalCta.secondary.route}" class="btn btn-outline-white btn-lg" data-route="${c.finalCta.secondary.route}">
+            <a href="${c.finalCta.secondary.route}" class="btn btn-outline-white btn-lg" data-route="${c.finalCta.secondary.route}" ${isBn ? 'lang="bn"' : ''}>
               ${isBn ? bn.global.exploreSystemCta : c.finalCta.secondary.label}
             </a>
           </div>

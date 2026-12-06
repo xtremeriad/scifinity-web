@@ -12,18 +12,18 @@ export function renderFooter(): string {
   const isBn = store.language === 'bn';
   const c = SCIFINITY_OWNER_DATA.contact;
   const loc = SCIFINITY_OWNER_DATA.locations;
+  const logoDarkUrl = SCIFINITY_OWNER_DATA.assets.logoDarkPath;
   const qrCodeUrl = '/assets/scifinity-social-qr.png';
 
   return `
-    <footer class="site-footer" role="contentinfo">
+    <footer class="site-footer" role="contentinfo" lang="${isBn ? 'bn' : 'en'}">
       <div class="container">
         <div class="footer-top-grid">
           <!-- Identity Column with Social QR -->
           <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="brand-symbol" style="background: var(--color-navy); color: #FFFFFF; box-shadow: 0 4px 12px rgba(22, 54, 107, 0.4);" aria-hidden="true">S</div>
-              <span class="brand-text" style="color: #FFFFFF;">${SITE_CONFIG.brandName}</span>
-            </div>
+            <a href="/" class="footer-brand-link" data-route="/" aria-label="SCIFINITY Home">
+              <img src="${logoDarkUrl}" alt="" class="footer-dark-logo" width="120" height="120" loading="lazy" decoding="async" />
+            </a>
             <p class="text-small" style="color: #94A3B8; margin-bottom: var(--space-4); max-width: 320px; line-height: 1.6;">
               ${isBn ? 'এসএসসি, এইচএসসি এবং অ্যাডমিশন টেস্ট শিক্ষার্থীদের জন্য একটি মেন্টর-পরিচালিত শিক্ষামূলক ইকোসিস্টেম।' : 'A mentor-led educational ecosystem for SSC, HSC and Admission Test students—built to make learning meaningful, analytical and engaging.'}
             </p>
@@ -34,6 +34,10 @@ export function renderFooter(): string {
                 <img 
                   src="${qrCodeUrl}" 
                   alt="Connect with SCIFINITY QR Code" 
+                  width="136" 
+                  height="136" 
+                  loading="lazy" 
+                  decoding="async" 
                   style="width: 136px; height: 136px; object-fit: contain; background: #FFFFFF; display: block; margin: 0 auto; border-radius: 4px;" 
                 />
                 <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-navy); display: block; margin-top: 8px;">
@@ -73,9 +77,9 @@ export function renderFooter(): string {
             <ul class="footer-link-list">
               <li><a href="/vault" class="footer-link" data-route="/vault">${isBn ? 'দ্য ভল্ট' : 'The Vault (Free)'}</a></li>
               <li><a href="/collaboration" class="footer-link" data-route="/collaboration">${isBn ? 'সহযোগিতা' : 'Collaboration'}</a></li>
-              <li><a href="/vault" class="footer-link" data-route="/vault">${isBn ? 'স্টাডি টিপস' : 'Study Tips'}</a></li>
-              <li><a href="/vault" class="footer-link" data-route="/vault">${isBn ? 'ফিজিক্স টিপস' : 'Physics Tips'}</a></li>
-              <li><a href="/vault" class="footer-link" data-route="/vault">${isBn ? 'ম্যাথ ট্রিকস' : 'Math Tricks'}</a></li>
+              <li><a href="/vault?cat=study-tips" class="footer-link" data-route="/vault?cat=study-tips">${isBn ? 'স্টাডি টিপস' : 'Study Tips'}</a></li>
+              <li><a href="/vault?cat=physics-tips" class="footer-link" data-route="/vault?cat=physics-tips">${isBn ? 'ফিজিক্স টিপস' : 'Physics Tips'}</a></li>
+              <li><a href="/vault?cat=math-tricks" class="footer-link" data-route="/vault?cat=math-tricks">${isBn ? 'ম্যাথ ট্রিকস' : 'Math Tricks'}</a></li>
             </ul>
           </div>
 
@@ -102,9 +106,9 @@ export function renderFooter(): string {
           <div>
             <h3 class="footer-col-title">${isBn ? 'যোগাযোগ' : 'Contact'}</h3>
             <ul class="footer-link-list">
-              <li><a href="tel:${c.phone}" class="footer-link" style="color: #CBD5E1; white-space: nowrap;">📞 ${c.phone}</a></li>
-              <li><a href="https://wa.me/88${c.whatsapp.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" class="footer-link" style="color: #4ADE80; font-weight: 600; white-space: nowrap;">💬 ${c.whatsapp}</a></li>
-              <li><a href="mailto:${c.email}" class="footer-link" style="color: #CBD5E1; white-space: nowrap;">✉️ ${c.email}</a></li>
+              <li><a href="tel:${c.phone}" class="footer-link footer-contact-link" style="color: #CBD5E1;">📞 ${c.phone}</a></li>
+              <li><a href="https://wa.me/88${c.whatsapp.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" class="footer-link footer-contact-link" style="color: #4ADE80; font-weight: 600;">💬 ${c.whatsapp}</a></li>
+              <li><a href="mailto:${c.email}" class="footer-link footer-contact-link" style="color: #CBD5E1;">✉️ ${c.email}</a></li>
               <li style="margin-top: 6px;">
                 <a href="${c.facebookUrl}" target="_blank" rel="noopener noreferrer" class="footer-link" style="color: #60A5FA; font-weight: 600;">Facebook</a>
                 <span style="color: #475569; margin: 0 4px;">&bull;</span>
@@ -115,18 +119,14 @@ export function renderFooter(): string {
         </div>
 
         <!-- Adyanta Business Separation Notice -->
-        <div class="adyanta-separation-box">
+        <div class="adyanta-separation-box" lang="en">
           <strong>Independent Ecosystem Notice:</strong> ${SITE_CONFIG.adyantaNotice.textEn}
         </div>
 
-        <!-- Bottom Copyright & Legal -->
-        <div class="footer-bottom">
+        <!-- Bottom Copyright -->
+        <div class="footer-bottom" lang="en">
           <div>
             &copy; 2014–2026 SCIFINITY. All rights reserved. Precision with Curiosity.
-          </div>
-          <div class="flex gap-4">
-            <a href="/privacy" class="footer-link" style="font-size: 13px;" data-route="/privacy">Privacy Policy</a>
-            <a href="/terms" class="footer-link" style="font-size: 13px;" data-route="/terms">Terms & Conditions</a>
           </div>
         </div>
       </div>

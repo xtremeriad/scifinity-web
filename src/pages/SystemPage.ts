@@ -109,7 +109,7 @@ export function renderSystemPage(): string {
             ${c.developmentCycle.stages.map((st, i) => `
               <div class="card card-interactive" style="padding: var(--space-5); background: #FFFFFF; border-top: 3.5px solid ${i % 3 === 0 ? 'var(--color-navy)' : i % 3 === 1 ? 'var(--color-purple)' : 'var(--color-teal)'};">
                 <span class="badge ${i % 3 === 0 ? 'badge-primary' : i % 3 === 1 ? 'badge-purple' : 'badge-teal'} mb-2">Stage 0${i + 1}</span>
-                <h4 class="text-h4 mt-1 mb-2" style="font-size: 17px; color: var(--color-ink);">${st.name}</h4>
+                <h3 class="text-h4 mt-1 mb-2" style="font-size: 17px; color: var(--color-ink);">${st.name}</h3>
                 <p class="text-small text-muted" style="margin: 0; line-height: 1.55;">${st.desc}</p>
               </div>
             `).join('')}

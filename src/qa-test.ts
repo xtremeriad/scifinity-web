@@ -3,6 +3,12 @@
    Tests route mappings, verified official configuration, and form validations
    ========================================================================== */
 
+// @ts-ignore — qa-test.ts runs in Node (--experimental-strip-types) without @types/node
+import fs from 'node:fs';
+// @ts-ignore — qa-test.ts runs in Node (--experimental-strip-types) without @types/node
+import path from 'node:path';
+// @ts-ignore — qa-test.ts runs in Node (--experimental-strip-types) without @types/node
+import { fileURLToPath } from 'node:url';
 import { validateAdmissionForm } from './utils/validation.ts';
 import { submitAdmissionApplication } from './services/admissionService.ts';
 import { SCIFINITY_OWNER_DATA } from './content/placeholders.ts';
@@ -18,6 +24,7 @@ import { VAULT_CONTENT } from './content/en/vault.ts';
 import { LOCATIONS_CONTENT } from './content/en/locations.ts';
 import { ADMISSION_CONTENT } from './content/en/admission.ts';
 import { renderHomePage } from './pages/HomePage.ts';
+import { renderFooter } from './components/global/Footer.ts';
 import { renderCollaborationPage } from './pages/CollaborationPage.ts';
 import { renderLocationsPage } from './pages/LocationsPage.ts';
 import { renderConnectPage } from './pages/ConnectPage.ts';
@@ -128,9 +135,9 @@ async function runSuite() {
   assert(SCIFINITY_OWNER_DATA.schedules.uttaraDays === 'Saturday – Monday – Wednesday', 'Uttara days verified (Sat/Mon/Wed)');
   assert(SCIFINITY_OWNER_DATA.schedules.patuatuliDays === 'Sunday – Tuesday – Thursday', 'Patuatuli days verified (Sun/Tue/Thu)');
   assert(BATCHES[0].scheduleStatus.includes('7:00 AM') && BATCHES[0].scheduleStatus.includes('8:30 AM'), 'Dawn timing is 7:00 AM–8:30 AM');
-  assert(BATCHES[1].scheduleStatus.includes('8:30 AM') && BATCHES[1].scheduleStatus.includes('10:00 AM'), 'Zenith timing is 8:30 AM–10:00 AM');
-  assert(BATCHES[2].scheduleStatus.includes('4:00 PM') && BATCHES[2].scheduleStatus.includes('5:30 PM'), 'Prime timing is 4:00 PM–5:30 PM');
-  assert(BATCHES[3].scheduleStatus.includes('5:30 PM') && BATCHES[3].scheduleStatus.includes('7:00 PM'), 'Vesper timing is 5:30 PM–7:00 PM');
+  assert(BATCHES[1].scheduleStatus.includes('8:45 AM') && BATCHES[1].scheduleStatus.includes('10:15 AM'), 'Zenith timing is 8:45 AM–10:15 AM');
+  assert(BATCHES[2].scheduleStatus.includes('3:30 PM') && BATCHES[2].scheduleStatus.includes('5:00 PM'), 'Prime timing is 3:30 PM–5:00 PM');
+  assert(BATCHES[3].scheduleStatus.includes('5:15 PM') && BATCHES[3].scheduleStatus.includes('6:45 PM'), 'Vesper timing is 5:15 PM–6:45 PM');
   assert(GOLDEN_SEAT_CONTENT.accountability.status === 'CONFIRMED', 'Golden Seat continuation criteria confirmed');
   assert(GOLDEN_SEAT_CONTENT.accountability.criteria[0].includes('80% marks in their first examination held three months'), 'Golden Seat 80% 3-month exam rule verified');
   assert(SUCCESS_CONTENT.verificationNotice.status === 'PLACEHOLDER' || SCIFINITY_OWNER_DATA.evidence.status === 'COMING_SOON', 'Student stories flagged as Coming Soon / Placeholder');
@@ -143,6 +150,31 @@ async function runSuite() {
   assert(locHtml.includes('Standing at the doorstep of BanglaBazar, this is the tactical heart of my vision'), 'Patuatuli The Story card verified');
   assert(locHtml.includes('Legacy in the most famous academic zone') && locHtml.includes("The Creator's Hub where theory meets the printed page"), 'Patuatuli The Environment card verified');
   assert(LOCATIONS_CONTENT.locationsList[0].batches.join('') === LOCATIONS_CONTENT.locationsList[1].batches.join(''), 'Both campuses have identical daily batch timings');
+  assert(
+    SCIFINITY_OWNER_DATA.schedules.dawnTiming === '7:00 AM–8:30 AM' &&
+    SCIFINITY_OWNER_DATA.schedules.zenithTiming === '8:45 AM–10:15 AM' &&
+    SCIFINITY_OWNER_DATA.schedules.primeTiming === '3:30 PM–5:00 PM' &&
+    SCIFINITY_OWNER_DATA.schedules.vesperTiming === '5:15 PM–6:45 PM',
+    'Shared SCIFINITY_OWNER_DATA.schedules match approved timings'
+  );
+  const expectedLocationBatches = [
+    'Dawn: 7:00 AM–8:30 AM',
+    'Zenith: 8:45 AM–10:15 AM',
+    'Prime: 3:30 PM–5:00 PM',
+    'Vesper: 5:15 PM–6:45 PM'
+  ];
+  assert(
+    JSON.stringify(LOCATIONS_CONTENT.locationsList[0].batches) === JSON.stringify(expectedLocationBatches) &&
+    JSON.stringify(LOCATIONS_CONTENT.locationsList[1].batches) === JSON.stringify(expectedLocationBatches),
+    'Uttara and Patuatuli timing grids match approved timings'
+  );
+  assert(
+    LOCATIONS_CONTENT.standardTimings[0].time === '7:00 AM–8:30 AM' &&
+    LOCATIONS_CONTENT.standardTimings[1].time === '8:45 AM–10:15 AM' &&
+    LOCATIONS_CONTENT.standardTimings[2].time === '3:30 PM–5:00 PM' &&
+    LOCATIONS_CONTENT.standardTimings[3].time === '5:15 PM–6:45 PM',
+    'LOCATIONS_CONTENT.standardTimings match approved timings'
+  );
   assert(!locHtml.includes('Coming Soon: Permanent Campuses') && !locHtml.includes('Google Maps Integration'), 'Outdated Coming Soon banner and Google Maps placeholder removed');
   assert(!locHtml.includes('THE STORY') && !locHtml.includes('Classroom Facility:'), 'THE STORY heading and Classroom Facility section removed from campus cards');
   assert(locHtml.includes('THE ENVIRONMENT'), 'THE ENVIRONMENT heading remains intact');
@@ -226,6 +258,122 @@ async function runSuite() {
   assert(connectHtml.includes('Uttara Center') && connectHtml.includes('Patuatuli Center'), 'Both campuses present in consultation locations');
   assert(!connectHtml.includes('Google Maps') && !connectHtml.includes('iframe'), 'No Google Maps present on Connect page');
   assert(!connectHtml.toLowerCase().includes('teacher'), 'The word "Teacher" does not appear anywhere on Connect page');
+
+  console.log('\n7. Hosting & Sitemap Configuration Audit:');
+  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const vercelPath = path.join(rootDir, 'vercel.json');
+  assert(fs.existsSync(vercelPath), 'vercel.json exists at project root');
+  const vercelCfg = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
+  assert(
+    Array.isArray(vercelCfg.rewrites) &&
+    vercelCfg.rewrites.some((r: { source?: string; destination?: string }) => r.source === '/(.*)' && r.destination === '/index.html'),
+    'vercel.json defines standard SPA rewrite /(.*) -> /index.html'
+  );
+
+  const robotsTxt = fs.readFileSync(path.join(rootDir, 'public', 'robots.txt'), 'utf8');
+  assert(
+    robotsTxt.includes('User-agent: *') &&
+    robotsTxt.includes('Allow: /') &&
+    robotsTxt.includes('Sitemap: https://scifinity.vercel.app/sitemap.xml'),
+    'robots.txt references https://scifinity.vercel.app/sitemap.xml with Allow: /'
+  );
+
+  const sitemapXml = fs.readFileSync(path.join(rootDir, 'public', 'sitemap.xml'), 'utf8');
+  assert(
+    sitemapXml.startsWith('<?xml version="1.0" encoding="UTF-8"?>') &&
+    sitemapXml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') &&
+    sitemapXml.trim().endsWith('</urlset>'),
+    'sitemap.xml has valid XML declaration and urlset root'
+  );
+  const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m: RegExpMatchArray) => m[1]);
+  const urlOpenCount = (sitemapXml.match(/<url>/g) || []).length;
+  const urlCloseCount = (sitemapXml.match(/<\/url>/g) || []).length;
+  assert(urlOpenCount === locMatches.length && urlCloseCount === locMatches.length, 'sitemap.xml <url> and <loc> tags are balanced');
+  assert(locMatches.every((u: string) => u.startsWith('https://scifinity.vercel.app/')) && !sitemapXml.includes('scifinity.edu.bd'), 'All sitemap URLs use https://scifinity.vercel.app');
+
+  const expectedSitemapRoutes = [
+    '/',
+    '/why-scifinity',
+    '/system',
+    '/programs',
+    '/programs/ssc',
+    '/programs/hsc',
+    '/programs/admission',
+    '/programs/final-sprint',
+    '/founder',
+    '/success',
+    '/golden-seat',
+    '/vault',
+    '/collaboration',
+    '/connect',
+    '/locations',
+    '/admission'
+  ];
+  const actualSitemapPaths = locMatches.map((u: string) => u.replace('https://scifinity.vercel.app', ''));
+  assert(
+    actualSitemapPaths.length === expectedSitemapRoutes.length &&
+    expectedSitemapRoutes.every((r) => actualSitemapPaths.includes(r)),
+    'sitemap.xml contains exact 16 approved non-legal canonical routes'
+  );
+  assert(
+    !actualSitemapPaths.includes('/programs/admission-test') &&
+    !actualSitemapPaths.includes('/privacy') &&
+    !actualSitemapPaths.includes('/terms') &&
+    !actualSitemapPaths.includes('/legal') &&
+    !actualSitemapPaths.includes('/about'),
+    'sitemap.xml excludes redirect, unresolved legal routes, and non-existent /about'
+  );
+
+  console.log('\n8. Static Metadata & Favicon Asset Audit:');
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  assert(
+    indexHtml.includes('<link rel="icon" type="image/png" href="/assets/favicon.png">'),
+    'index.html includes PNG favicon link /assets/favicon.png'
+  );
+  assert(
+    indexHtml.includes('<link rel="canonical" href="https://scifinity.vercel.app/">'),
+    'index.html includes canonical homepage URL https://scifinity.vercel.app/'
+  );
+  assert(
+    indexHtml.includes('<title>SCIFINITY — Where Learning Becomes Understanding</title>') &&
+    indexHtml.includes('<meta name="description" content="SCIFINITY is a mentor-led educational ecosystem for SSC, HSC and Admission Test students—built to make learning meaningful, analytical and engaging.">'),
+    'index.html preserves existing title and meta description'
+  );
+  assert(
+    indexHtml.includes('<meta property="og:type" content="website">') &&
+    indexHtml.includes('<meta property="og:url" content="https://scifinity.vercel.app/">') &&
+    indexHtml.includes('<meta property="og:image" content="https://scifinity.vercel.app/assets/og-image.png">') &&
+    indexHtml.includes('<meta property="og:image:width" content="1200">') &&
+    indexHtml.includes('<meta property="og:image:height" content="630">') &&
+    indexHtml.includes('<meta property="og:image:type" content="image/png">'),
+    'index.html includes complete Open Graph URL, image, dimensions, and MIME type'
+  );
+  assert(
+    indexHtml.includes('<meta name="twitter:card" content="summary_large_image">') &&
+    indexHtml.includes('<meta name="twitter:title" content="SCIFINITY — Where Learning Becomes Understanding">') &&
+    indexHtml.includes('<meta name="twitter:description" content="SCIFINITY is a mentor-led educational ecosystem for SSC, HSC and Admission Test students—built to make learning meaningful, analytical and engaging.">') &&
+    indexHtml.includes('<meta name="twitter:image" content="https://scifinity.vercel.app/assets/og-image.png">'),
+    'index.html includes complete Twitter summary_large_image metadata'
+  );
+  assert(
+    fs.existsSync(path.join(rootDir, 'public', 'assets', 'favicon.png')) &&
+    fs.existsSync(path.join(rootDir, 'public', 'assets', 'og-image.png')),
+    'favicon.png and og-image.png exist in public/assets/'
+  );
+  assert(
+    fs.existsSync(path.join(rootDir, 'dist', 'assets', 'favicon.png')) &&
+    fs.existsSync(path.join(rootDir, 'dist', 'assets', 'og-image.png')) &&
+    fs.existsSync(path.join(rootDir, 'dist', 'index.html')),
+    'dist/ contains built index.html, favicon.png, and og-image.png'
+  );
+  const footerHtml = renderFooter();
+  assert(
+    !footerHtml.includes('href="/privacy"') &&
+    !footerHtml.includes('href="/terms"') &&
+    !footerHtml.includes('href="/legal"') &&
+    footerHtml.includes('2014–2026 SCIFINITY'),
+    'Footer does not expose Privacy, Terms, or Legal links while preserving copyright'
+  );
 
   console.log(`\n========================================`);
   console.log(`QA AUDIT RESULT: ${passedCount} PASSED, ${failedCount} FAILED`);

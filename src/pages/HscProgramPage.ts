@@ -85,7 +85,7 @@ export function renderHscProgramPage(): string {
             ${BATCHES.map((b, idx) => `
               <div class="card card-interactive" style="padding: var(--space-5); background: #FFFFFF; border-top: 3px solid ${idx % 2 === 0 ? 'var(--color-navy)' : 'var(--color-purple)'};">
                 <span class="badge ${idx % 2 === 0 ? 'badge-primary' : 'badge-purple'} mb-2">HSC Cohort</span>
-                <h4 class="text-h4" style="font-size: 18px; margin: 0; color: var(--color-ink);">Batch ${b.name}</h4>
+                <h3 class="text-h4" style="font-size: 18px; margin: 0; color: var(--color-ink);">Batch ${b.name}</h3>
                 <p class="text-small text-muted mt-2 mb-2" style="font-weight: 600;">Max ${b.maxStudents} Students</p>
                 <div>
                   <span class="status-tag placeholder">${c.batchLocations.scheduleStatus}</span>

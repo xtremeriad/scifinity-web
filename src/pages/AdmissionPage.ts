@@ -43,7 +43,7 @@ export function renderAdmissionPage(): string {
             ${c.processSteps.map(st => `
               <div class="card card-interactive" style="padding: var(--space-5); background: #FFFFFF; border-top: 3px solid var(--color-primary);">
                 <span class="badge badge-primary mb-2" style="font-size: 11px; padding: 2px 8px;">Stage ${st.step}</span>
-                <h4 class="text-h4" style="font-size: 16px; margin-bottom: 4px; color: var(--color-ink);">${st.title}</h4>
+                <h3 class="text-h4" style="font-size: 16px; margin-bottom: 4px; color: var(--color-ink);">${st.title}</h3>
                 <p class="text-small text-muted" style="line-height: 1.45; margin: 0;">${st.desc}</p>
               </div>
             `).join('')}

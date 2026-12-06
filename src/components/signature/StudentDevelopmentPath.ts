@@ -17,7 +17,7 @@ export function renderStudentDevelopmentPath(): string {
             <div class="flex items-center justify-between mb-2">
               <span class="badge badge-teal" style="font-size: 11px;">Phase 0${idx + 1}</span>
             </div>
-            <h4 class="text-h4" style="font-size: 16px; margin: 0; color: var(--color-ink); line-height: 1.45;">${m}</h4>
+            <h3 class="text-h4" style="font-size: 16px; margin: 0; color: var(--color-ink); line-height: 1.45;">${m}</h3>
           </div>
         `).join('')}
       </div>

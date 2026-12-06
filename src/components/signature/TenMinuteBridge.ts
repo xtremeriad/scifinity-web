@@ -18,7 +18,7 @@ export function renderTenMinuteBridge(): string {
               <span class="bridge-step-number">${p.stage}</span>
               <span class="badge ${idx === 1 ? 'badge-primary' : 'badge-neutral'}">Step 0${idx + 1}</span>
             </div>
-            <h4 class="text-h4" style="font-size: 19px; margin-bottom: 6px; color: var(--color-ink);">${p.title}</h4>
+            <h3 class="text-h4" style="font-size: 19px; margin-bottom: 6px; color: var(--color-ink);">${p.title}</h3>
             <p class="text-body text-muted" style="font-size: 14.5px; line-height: 1.6; margin: 0;">${p.desc}</p>
           </div>
         `).join('')}

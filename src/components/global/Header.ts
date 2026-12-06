@@ -4,12 +4,10 @@
    ========================================================================== */
 
 import { NAVIGATION_ITEMS } from '../../content/site-config.ts';
-import { SCIFINITY_OWNER_DATA } from '../../content/placeholders.ts';
 import { store } from '../../state/store.ts';
 
 export function renderHeader(currentRoute: string): string {
   const isBn = store.language === 'bn';
-  const logoUrl = SCIFINITY_OWNER_DATA.assets.logoPath;
 
   // Primary navigation links shown in header
   const navLinksHtml = NAVIGATION_ITEMS.map(item => {
@@ -23,10 +21,10 @@ export function renderHeader(currentRoute: string): string {
   }).join('');
 
   return `
-    <header class="site-header" role="banner">
+    <header class="site-header" role="banner" lang="${isBn ? 'bn' : 'en'}">
       <div class="container header-inner">
         <a href="/" class="brand-logo" data-route="/" aria-label="SCIFINITY Home">
-          <img src="${logoUrl}" alt="SCIFINITY — Where Ingenuity Meets Curiosity" class="brand-logo-img" />
+          <span class="brand-wordmark" aria-hidden="true">SCIFINITY</span>
         </a>
 
         <nav class="nav-desktop" role="navigation" aria-label="Main Navigation">
@@ -36,14 +34,14 @@ export function renderHeader(currentRoute: string): string {
         <div class="header-actions">
           <div class="lang-toggle" role="group" aria-label="Language selector">
             <button type="button" class="lang-btn ${!isBn ? 'active' : ''}" data-lang="en" aria-pressed="${!isBn}">EN</button>
-            <button type="button" class="lang-btn ${isBn ? 'active' : ''}" data-lang="bn" aria-pressed="${isBn}">বাংলা</button>
+            <button type="button" class="lang-btn ${isBn ? 'active' : ''}" data-lang="bn" lang="bn" aria-pressed="${isBn}">বাংলা</button>
           </div>
 
           <a href="/admission" class="btn btn-primary btn-sm" data-route="/admission">
             ${isBn ? 'ভর্তি আবেদন' : 'Apply Now'}
           </a>
 
-          <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open Navigation Menu" aria-expanded="false">
+          <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open Navigation Menu" aria-expanded="${store.isMobileNavOpen}" aria-controls="mobileDrawer">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="6" x2="21" y2="6"></line>
