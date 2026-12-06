@@ -1,0 +1,1287 @@
+/* ==========================================================================
+   SCIFINITY PHASE 3.1 — PROTOTYPE 1 EDITORIAL DESIGN LAYER
+   Scoped to Home Prototype (.proto-home, .proto-header, .proto-drawer, .proto-footer)
+   Preserves existing color palette, Manrope + Noto Sans Bengali, and zero-framework TS.
+   ========================================================================== */
+
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-state: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-micro: 180ms;
+  --duration-state: 320ms;
+  --duration-entrance: 520ms;
+  --measure-prose: 680px;
+}
+
+/* Focus visibility & optical Bengali tuning */
+.proto-home :focus-visible,
+.proto-header :focus-visible,
+.proto-drawer :focus-visible,
+.proto-footer :focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.proto-home [lang="bn"],
+.proto-header [lang="bn"],
+.proto-drawer [lang="bn"],
+.proto-footer [lang="bn"] {
+  line-height: 1.78;
+  letter-spacing: 0;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   1. PROTOTYPE NAVIGATION (GROUPED DESKTOP + ACCESSIBLE DRAWER)
+   ========================================================================== */
+.proto-header .nav-desktop {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 1024px) {
+  .proto-header .nav-desktop {
+    display: flex;
+  }
+}
+
+.proto-nav-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.proto-nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--duration-micro) var(--ease-state), background-color var(--duration-micro) var(--ease-state);
+}
+
+.proto-nav-trigger:hover,
+.proto-nav-trigger[aria-expanded="true"],
+.proto-nav-trigger.active {
+  color: var(--color-navy);
+  background: rgba(22, 54, 107, 0.06);
+}
+
+.proto-nav-chevron {
+  transition: transform var(--duration-micro) var(--ease-state);
+}
+
+.proto-nav-trigger[aria-expanded="true"] .proto-nav-chevron {
+  transform: rotate(180deg);
+}
+
+.proto-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 248px;
+  padding: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lvl3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity var(--duration-micro) var(--ease-editorial),
+              transform var(--duration-micro) var(--ease-editorial),
+              visibility var(--duration-micro);
+  z-index: 60;
+}
+
+.proto-nav-group.open .proto-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.proto-dropdown-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-ink);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background-color var(--duration-micro) var(--ease-state), color var(--duration-micro) var(--ease-state);
+}
+
+.proto-dropdown-link:hover,
+.proto-dropdown-link:focus-visible,
+.proto-dropdown-link.active {
+  background: #F1F5F9;
+  color: var(--color-navy);
+}
+
+.proto-drawer-link.active {
+  background: #F1F5F9;
+  color: var(--color-navy);
+}
+
+.proto-dropdown-link.is-gold {
+  color: #854D0E;
+  background: #FEF9EC;
+  margin-top: 4px;
+  border: 1px solid rgba(214, 158, 46, 0.35);
+}
+
+.proto-dropdown-link.is-gold:hover {
+  background: #FDF3D7;
+}
+
+/* Mobile Drawer (Prototype Grouping) */
+.proto-drawer .mobile-drawer-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+}
+
+.proto-drawer-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.proto-drawer-group {
+  border-bottom: 1px solid var(--color-border);
+  padding: 4px 0;
+}
+
+.proto-drawer-toggle {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.proto-drawer-panel {
+  display: none;
+  padding: 0 0 8px 12px;
+}
+
+.proto-drawer-panel.open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.proto-drawer-link {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.proto-drawer-link.is-gold {
+  background: #FEF9EC;
+  color: #854D0E;
+  border: 1px solid rgba(214, 158, 46, 0.4);
+  margin-top: 4px;
+}
+
+.proto-drawer-footer {
+  flex: 0 0 auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  background: #FFFFFF;
+}
+
+/* ==========================================================================
+   2. EDITORIAL LAYOUT ARCHETYPES (BREAKING CARD MONOPOLY)
+   ========================================================================== */
+.proto-section {
+  padding: 32px 0;
+}
+
+@media (max-width: 767px) {
+  .proto-section {
+    padding: 32px 0;
+  }
+}
+
+.proto-hero {
+  padding: 32px 0 24px;
+  background: radial-gradient(circle at 82% 18%, rgba(8, 126, 139, 0.06) 0%, rgba(22, 54, 107, 0.03) 45%, #F7F8FC 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.proto-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (max-width: 959px) {
+  .proto-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.proto-display-title {
+  font-size: clamp(38px, 4.8vw, 62px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  margin: 0 0 18px 0;
+}
+
+/* Hairline Institutional Ledger Strip (Replaces 5 Hero Cards) */
+.proto-ledger-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.proto-ledger-item {
+  padding: 12px 16px;
+  border-right: 1px solid var(--color-border);
+}
+
+.proto-ledger-item:last-child {
+  border-right: 0;
+}
+
+@media (max-width: 959px) {
+  .proto-ledger-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .proto-ledger-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .proto-ledger-item:nth-child(2n) {
+    border-right: 0;
+  }
+  .proto-ledger-item:last-child {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: 0;
+  }
+}
+
+/* Open Editorial Pull-Quote (Replaces Centered Shadow Box) */
+.proto-editorial-quote {
+  max-width: 760px;
+  padding-left: 28px;
+  border-left: 3px solid var(--color-purple);
+}
+
+/* Sticky Editorial Split (Philosophical Pillars) */
+.proto-editorial-split {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+@media (max-width: 959px) {
+  .proto-editorial-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.proto-sticky-rail {
+  position: sticky;
+  top: 96px;
+}
+
+@media (max-width: 959px) {
+  .proto-sticky-rail {
+    position: static;
+  }
+}
+
+.proto-pillar-list {
+  border-top: 1px solid var(--color-border);
+}
+
+.proto-pillar-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width: 560px) {
+  .proto-pillar-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* ==========================================================================
+   3. INTERACTIVE HERO VISUAL & SIGNATURE CONTROLS
+   ========================================================================== */
+.proto-hero-schematic {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-lvl2);
+}
+
+.proto-schematic-node {
+  cursor: pointer;
+  transition: transform var(--duration-micro) var(--ease-state);
+}
+
+.proto-schematic-node:hover,
+.proto-schematic-node.active {
+  filter: drop-shadow(0 4px 10px rgba(8, 126, 139, 0.18));
+}
+
+.proto-schematic-pills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.proto-pillar-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: #F7F8FC;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--duration-micro) var(--ease-state),
+              border-color var(--duration-micro) var(--ease-state),
+              color var(--duration-micro) var(--ease-state);
+}
+
+.proto-pillar-chip.active,
+.proto-pillar-chip[aria-pressed="true"] {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #FFFFFF;
+}
+
+.proto-schematic-caption {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #F7F8FC;
+  border-left: 3px solid var(--color-teal);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-ink);
+  min-height: 54px;
+}
+
+/* Interactive 9-Stage Learning Loop Explorer */
+.proto-loop-tablist {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 959px) {
+  .proto-loop-tablist {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+.proto-loop-tab {
+  min-height: 64px;
+  padding: 10px 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  text-align: left;
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  min-width: 102px;
+  transition: border-color var(--duration-micro) var(--ease-state),
+              background-color var(--duration-micro) var(--ease-state),
+              transform var(--duration-micro) var(--ease-state);
+}
+
+.proto-loop-tab:hover {
+  border-color: var(--color-teal);
+}
+
+.proto-loop-tab[aria-selected="true"] {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-lvl2);
+}
+
+.proto-loop-tab-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-teal-dark);
+}
+
+.proto-loop-tab[aria-selected="true"] .proto-loop-tab-num {
+  color: #93C5FD;
+}
+
+.proto-loop-tab-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.proto-loop-inspector {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-teal);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-lvl1);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  .proto-loop-inspector {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+/* Interactive 10-Minute Bridge */
+.proto-bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (max-width: 767px) {
+  .proto-bridge-grid {
+    grid-template-columns: 1fr;
+    border-left: 2px solid var(--color-teal);
+    padding-left: 16px;
+  }
+}
+
+.proto-bridge-btn {
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration-state) var(--ease-state),
+              box-shadow var(--duration-state) var(--ease-state),
+              background-color var(--duration-state) var(--ease-state);
+}
+
+.proto-bridge-btn[aria-pressed="true"] {
+  border-color: var(--color-teal);
+  background: #F0FDFA;
+  box-shadow: var(--shadow-lvl2);
+}
+
+/* ==========================================================================
+   4. FOUNDER PLACEHOLDER, EDITORIAL DIPTYCH & REFINED FOOTER QR
+   ========================================================================== */
+.proto-founder-placeholder {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(145deg, #172B4D 0%, #0F1E3A 100%);
+  border: 1.5px dashed rgba(147, 197, 253, 0.45);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #CBD5E1;
+}
+
+.proto-diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: #FFFFFF;
+}
+
+.proto-diptych-col {
+  padding: 32px 34px;
+}
+
+.proto-diptych-col:first-child {
+  border-right: 1px solid var(--color-border);
+}
+
+@media (max-width: 900px) {
+  .proto-diptych {
+    grid-template-columns: 1fr;
+  }
+  .proto-diptych-col {
+    padding: 32px 24px;
+  }
+  .proto-diptych-col:first-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+.proto-footer {
+  padding-top: 44px;
+  padding-bottom: 24px;
+}
+
+@media (max-width: 767px) {
+  .proto-footer .footer-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+.proto-qr-frame {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  margin-top: 14px;
+}
+
+.proto-qr-img-wrap {
+  background: #FFFFFF;
+  padding: 6px;
+  border-radius: 6px;
+  flex: 0 0 auto;
+}
+
+/* ==========================================================================
+   5. EDITORIAL SCROLL REVEAL & REDUCED MOTION PARITY
+   ========================================================================== */
+.proto-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--duration-entrance) var(--ease-editorial),
+              transform var(--duration-entrance) var(--ease-editorial);
+}
+
+.proto-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .proto-dropdown-menu,
+  .proto-nav-chevron,
+  .proto-loop-tab,
+  .proto-bridge-btn,
+  .proto-pillar-chip {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   6. PROTOTYPE 2 — SYSTEM PAGE (.proto-system SCOPED)
+   ========================================================================== */
+.proto-system :focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.proto-system [lang="bn"] {
+  line-height: 1.78;
+  letter-spacing: 0;
+}
+
+.proto-sys-hero {
+  padding: 56px 0 44px;
+  background: radial-gradient(circle at 80% 20%, rgba(22, 54, 107, 0.05) 0%, rgba(8, 126, 139, 0.04) 45%, #F7F8FC 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.proto-sys-loop-progress {
+  height: 4px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.proto-sys-loop-bar {
+  height: 100%;
+  background: var(--color-teal);
+  transition: width var(--duration-state) var(--ease-state);
+}
+
+.proto-classroom-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .proto-classroom-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.proto-classroom-seat {
+  cursor: pointer;
+  transition: transform var(--duration-micro) var(--ease-state);
+}
+
+.proto-classroom-seat:hover {
+  filter: drop-shadow(0 2px 6px rgba(8, 126, 139, 0.25));
+}
+
+.proto-classroom-placeholder {
+  margin-top: 20px;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(145deg, #F1F5F9 0%, #E2E8F0 100%);
+  border: 1.5px dashed rgba(22, 54, 107, 0.3);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.proto-debug-stepper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .proto-debug-stepper {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+}
+
+.proto-debug-btn {
+  padding: 14px 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  cursor: pointer;
+  min-width: 148px;
+  scroll-snap-align: start;
+  transition: border-color var(--duration-micro) var(--ease-state),
+              background-color var(--duration-micro) var(--ease-state);
+}
+
+.proto-debug-btn[aria-selected="true"] {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-lvl2);
+}
+
+.proto-dev-ladder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+@media (max-width: 800px) {
+  .proto-dev-ladder {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proto-dev-phase {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+}
+
+.proto-dev-spine {
+  border-left: 2px solid var(--color-teal);
+  padding-left: 20px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-system .proto-sys-loop-bar,
+  .proto-system .proto-debug-btn,
+  .proto-system .proto-classroom-seat {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   7. PROTOTYPE 3 — HSC PROGRAM PAGE (.proto-hsc SCOPED)
+   ========================================================================== */
+.proto-hsc :focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.proto-hsc [lang="bn"] {
+  line-height: 1.78;
+  letter-spacing: 0;
+}
+
+.proto-hsc-hero {
+  padding: 52px 0 40px;
+  background: radial-gradient(circle at 84% 22%, rgba(108, 63, 209, 0.06) 0%, rgba(22, 54, 107, 0.04) 48%, #F7F8FC 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.proto-hsc-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (max-width: 920px) {
+  .proto-hsc-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.proto-hsc-motif-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-lvl2);
+}
+
+.proto-hsc-motif-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+  .proto-hsc-motif-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proto-hsc-motif-btn {
+  min-height: 44px;
+  padding: 8px 10px;
+  background: #F7F8FC;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  text-align: center;
+  transition: background-color var(--duration-micro) var(--ease-state),
+              border-color var(--duration-micro) var(--ease-state),
+              color var(--duration-micro) var(--ease-state);
+}
+
+.proto-hsc-motif-btn[aria-selected="true"] {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #FFFFFF;
+}
+
+.proto-hsc-subject-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .proto-hsc-subject-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proto-hsc-subject-row {
+  padding: 18px 20px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-left: 3.5px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-micro) var(--ease-state),
+              box-shadow var(--duration-micro) var(--ease-state);
+}
+
+.proto-hsc-subject-row.is-active {
+  border-color: var(--color-teal);
+  border-left-color: var(--color-teal);
+  box-shadow: var(--shadow-lvl2);
+}
+
+.proto-hsc-notebook-placeholder {
+  aspect-ratio: 3 / 2;
+  background: linear-gradient(145deg, #F1F5F9 0%, #E2E8F0 100%);
+  border: 1.5px dashed rgba(22, 54, 107, 0.3);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.proto-hsc-cohort-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+@media (max-width: 920px) {
+  .proto-hsc-cohort-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .proto-hsc-cohort-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.proto-hsc-cohort-cell {
+  padding: 22px 20px;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.proto-hsc-cohort-cell:last-child {
+  border-right: 0;
+}
+
+@media (max-width: 920px) {
+  .proto-hsc-cohort-cell {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .proto-hsc-cohort-cell:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .proto-hsc-cohort-cell {
+    border-right: 0;
+  }
+  .proto-hsc-cohort-cell:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-hsc .proto-hsc-motif-btn,
+  .proto-hsc .proto-hsc-subject-row {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   8. PROTOTYPE 4 — DEDICATED MOBILE HOMEPAGE REFINEMENTS (<= 767px ONLY)
+   Strictly scoped to /, .proto-header, .proto-drawer, .proto-footer
+   Zero impact on desktop (/), /system, /programs/hsc, or other routes.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .proto-header {
+    min-height: 60px;
+  }
+
+  .proto-header .header-inner {
+    gap: 8px;
+  }
+
+  .proto-header .header-actions {
+    gap: 6px;
+  }
+
+  .proto-header .mobile-nav-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .proto-home .proto-hero {
+    padding: 24px 0 22px;
+  }
+
+  .proto-home .proto-display-title {
+    font-size: clamp(30px, 8.4vw, 38px);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .proto-home .proto-hero .btn-lg {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .proto-home .proto-hero-schematic {
+    padding: 14px;
+  }
+
+  .proto-home .proto-pillar-chip {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .proto-home .proto-schematic-caption {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .proto-home .proto-ledger-item {
+    padding: 12px 12px;
+  }
+
+  .proto-home .proto-editorial-quote {
+    padding-left: 16px;
+  }
+
+  .proto-home .proto-loop-tablist {
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .proto-home .proto-loop-tab {
+    min-width: 112px;
+    min-height: 58px;
+    padding: 10px 10px;
+  }
+
+  .proto-home .proto-loop-inspector .btn-sm {
+    min-height: 44px;
+    min-width: 88px;
+  }
+
+  .proto-home .proto-bridge-grid {
+    gap: 12px;
+    padding-left: 16px;
+    border-left-width: 2.5px;
+  }
+
+  .proto-home .proto-bridge-btn {
+    min-height: 48px;
+    padding: 16px;
+  }
+
+  .proto-home .proto-founder-placeholder {
+    max-width: 240px;
+    padding: 18px;
+  }
+
+  .proto-home .proto-diptych-col {
+    padding: 24px 18px;
+  }
+
+  .proto-home .proto-reveal {
+    transform: translateY(10px);
+  }
+
+  .proto-footer .proto-qr-frame {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 375px) {
+  .proto-header .brand-wordmark {
+    font-size: 16px;
+  }
+
+  .proto-header .btn-sm {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .proto-home .proto-schematic-pills {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   9. WAVE 1 — ADMISSION PAGE (.proto-admission SCOPED)
+   Preserves AdmissionForm.ts DOM, IDs, fields, validation & API intact
+   ========================================================================== */
+.proto-admission :focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.proto-adm-hero {
+  padding: 48px 0 36px;
+  background: radial-gradient(circle at 84% 20%, rgba(8, 126, 139, 0.06) 0%, rgba(22, 54, 107, 0.03) 48%, #F7F8FC 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.proto-adm-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .proto-adm-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.proto-adm-mindset {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-left: 3.5px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-lvl1);
+}
+
+.proto-adm-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.proto-adm-step {
+  padding: 18px 16px;
+  border-right: 1px solid var(--color-border);
+}
+
+.proto-adm-step:last-child {
+  border-right: 0;
+}
+
+@media (max-width: 960px) {
+  .proto-adm-steps {
+    grid-template-columns: 1fr;
+  }
+  .proto-adm-step {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .proto-adm-step:last-child {
+    border-bottom: 0;
+  }
+}
+
+.proto-adm-main-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .proto-adm-main-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.proto-adm-sidebar {
+  border-top: 1px solid var(--color-border);
+}
+
+.proto-adm-sidebar-block {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.proto-admission #admissionFormContainer {
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-navy);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lvl2);
+}
+
+.proto-admission #admissionFormContainer .form-input:focus,
+.proto-admission #admissionFormContainer .form-select:focus,
+.proto-admission #admissionFormContainer .form-textarea:focus {
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 3px rgba(8, 126, 139, 0.14);
+}
+
+/* ==========================================================================
+   10. WAVE 1 — PROGRAMS HUB & TRACK MATRIX (.proto-programs SCOPED)
+   ========================================================================== */
+.proto-programs :focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.proto-prog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.proto-prog-tab {
+  min-height: 44px;
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color var(--duration-micro) var(--ease-state),
+              border-color var(--duration-micro) var(--ease-state),
+              color var(--duration-micro) var(--ease-state);
+}
+
+.proto-prog-tab[aria-selected="true"] {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #FFFFFF;
+}
+
+.proto-matrix-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+}
+
+.proto-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  text-align: left;
+}
+
+.proto-matrix-table th,
+.proto-matrix-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.proto-matrix-table th {
+  background: #FAFBFD;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-navy);
+}
+
+.proto-matrix-row.is-hidden {
+  display: none;
+}
+
+.proto-matrix-row.is-gold {
+  background: #FEF9EC;
+}
+
+.proto-matrix-row.is-highlighted {
+  box-shadow: inset 3.5px 0 0 var(--color-teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-programs .proto-prog-tab {
+    transition: none !important;
+  }
+}

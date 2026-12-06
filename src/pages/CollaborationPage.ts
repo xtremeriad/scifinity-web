@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PAGE — COLLABORATION VIEW CONTROLLER
+   PAGE — COLLABORATION VIEW CONTROLLER (PHASE 4.4 WAVE 4)
    1. Academic, Institutional & Guardian Partnerships (SCIFINITY)
    2. Educational Publishing Overview & Catalog (ADYANTA)
    3. Student Creative & Paid Collaboration with Adyanta
@@ -129,97 +129,115 @@ export function renderCollaborationPage(): string {
   ];
 
   return `
-    <main id="main-content">
+    <main id="main-content" class="proto-collaboration">
       <!-- ================================================================= -->
-      <!-- SECTION 1: SCIFINITY ACADEMIC COLLABORATION (ORIGINAL / UNCHANGED) -->
+      <!-- 1. EDITORIAL HERO (SCIFINITY ACADEMIC COLLABORATION)              -->
       <!-- ================================================================= -->
-      <section class="section section-hero section-atmosphere-collab" ${isBn ? 'lang="bn"' : ''}>
-        <div class="container container-narrow text-center">
-          <span class="text-label mb-3" style="display: inline-block;">
-            ${isBn ? 'একাডেমিক অংশীদারিত্ব' : 'ACADEMIC PARTNERSHIP & SYNERGY'}
-          </span>
-          <h1 class="text-h1 display-title mb-4" style="color: var(--color-ink);">
-            ${isBn ? 'সহযোগিতা ও অংশীদারত্ব' : 'Academic Collaboration'}
-          </h1>
-          <p class="text-lead max-w-prose mx-auto" style="font-size: 18px; line-height: 1.65; color: var(--color-text-secondary);">
-            ${isBn 
-              ? 'অভিভাবক, শিক্ষা প্রতিষ্ঠান এবং নিবেদিত শিক্ষার্থীদের সাথে যৌথ অংশীদারিত্বের মাধ্যমে একটি গঠনমূলক শিক্ষামূলক পরিবেশ গড়ে তোলা।' 
-              : 'Fostering academic synergy between educators, institutions, guardians, and passionate learners to elevate analytical education.'}
-          </p>
+      <section class="proto-w4-hero" ${isBn ? 'lang="bn"' : ''}>
+        <div class="container">
+          <div style="max-width: 780px;">
+            <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 10px;">
+              ${isBn ? 'একাডেমিক অংশীদারিত্ব' : 'ACADEMIC PARTNERSHIP &amp; SYNERGY'}
+            </span>
+            <h1 class="text-display mb-4" style="color: var(--color-ink);">
+              ${isBn ? 'সহযোগিতা ও অংশীদারত্ব' : 'Academic Collaboration'}
+            </h1>
+            <p class="text-lead proto-w4-prose mb-0" style="color: var(--color-text-secondary);">
+              ${isBn
+                ? 'অভিভাবক, শিক্ষা প্রতিষ্ঠান এবং নিবেদিত শিক্ষার্থীদের সাথে যৌথ অংশীদারিত্বের মাধ্যমে একটি গঠনমূলক শিক্ষামূলক পরিবেশ গড়ে তোলা।'
+                : 'Fostering academic synergy between educators, institutions, guardians, and passionate learners to elevate analytical education.'}
+            </p>
+
+            <nav class="proto-collab-anchor-bar" aria-label="Collaboration sections">
+              <a href="#academic-pathways" class="proto-collab-anchor-link">
+                ${isBn ? 'সহযোগিতার ক্ষেত্রসমূহ' : 'Collaboration Pathways'}
+              </a>
+              <a href="#adyanta" class="proto-collab-anchor-link">
+                Adyanta Publishing
+              </a>
+              <a href="#student-collaboration" class="proto-collab-anchor-link">
+                Student Creative Collaboration
+              </a>
+            </nav>
+          </div>
         </div>
       </section>
 
-      <!-- Collaboration Pathways Grid -->
-      <section class="section" ${isBn ? 'lang="bn"' : ''}>
+      <!-- ================================================================= -->
+      <!-- 2. ACADEMIC COLLABORATION PATHWAYS (3-COLUMN HAIRLINE LEDGER)     -->
+      <!-- ================================================================= -->
+      <section class="proto-section" id="academic-pathways" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);" ${isBn ? 'lang="bn"' : ''}>
         <div class="container">
-          <div class="text-center max-w-prose mx-auto mb-8">
-            <span class="text-label">${isBn ? 'সহযোগিতার ক্ষেত্রসমূহ' : 'COLLABORATION PATHWAYS'}</span>
-            <h2 class="text-h2 mt-2 mb-3">
+          <div class="proto-w4-prose mb-8">
+            <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 8px;">
+              ${isBn ? 'সহযোগিতার ক্ষেত্রসমূহ' : 'COLLABORATION PATHWAYS'}
+            </span>
+            <h2 class="text-h2 mb-3" style="color: var(--color-ink);">
               ${isBn ? 'আমরা যেভাবে একসাথে কাজ করি' : 'How We Work Together'}
             </h2>
-            <p class="text-lead text-muted" style="font-size: 16px;">
-              ${isBn 
-                ? 'শিক্ষার মানোন্নয়ন ও শিক্ষার্থীদের দীর্ঘমেয়াদী সফলতার জন্য সমন্বিত প্রচেষ্টা।' 
+            <p class="text-lead text-muted mb-0">
+              ${isBn
+                ? 'শিক্ষার মানোন্নয়ন ও শিক্ষার্থীদের দীর্ঘমেয়াদী সফলতার জন্য সমন্বিত প্রচেষ্টা।'
                 : 'Targeted initiatives designed to nurture deep understanding, mentorship, and educational access.'}
             </p>
           </div>
 
-          <div class="grid grid-3 gap-6">
-            <!-- Pathway 1: Guardian Partnership -->
-            <div class="card card-interactive" style="padding: var(--space-6); border-top: 4px solid var(--color-primary); display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="proto-collab-grid-3">
+            <!-- Pathway 01 -->
+            <div class="proto-collab-ruled">
               <div>
-                <span class="text-label" style="font-size: 11px; margin-bottom: 4px; display: block;">PATHWAY 01</span>
-                <h3 class="text-h4 mb-2" style="color: var(--color-primary); font-size: 20px;">
+                <span class="proto-w4-index">PATHWAY 01</span>
+                <h3 class="text-h4 mb-2" style="color: var(--color-ink); font-size: 20px;">
                   ${isBn ? 'অভিভাবক অংশীদারিত্ব' : 'Guardian Partnership'}
                 </h3>
-                <p class="text-body text-muted mb-4" style="font-size: 14.5px; line-height: 1.6;">
-                  ${isBn 
-                    ? 'শিক্ষার্থীর অগ্রগতি, মানসিক প্রস্তুতি এবং দুর্বলতা চিহ্নিতকরণে অভিভাবকের সাথে সরাসরি ও নিয়মিত যোগাযোগ।' 
+                <p class="text-body text-muted mb-5" style="font-size: 14.5px; line-height: 1.65;">
+                  ${isBn
+                    ? 'শিক্ষার্থীর অগ্রগতি, মানসিক প্রস্তুতি এবং দুর্বলতা চিহ্নিতকরণে অভিভাবকের সাথে সরাসরি ও নিয়মিত যোগাযোগ।'
                     : 'Transparent, regular academic debugging and continuous dialogue with parents to nurture the student’s confidence and discipline.'}
                 </p>
               </div>
-              <div class="mt-auto pt-3" style="border-top: 1px solid var(--color-border-subtle);">
-                <a href="/admission?type=consultation" class="text-small" style="font-weight: 700; color: var(--color-primary);">
+              <div>
+                <a href="/admission?type=consultation" class="text-small" style="font-weight: 700; color: var(--color-navy);">
                   ${isBn ? 'কাউন্সেলিং বুক করুন &rarr;' : 'Book Consultation &rarr;'}
                 </a>
               </div>
             </div>
 
-            <!-- Pathway 2: Institutional Outreach -->
-            <div class="card card-interactive" style="padding: var(--space-6); border-top: 4px solid var(--color-purple); display: flex; flex-direction: column; justify-content: space-between;">
+            <!-- Pathway 02 -->
+            <div class="proto-collab-ruled">
               <div>
-                <span class="text-label" style="font-size: 11px; margin-bottom: 4px; display: block; color: var(--color-purple);">PATHWAY 02</span>
-                <h3 class="text-h4 mb-2" style="color: var(--color-purple); font-size: 20px;">
+                <span class="proto-w4-index">PATHWAY 02</span>
+                <h3 class="text-h4 mb-2" style="color: var(--color-ink); font-size: 20px;">
                   ${isBn ? 'প্রতিষ্ঠান ও একাডেমিক আউটরিচ' : 'Institutional Outreach'}
                 </h3>
-                <p class="text-body text-muted mb-4" style="font-size: 14.5px; line-height: 1.6;">
-                  ${isBn 
-                    ? 'বিজ্ঞান ও গণিতের মৌলিক ধারণার উপর সেমিনার, সমস্যা সমাধান কর্মশালা এবং একাডেমিক এক্সচেঞ্জ।' 
+                <p class="text-body text-muted mb-5" style="font-size: 14.5px; line-height: 1.65;">
+                  ${isBn
+                    ? 'বিজ্ঞান ও গণিতের মৌলিক ধারণার উপর সেমিনার, সমস্যা সমাধান কর্মশালা এবং একাডেমিক এক্সচেঞ্জ।'
                     : 'Specialized problem-solving workshops, first-principles science seminars, and pedagogical exchanges for educational institutions.'}
                 </p>
               </div>
-              <div class="mt-auto pt-3" style="border-top: 1px solid var(--color-border-subtle);">
-                <a href="mailto:${scifinityContact.email}?subject=Institutional%20Collaboration%20Inquiry" class="text-small" style="font-weight: 700; color: var(--color-purple);">
+              <div>
+                <a href="mailto:${scifinityContact.email}?subject=Institutional%20Collaboration%20Inquiry" class="text-small" style="font-weight: 700; color: var(--color-navy);">
                   ${isBn ? 'প্রস্তাব পাঠান &rarr;' : 'Send Proposal &rarr;'}
                 </a>
               </div>
             </div>
 
-            <!-- Pathway 3: Peer Mentorship & Golden Seat -->
-            <div class="card card-interactive" style="padding: var(--space-6); border-top: 4px solid var(--color-gold); display: flex; flex-direction: column; justify-content: space-between;">
+            <!-- Pathway 03 -->
+            <div class="proto-collab-ruled">
               <div>
-                <span class="text-label" style="font-size: 11px; margin-bottom: 4px; display: block; color: var(--color-gold-dark);">PATHWAY 03</span>
-                <h3 class="text-h4 mb-2" style="color: #92400E; font-size: 20px;">
-                  ${isBn ? 'সহপাঠী মনোনয়ন ও স্কলারশিপ' : 'Peer Nomination & Access'}
+                <span class="proto-w4-index">PATHWAY 03</span>
+                <h3 class="text-h4 mb-2" style="color: var(--color-ink); font-size: 20px;">
+                  ${isBn ? 'সহপাঠী মনোনয়ন ও স্কলারশিপ' : 'Peer Nomination &amp; Access'}
                 </h3>
-                <p class="text-body text-muted mb-4" style="font-size: 14.5px; line-height: 1.6;">
-                  ${isBn 
-                    ? 'মেধাবী ও আগ্রহী কিন্তু আর্থিক অসচ্ছল শিক্ষার্থীদের দ্য গোল্ডেন সিটের জন্য সহপাঠী বা শিক্ষকদের মনোনয়ন।' 
+                <p class="text-body text-muted mb-5" style="font-size: 14.5px; line-height: 1.65;">
+                  ${isBn
+                    ? 'মেধাবী ও আগ্রহী কিন্তু আর্থিক অসচ্ছল শিক্ষার্থীদের দ্য গোল্ডেন সিটের জন্য সহপাঠী বা শিক্ষকদের মনোনয়ন।'
                     : 'Empowering teachers and peers to nominate hardworking, financially constrained students for 100% tuition coverage under The Golden Seat.'}
                 </p>
               </div>
-              <div class="mt-auto pt-3" style="border-top: 1px solid var(--color-border-subtle);">
-                <a href="/golden-seat" class="text-small" style="font-weight: 700; color: #92400E;">
+              <div>
+                <a href="/golden-seat" class="text-small" style="font-weight: 700; color: var(--color-navy);" data-route="/golden-seat">
                   ${isBn ? 'মনোনয়ন পদ্ধতি দেখুন &rarr;' : 'View Nomination &rarr;'}
                 </a>
               </div>
@@ -229,240 +247,216 @@ export function renderCollaborationPage(): string {
       </section>
 
       <!-- ================================================================= -->
-      <!-- SECTION 2: ADYANTA PUBLISHING INTRODUCTION & PRODUCTS OVERVIEW    -->
+      <!-- 3. ADYANTA PUBLISHING OVERVIEW, CATALOG & QR HUB                  -->
       <!-- ================================================================= -->
-      <section class="section section-surface" id="adyanta">
+      <section class="proto-section" id="adyanta" style="background: #FAFBFD; border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <!-- Adyanta Header & Narrative Card -->
-          <div class="card card-elevated mb-8" style="padding: var(--space-8); background: #FFFFFF;">
-            <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
-              <span class="text-label" style="color: var(--color-primary); font-size: 12px; letter-spacing: 0.08em;">
-                PUBLISHING COLLABORATION
+          <div class="proto-collab-split mb-10">
+            <!-- Left: Publishing Identity & Narrative -->
+            <div>
+              <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 8px;">
+                PUBLISHING COLLABORATION &middot; INDEPENDENT PUBLISHING BUSINESS
               </span>
-              <span class="badge badge-accent">Independent Publishing Business</span>
-            </div>
-
-            <h2 class="text-h2 mb-1" style="font-size: 32px; color: var(--color-ink);">Adyanta</h2>
-            <p class="text-lead mb-4" style="font-size: 18px; font-weight: 600; color: var(--color-text-secondary);">
-              Educational Publishing &amp; Learning Products
-            </p>
-
-            <!-- Primary Taglines -->
-            <div class="p-4 mb-5" style="background: var(--color-surface-muted); border-left: 4px solid var(--color-primary); border-radius: var(--radius-sm);">
-              <p lang="bn" style="font-size: 18px; font-weight: 700; color: var(--color-ink); margin-bottom: 2px;">
-                কৌতূহল থেকে জ্ঞানের পথে।
+              <h2 class="text-h2 mb-1" style="font-size: 32px; color: var(--color-ink);">Adyanta</h2>
+              <p class="text-lead mb-4" style="font-size: 18px; font-weight: 600; color: var(--color-text-secondary);">
+                Educational Publishing &amp; Learning Products
               </p>
-              <p style="font-size: 15px; color: var(--color-text-muted); font-style: italic; margin: 0;">
-                From Curiosity to Knowledge.
+
+              <div class="proto-collab-quote">
+                <p lang="bn" style="font-size: 18px; font-weight: 700; color: var(--color-ink); margin: 0 0 4px;">
+                  কৌতূহল থেকে জ্ঞানের পথে।
+                </p>
+                <p style="font-size: 15px; color: var(--color-text-muted); font-style: italic; margin: 0;">
+                  From Curiosity to Knowledge.
+                </p>
+              </div>
+
+              <p class="text-body mb-4" style="font-size: 16px; line-height: 1.7; color: var(--color-text);">
+                Adyanta is an independent educational publishing business offering thoughtfully designed learning products that make learning engaging, enjoyable, and meaningful.
               </p>
+
+              <div class="proto-collab-notice mb-5">
+                <strong style="color: var(--color-ink); font-weight: 700;">Independent Ecosystem Notice:</strong>
+                Adyanta is an independent educational publishing business and is not a department of SCIFINITY.
+              </div>
+
+              <div class="pt-4" style="border-top: 1px solid var(--color-border);">
+                <span class="text-label mb-2" style="display: block; font-size: 11px;">OUR LEARNING VALUES</span>
+                <div class="proto-collab-values">
+                  <span lang="bn" class="proto-collab-values-bn">
+                    জ্ঞান &bull; কৌতূহল &bull; আনন্দ &bull; বিকাশ
+                  </span>
+                  <span class="proto-collab-values-en">
+                    <span class="proto-collab-values-sep" aria-hidden="true">|</span>
+                    <span>Knowledge &bull; Curiosity &bull; Joy &bull; Development</span>
+                  </span>
+                </div>
+              </div>
             </div>
 
-            <p class="text-body mb-4" style="font-size: 16px; line-height: 1.65; color: var(--color-text);">
-              Adyanta is an independent educational publishing business offering thoughtfully designed learning products that make learning engaging, enjoyable, and meaningful.
-            </p>
-
-            <div style="padding: var(--space-4); margin-bottom: var(--space-6); background: #F1F5F9; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.6;">
-              <strong style="color: var(--color-ink); font-weight: 700;">Independent Ecosystem Notice:</strong> Adyanta is an independent educational publishing business and is not a department of SCIFINITY.
-            </div>
-
-            <!-- Learning Values -->
-            <div class="pt-4" style="border-top: 1px solid var(--color-border);">
-              <span class="text-label mb-2" style="display: block; font-size: 11px;">OUR LEARNING VALUES</span>
-              <div class="flex items-center gap-3 flex-wrap">
-                <span lang="bn" style="font-size: 16px; font-weight: 700; color: var(--color-ink);">
-                  জ্ঞান &bull; কৌতূহল &bull; আনন্দ &bull; বিকাশ
+            <!-- Right: QR Hub + Availability + Contact -->
+            <div class="flex flex-col gap-6">
+              <div class="proto-collab-qr-box">
+                <span class="text-label" style="display: block; font-size: 11px; color: var(--color-navy);">
+                  CONNECT WITH ADYANTA
                 </span>
-                <span style="color: #94A3B8; font-size: 14px;">|</span>
-                <span style="font-size: 14.5px; color: var(--color-text-muted); font-weight: 500;">
-                  Knowledge &bull; Curiosity &bull; Joy &bull; Development
-                </span>
+                <div class="proto-collab-qr-frame">
+                  <img
+                    src="${adyantaQrUrl}"
+                    alt="Connect with Adyanta QR Code"
+                    width="140"
+                    height="140"
+                    loading="lazy"
+                    decoding="async"
+                    style="width: 140px; height: 140px; object-fit: contain; display: block;"
+                  />
+                </div>
+                <p class="text-small text-muted mx-auto mb-0" style="max-width: 260px; line-height: 1.5;">
+                  Scan to access Adyanta's official social hub, book catalogue &amp; product availability.
+                </p>
+              </div>
+
+              <div class="p-6" style="background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+                <span class="text-label mb-1" style="display: block; font-size: 11px;">AVAILABILITY &amp; DISTRIBUTION</span>
+                <p class="text-body mb-1" style="font-weight: 600; color: var(--color-ink);">
+                  Available through stationery shops and libraries.
+                </p>
+                <p lang="bn" class="text-small mb-4" style="color: var(--color-navy); font-weight: 600;">
+                  আজই সংগ্রহ করুন—আপনার নিকটস্থ স্টেশনারি ও লাইব্রেরি থেকে।
+                </p>
+
+                <div class="pt-4 mb-4" style="border-top: 1px solid var(--color-border);">
+                  <span class="text-label mb-1" style="display: block; font-size: 11px;">LOCATION</span>
+                  <p class="text-body mb-0" style="font-weight: 600; color: var(--color-ink);">Banglabazar, Dhaka</p>
+                </div>
+
+                <div class="pt-4" style="border-top: 1px solid var(--color-border);">
+                  <span class="text-label mb-2" style="display: block; font-size: 11px;">ADYANTA CONTACT</span>
+                  <ul class="flex flex-col gap-2" style="list-style: none; padding: 0; margin: 0;">
+                    <li>
+                      <a href="tel:01512392682" style="color: var(--color-ink); font-weight: 600; font-size: 14.5px; text-decoration: none;">
+                        Phone: 01512-392682
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://wa.me/8801512392682" target="_blank" rel="noopener noreferrer" style="color: #15803D; font-weight: 600; font-size: 14.5px; text-decoration: none;">
+                        WhatsApp: 01512-392682
+                      </a>
+                    </li>
+                    <li>
+                      <a href="mailto:team.adyanta@gmail.com" style="color: var(--color-navy); font-weight: 600; font-size: 14.5px; text-decoration: none;">
+                        Email: team.adyanta@gmail.com
+                      </a>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Adyanta Products Section -->
-          <div class="mb-8">
-            <div class="mb-5">
-              <span class="text-label">PRODUCT PORTFOLIO</span>
-              <h3 class="text-h3 mt-1" style="font-size: 24px;">Our Products</h3>
+          <!-- Adyanta Products (4-Column Hairline Strip) -->
+          <div>
+            <div class="mb-6">
+              <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 6px;">PRODUCT PORTFOLIO</span>
+              <h3 class="text-h3 mb-0" style="color: var(--color-ink);">Our Products</h3>
             </div>
 
-            <div class="grid grid-4 gap-4">
-              ${adyantaProducts.map(p => `
-                <div class="card card-interactive" style="padding: var(--space-5); display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="proto-collab-grid-4">
+              ${adyantaProducts.map((p, idx) => `
+                <div class="proto-collab-ruled">
                   <div>
-                    <h4 class="text-h4 mb-2" style="font-size: 18px; color: var(--color-primary);">${p.title}</h4>
-                    <p class="text-body text-muted" style="font-size: 14px; line-height: 1.55;" ${isBn ? 'lang="bn"' : ''}>${isBn ? p.descBn : p.desc}</p>
+                    <span class="proto-w4-index">0${idx + 1}</span>
+                    <h4 class="text-h4 mb-2" style="font-size: 18px; color: var(--color-ink);">${p.title}</h4>
+                    <p class="text-body text-muted mb-0" style="font-size: 14px; line-height: 1.6;" ${isBn ? 'lang="bn"' : ''}>
+                      ${isBn ? p.descBn : p.desc}
+                    </p>
                   </div>
                 </div>
               `).join('')}
-            </div>
-          </div>
-
-          <!-- Adyanta Distribution, Location, Contact & QR Hub -->
-          <div class="grid grid-2 gap-6 items-stretch">
-            <!-- Left Card: Distribution, Location & Contact -->
-            <div class="card card-elevated" style="padding: var(--space-6); background: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;">
-              <div>
-                <!-- Availability / Distribution -->
-                <div class="mb-5">
-                  <span class="text-label mb-1" style="display: block; font-size: 11px;">AVAILABILITY &amp; DISTRIBUTION</span>
-                  <p class="text-body" style="font-weight: 600; font-size: 15.5px; color: var(--color-ink); margin-bottom: 4px;">
-                    Available through stationery shops and libraries.
-                  </p>
-                  <p lang="bn" class="text-small" style="color: var(--color-primary); font-weight: 600; margin: 0;">
-                    আজই সংগ্রহ করুন—আপনার নিকটস্থ স্টেশনারি ও লাইব্রেরি থেকে।
-                  </p>
-                </div>
-
-                <!-- Location -->
-                <div class="mb-5 pt-4" style="border-top: 1px solid var(--color-border-subtle);">
-                  <span class="text-label mb-1" style="display: block; font-size: 11px;">LOCATION</span>
-                  <p class="text-body" style="font-weight: 600; color: var(--color-ink); margin: 0;">
-                    📍 Banglabazar, Dhaka
-                  </p>
-                </div>
-              </div>
-
-              <!-- Adyanta Contact Details -->
-              <div class="pt-4" style="border-top: 1px solid var(--color-border);">
-                <span class="text-label mb-2" style="display: block; font-size: 11px;">ADYANTA CONTACT</span>
-                <ul class="flex flex-col gap-2" style="list-style: none; padding: 0; margin: 0;">
-                  <li>
-                    <a href="tel:01512392682" class="footer-link flex items-center gap-2" style="color: var(--color-ink); font-weight: 600; font-size: 14.5px; white-space: nowrap;">
-                      <span aria-hidden="true">📞</span>
-                      <span>01512-392682</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://wa.me/8801512392682" target="_blank" rel="noopener noreferrer" class="footer-link flex items-center gap-2" style="color: #15803D; font-weight: 600; font-size: 14.5px; white-space: nowrap;">
-                      <span aria-hidden="true">💬</span>
-                      <span>01512-392682</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="mailto:team.adyanta@gmail.com" class="footer-link flex items-center gap-2" style="color: var(--color-ink); font-weight: 600; font-size: 14.5px; white-space: nowrap;">
-                      <span aria-hidden="true">✉️</span>
-                      <span>team.adyanta@gmail.com</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Right Card: Adyanta QR & Social Hub -->
-            <div class="card card-elevated" style="padding: var(--space-6); background: #FFFFFF; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-              <span class="text-label mb-3" style="display: block; font-size: 12px; letter-spacing: 0.06em;">
-                CONNECT WITH ADYANTA
-              </span>
-
-              <div class="p-3 mb-3" style="background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-md); display: inline-block; box-shadow: var(--shadow-lvl2);">
-                <img 
-                  src="${adyantaQrUrl}" 
-                  alt="Connect with Adyanta QR Code" 
-                  width="140" 
-                  height="140" 
-                  loading="lazy" 
-                  decoding="async" 
-                  style="width: 140px; height: 140px; object-fit: contain; background: #FFFFFF; display: block; margin: 0 auto;" 
-                />
-              </div>
-
-              <p class="text-small text-muted" style="max-width: 260px; line-height: 1.4; margin: 0;">
-                Scan to access Adyanta's official social hub, book catalogue &amp; product availability.
-              </p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ================================================================= -->
-      <!-- SECTION 3: STUDENT COLLABORATION WITH ADYANTA                     -->
+      <!-- 4. STUDENT COLLABORATION WITH ADYANTA                             -->
       <!-- ================================================================= -->
-      <section class="section" id="student-collaboration">
+      <section class="proto-section" id="student-collaboration" style="background: #FFFFFF;">
         <div class="container">
-          <!-- Header Banner -->
-          <div class="card card-elevated mb-8" style="padding: var(--space-8); background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);">
-            <div class="max-w-prose">
-              <span class="text-label mb-2" style="display: inline-block; color: var(--color-primary);">
-                STUDENT COLLABORATION WITH ADYANTA
-              </span>
-              <h2 class="text-h2 mb-3" style="font-size: 30px; color: var(--color-ink);">
-                Create. Contribute. Experience the Real World.
-              </h2>
-              <p class="text-lead mb-4" style="font-size: 17px; line-height: 1.65; color: var(--color-text-secondary);">
-                SCIFINITY's collaboration with Adyanta creates opportunities for students to participate in real publishing, creative, and promotional work while they are still students.
-              </p>
-              <div class="p-4" style="background: #EFF6FF; border: 1px solid #DBEAFE; border-radius: var(--radius-sm);">
-                <p class="text-small" style="color: #1E40AF; line-height: 1.6; margin: 0;">
-                  <strong>Access &amp; Selection:</strong> Anyone can apply. SCIFINITY students receive priority because they are already part of our learning community and are easier for us to connect with and support. Participation is subject to a general screening process and the requirements of the particular project.
-                </p>
-              </div>
+          <!-- Section Intro -->
+          <div class="proto-w4-prose mb-8">
+            <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 8px;">
+              STUDENT COLLABORATION WITH ADYANTA
+            </span>
+            <h2 class="text-h2 mb-3" style="color: var(--color-ink);">
+              Create. Contribute. Experience the Real World.
+            </h2>
+            <p class="text-lead text-muted mb-4">
+              SCIFINITY's collaboration with Adyanta creates opportunities for students to participate in real publishing, creative, and promotional work while they are still students.
+            </p>
+            <div class="proto-collab-notice">
+              <strong style="color: var(--color-ink);">Access &amp; Selection:</strong> Anyone can apply. SCIFINITY students receive priority because they are already part of our learning community and are easier for us to connect with and support. Participation is subject to a general screening process and the requirements of the particular project.
             </div>
           </div>
 
-          <!-- Collaboration Roles -->
-          <div class="mb-8">
+          <!-- Collaboration Roles (2x2 Matrix + Other Creative Roles) -->
+          <div class="mb-10">
             <div class="mb-5">
-              <span class="text-label">COLLABORATION ROLES</span>
-              <h3 class="text-h3 mt-1" style="font-size: 24px;">Explore Available Roles</h3>
+              <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 6px;">COLLABORATION ROLES</span>
+              <h3 class="text-h3 mb-0" style="color: var(--color-ink);">Explore Available Roles</h3>
             </div>
 
-            <div class="grid grid-4 gap-4 mb-4">
-              ${collaborationRoles.map(r => `
-                <div class="card card-interactive flex flex-col justify-between" style="padding: var(--space-5);" ${isBn ? 'lang="bn"' : ''}>
-                  <div>
-                    <h4 class="text-h4 mb-2" style="font-size: 18px; color: var(--color-ink);">${isBn ? r.roleBn : r.role}</h4>
-                    <p class="text-body text-muted" style="font-size: 14px; line-height: 1.55; margin: 0;">
-                      ${isBn ? r.descBn : r.desc}
-                    </p>
-                  </div>
+            <div class="proto-collab-matrix-2x2 mb-5">
+              ${collaborationRoles.map((r, idx) => `
+                <div class="proto-collab-matrix-cell" ${isBn ? 'lang="bn"' : ''}>
+                  <span class="proto-w4-index">0${idx + 1}</span>
+                  <h4 class="text-h4 mb-2" style="font-size: 18px; color: var(--color-ink);">${isBn ? r.roleBn : r.role}</h4>
+                  <p class="text-body text-muted mb-0" style="font-size: 14.5px; line-height: 1.6;">
+                    ${isBn ? r.descBn : r.desc}
+                  </p>
                 </div>
               `).join('')}
             </div>
 
-            <!-- Other Creative Roles Card -->
-            <div class="card card-interactive" style="padding: var(--space-5); background: #F8FAFC; border: 1.5px dashed var(--color-border);">
-              <div class="flex items-center gap-2 mb-2">
-                <span class="badge badge-accent">Flexible Opportunity</span>
-                <h4 class="text-h4" style="font-size: 17px; color: var(--color-ink); margin: 0;">Other Creative Roles</h4>
-              </div>
-              <p class="text-small text-muted" style="line-height: 1.6; margin: 0;">
+            <div class="p-5" style="background: #FAFBFD; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-sm);">
+              <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 6px;">
+                FLEXIBLE OPPORTUNITY
+              </span>
+              <h4 class="text-h4 mb-1" style="font-size: 17px; color: var(--color-ink);">Other Creative Roles</h4>
+              <p class="text-small text-muted mb-0" style="line-height: 1.6;">
                 Depending on Adyanta's needs, students may also participate in other roles that align with their skills and the values of the collaboration. Roles adapt flexibly according to ongoing publishing and creative requirements.
               </p>
             </div>
           </div>
 
-          <!-- Paid Student Collaboration Callout Card -->
-          <div class="card card-gold card-elevated mb-8" style="padding: var(--space-7);">
-            <div class="flex items-center gap-2 mb-2">
-              <span class="badge badge-gold">COMPENSATION &amp; VALUE</span>
-            </div>
-            <h3 class="text-h3 mb-2" style="font-size: 22px; color: #78350F;">
-              Paid Student Collaboration
-            </h3>
-            <p class="text-lead" style="font-size: 16.5px; line-height: 1.65; color: #451A03; margin-bottom: var(--space-2);">
+          <!-- Paid Student Collaboration Charter -->
+          <div class="proto-collab-gold-charter mb-10">
+            <span class="text-label" style="color: #78350F; display: block; margin-bottom: 6px;">
+              COMPENSATION &amp; VALUE
+            </span>
+            <h3 class="text-h3 mb-2" style="font-size: 22px; color: #78350F;">Paid Student Collaboration</h3>
+            <p class="text-lead mb-2" style="font-size: 16.5px; line-height: 1.65; color: #451A03;">
               Selected students will receive reasonable compensation for approved collaborative work.
             </p>
-            <p class="text-small" style="color: #78350F; line-height: 1.6; margin: 0;">
+            <p class="text-small mb-0" style="color: #78350F; line-height: 1.6;">
               This is not simply an unpaid extracurricular activity. Students can contribute to meaningful creative and promotional work while receiving reasonable payment for approved assignments. (Assignments, scope, and compensation depend on project approval and specific milestone deliverables).
             </p>
           </div>
 
-          <!-- Benefits Card Deck (4 Cards) -->
-          <div class="mb-8">
-            <div class="mb-5">
-              <span class="text-label">STUDENT GROWTH</span>
-              <h3 class="text-h3 mt-1" style="font-size: 24px;">Benefits of Participating</h3>
+          <!-- Benefits of Participating (4-Column Hairline Strip) -->
+          <div class="mb-10">
+            <div class="mb-6">
+              <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 6px;">STUDENT GROWTH</span>
+              <h3 class="text-h3 mb-0" style="color: var(--color-ink);">Benefits of Participating</h3>
             </div>
 
-            <div class="grid grid-4 gap-4">
+            <div class="proto-collab-grid-4">
               ${studentBenefits.map((b, idx) => `
-                <div class="card card-interactive flex flex-col justify-between" style="padding: var(--space-5); border-top: 3px solid var(--color-primary);" ${isBn ? 'lang="bn"' : ''}>
+                <div class="proto-collab-ruled" ${isBn ? 'lang="bn"' : ''}>
                   <div>
-                    <span class="text-label" style="font-size: 11px; display: block; margin-bottom: 4px;">CARD 0${idx + 1}</span>
-                    <h4 class="text-h4 mb-2" style="font-size: 17px; color: var(--color-ink);">${isBn ? b.titleBn : b.title}</h4>
-                    <p class="text-body text-muted" style="font-size: 14px; line-height: 1.55; margin: 0;">
+                    <span class="proto-w4-index">0${idx + 1}</span>
+                    <h4 class="text-h4 mb-2" style="font-size: 16.5px; color: var(--color-ink);">${isBn ? b.titleBn : b.title}</h4>
+                    <p class="text-body text-muted mb-0" style="font-size: 14px; line-height: 1.6;">
                       ${isBn ? b.descBn : b.desc}
                     </p>
                   </div>
@@ -471,34 +465,36 @@ export function renderCollaborationPage(): string {
             </div>
           </div>
 
-          <!-- Message for Guardians Section -->
-          <div class="card card-elevated mb-8" style="padding: var(--space-8); background: linear-gradient(180deg, #F0FDF4 0%, #DCFCE7 100%); border: 1.5px solid #86EFAC;">
-            <span class="text-label mb-2" style="display: inline-block; color: #15803D;">MESSAGE FOR GUARDIANS</span>
-            <h3 class="text-h2 mb-3" style="font-size: 26px; color: #14532D;">
+          <!-- Message for Guardians Charter -->
+          <div class="proto-collab-guardian-charter mb-10">
+            <span class="text-label mb-2" style="display: block; color: #15803D;">MESSAGE FOR GUARDIANS</span>
+            <h3 class="text-h2 mb-3" style="font-size: 24px; color: #14532D;">
               LET YOUR CHILD LEARN BEYOND THE CLASSROOM.
             </h3>
             <p class="text-lead mb-3" style="font-size: 17px; font-weight: 600; color: #166534; line-height: 1.6;">
               Give them an opportunity to experience creativity, responsibility, communication, and real-world business while they are still students.
             </p>
-            <p class="text-body" style="font-size: 15px; color: #14532D; line-height: 1.65; margin: 0;">
+            <p class="text-body mb-0" style="font-size: 15px; color: #14532D; line-height: 1.65;">
               With your encouragement, your child can explore meaningful work, discover their strengths, earn through approved assignments, and gain experiences that may help them long after their student years.
             </p>
           </div>
 
-          <!-- How the Collaboration Works (5-Step Process) -->
-          <div class="mb-8">
-            <div class="text-center max-w-prose mx-auto mb-6">
-              <span class="text-label">PROCESS OVERVIEW</span>
-              <h3 class="text-h3 mt-1" style="font-size: 24px;">How the Collaboration Works</h3>
-              <p class="text-small text-muted mt-1">A transparent, step-by-step path from application to approved compensation.</p>
+          <!-- How the Collaboration Works (5-Column Progression Bar) -->
+          <div class="mb-10">
+            <div class="mb-6">
+              <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 6px;">PROCESS OVERVIEW</span>
+              <h3 class="text-h3 mb-1" style="color: var(--color-ink);">How the Collaboration Works</h3>
+              <p class="text-small text-muted mb-0">
+                A transparent, step-by-step path from application to approved compensation.
+              </p>
             </div>
 
-            <div class="grid grid-5 gap-3">
+            <div class="proto-collab-steps-5">
               ${workflowSteps.map(s => `
-                <div class="card card-interactive" style="padding: var(--space-5); text-align: center; background: #FFFFFF;" ${isBn ? 'lang="bn"' : ''}>
-                  <span class="badge badge-primary mb-2" style="font-size: 11px; padding: 2px 8px;">STEP ${s.step}</span>
+                <div class="proto-collab-step-cell" ${isBn ? 'lang="bn"' : ''}>
+                  <span class="proto-w4-index">STEP ${s.step}</span>
                   <h4 class="text-h4 mb-1" style="font-size: 16px; color: var(--color-ink);">${isBn ? s.titleBn : s.title}</h4>
-                  <p class="text-small text-muted" style="font-size: 13px; line-height: 1.45; margin: 0;">
+                  <p class="text-small text-muted mb-0" style="font-size: 13.5px; line-height: 1.55;">
                     ${isBn ? s.descBn : s.desc}
                   </p>
                 </div>
@@ -506,18 +502,18 @@ export function renderCollaborationPage(): string {
             </div>
           </div>
 
-          <!-- Eligibility & Call to Action -->
-          <div class="card card-elevated" style="padding: var(--space-7); background: #FFFFFF; text-align: center;">
-            <h3 class="text-h3 mb-2" style="font-size: 22px;">Ready to Explore Student Creative Collaboration?</h3>
-            <p class="text-body text-muted mb-5 max-w-prose mx-auto" style="font-size: 15px; line-height: 1.6;">
+          <!-- Eligibility & Student Application CTA -->
+          <div class="pt-6" style="border-top: 1px solid var(--color-border);">
+            <h3 class="text-h3 mb-2" style="color: var(--color-ink);">Ready to Explore Student Creative Collaboration?</h3>
+            <p class="text-body text-muted mb-5 proto-w4-prose" style="font-size: 15px; line-height: 1.65;">
               Tell us about your interests, writing skills, presentation abilities, or creative ideas. Anyone can apply, with priority given to enrolled SCIFINITY students.
             </p>
-            <div class="flex gap-4 justify-center flex-wrap">
+            <div class="flex gap-3 flex-wrap">
               <a href="https://wa.me/8801512392682?text=Hello%20Adyanta,%20I%20am%20interested%20in%20Student%20Creative%20Collaboration" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-md">
-                💬 Apply via WhatsApp: 01512-392682
+                Apply via WhatsApp: 01512-392682
               </a>
               <a href="mailto:team.adyanta@gmail.com?subject=Student%20Creative%20Collaboration%20Application" class="btn btn-secondary btn-md">
-                ✉️ Apply via Email: team.adyanta@gmail.com
+                Apply via Email: team.adyanta@gmail.com
               </a>
             </div>
           </div>
@@ -525,24 +521,24 @@ export function renderCollaborationPage(): string {
       </section>
 
       <!-- ================================================================= -->
-      <!-- SECTION 4: GENERAL COLLABORATION DISCUSSION CTA (SCIFINITY)       -->
+      <!-- 5. FINAL DARK CTA (SCIFINITY INSTITUTIONAL DISCUSSION)            -->
       <!-- ================================================================= -->
-      <section class="section section-dark text-center" ${isBn ? 'lang="bn"' : ''}>
+      <section class="proto-section section-dark text-center" ${isBn ? 'lang="bn"' : ''}>
         <div class="container container-narrow">
           <h2 class="text-h2 mb-4" style="color: #FFFFFF;">
             ${isBn ? 'যৌথ উদ্যোগ বা আলোচনার জন্য যোগাযোগ করুন' : 'Initiate an Institutional or Academic Discussion'}
           </h2>
-          <p class="text-lead mb-6 mx-auto" style="color: #94A3B8; max-width: 600px;">
+          <p class="text-lead mb-6 mx-auto" style="color: #CBD5E1; max-width: 600px;">
             ${isBn
               ? 'আমরা অভিভাবক ও শিক্ষকদের সাথে খোলামেলা আলোচনার সুযোগকে অগ্রাধিকার দেই।'
               : 'Whether you represent an academic institution, are a parent seeking guidance, or wish to explore a collaborative initiative with SCIFINITY, we welcome your direct communication.'}
           </p>
           <div class="flex gap-4 justify-center flex-wrap">
             <a href="https://wa.me/88${scifinityContact.whatsapp.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-              💬 WhatsApp: ${scifinityContact.whatsapp}
+              WhatsApp: ${scifinityContact.whatsapp}
             </a>
             <a href="mailto:${scifinityContact.email}" class="btn btn-outline-white btn-lg">
-              ✉️ Email: ${scifinityContact.email}
+              Email: ${scifinityContact.email}
             </a>
           </div>
         </div>

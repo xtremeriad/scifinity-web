@@ -1,16 +1,14 @@
 /* ==========================================================================
-   PAGE 01 — HOME VIEW CONTROLLER
-   SCIFINITY Design System V2.0 — Reference Implementation
-   Modern Technology + Education Visual Identity with 3D Depth Hierarchy
-   ABSOLUTE CONTENT LOCK: All text, data relationships & section order preserved
+   PAGE 01 — HOME VIEW CONTROLLER (PHASE 3.1 PROTOTYPE 1)
+   Editorial Experience: Reduced card count (10 cards), <= 6,500px height,
+   <= 4 centered sections, interactive Hero/Loop/Bridge, preserved verbatim copy.
    ========================================================================== */
 
 import { HOME_CONTENT } from '../content/en/home.ts';
 import { BANGLA_CONTENT } from '../content/bn/index.ts';
-import { renderLearningSystemFlow } from '../components/signature/LearningSystemFlow.ts';
-import { renderTenMinuteBridge } from '../components/signature/TenMinuteBridge.ts';
-import { renderStudentDevelopmentPath } from '../components/signature/StudentDevelopmentPath.ts';
-import { renderHeroVisual } from '../components/signature/HeroVisual.ts';
+import { renderHeroVisual, bindHeroVisualEvents } from '../components/signature/HeroVisual.ts';
+import { renderHomeLearningLoopPreview, bindHomeLearningLoopEvents } from '../components/signature/LearningSystemFlow.ts';
+import { renderHomeBridgePreview, bindHomeBridgeEvents } from '../components/signature/TenMinuteBridge.ts';
 import { store } from '../state/store.ts';
 
 export function renderHomePage(): string {
@@ -19,24 +17,19 @@ export function renderHomePage(): string {
   const bn = BANGLA_CONTENT;
 
   return `
-    <main id="main-content">
-      <!-- ==================================================================
-           Section 01: Hero (Technology + Education 3D Atmosphere)
-           ================================================================== -->
-      <section class="section section-hero">
+    <main id="main-content" class="proto-home">
+      <!-- 1. Asymmetric Hero + Institutional Ledger Strip -->
+      <section class="proto-hero">
         <div class="container">
-          <div class="grid grid-hero items-center mb-8">
-            <!-- Left: Hero Headline, Value Proposition & Actions -->
-            <div class="hero-content-wrap" ${isBn ? 'lang="bn"' : ''}>
-              <div class="inline-flex items-center gap-2 mb-4">
-                <span class="badge badge-primary" style="padding: 5px 12px; font-size: 12px; box-shadow: 0 2px 6px rgba(22, 54, 107, 0.08);">
-                  ${isBn ? 'শিক্ষামূলক ইকোসিস্টেম &bull; প্রতিষ্ঠাকাল ২০১৪' : 'EDUCATIONAL ECOSYSTEM &bull; EST. 2014'}
-                </span>
-              </div>
-              <h1 class="text-display hero-main-headline mb-4" style="color: var(--color-ink);">
+          <div class="proto-hero-grid">
+            <div ${isBn ? 'lang="bn"' : ''}>
+              <span class="text-label" style="color: var(--color-navy); display: inline-block; margin-bottom: 14px;">
+                ${isBn ? 'শিক্ষামূলক ইকোসিস্টেম &bull; প্রতিষ্ঠাকাল ২০১৪' : 'EDUCATIONAL ECOSYSTEM &bull; EST. 2014'}
+              </span>
+              <h1 class="proto-display-title">
                 ${isBn ? bn.home.heroHeadline : c.hero.headline}
               </h1>
-              <p class="text-lead hero-main-description mb-6" style="max-width: 600px; color: var(--color-text-secondary);">
+              <p class="text-lead mb-6" style="max-width: 560px; color: var(--color-text-secondary);">
                 ${isBn ? bn.home.heroSupporting : c.hero.supporting}
               </p>
               <div class="flex gap-4 flex-wrap">
@@ -49,126 +42,117 @@ export function renderHomePage(): string {
               </div>
             </div>
 
-            <!-- Right: 3D Modern Educational & Analytical Visual -->
-            <div class="hero-visual-col text-center">
+            <div>
               ${renderHeroVisual()}
             </div>
           </div>
 
-          <!-- Hero Pillars Grid (5 Physical 3D Information Cards) -->
-          <div class="grid grid-5 gap-4 mt-8">
-            ${c.hero.pillars.map((p, idx) => `
-              <div class="card card-interactive" style="padding: var(--space-4); background: #FFFFFF; border-top: 3px solid ${idx === 0 ? 'var(--color-navy)' : idx === 1 ? 'var(--color-teal)' : idx === 2 ? 'var(--color-purple)' : idx === 3 ? 'var(--color-navy-light)' : 'var(--color-gold)'};">
-                <span class="text-label" style="font-size: 11px; color: ${idx === 0 ? 'var(--color-navy)' : idx === 1 ? 'var(--color-teal)' : idx === 2 ? 'var(--color-purple)' : idx === 3 ? 'var(--color-navy-light)' : 'var(--color-gold-dark)'};">
-                  ${p.label}
-                </span>
-                <p class="text-body" style="font-weight: 700; font-size: 14px; margin-top: 6px; margin-bottom: 0; color: var(--color-ink);">
-                  ${p.detail}
-                </p>
+          <!-- Hairline Institutional Ledger Strip -->
+          <div class="proto-ledger-strip" aria-label="SCIFINITY Institutional Overview">
+            ${c.hero.pillars.map((p) => `
+              <div class="proto-ledger-item">
+                <span class="text-label tabular-nums" style="color: var(--color-teal-dark); display: block; margin-bottom: 4px;">${p.label}</span>
+                <span style="font-size: 13.5px; font-weight: 700; color: var(--color-ink); line-height: 1.4; display: block;">${p.detail}</span>
               </div>
             `).join('')}
           </div>
         </div>
       </section>
 
-      <!-- ==================================================================
-           Section 02: The Fundamental Question
-           ================================================================== -->
-      <section class="section section-atmosphere-question">
-        <div class="container container-narrow text-center">
-          <div class="card card-elevated" style="padding: var(--space-8); background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-lg);">
-            <span class="text-label mb-3" style="display: inline-flex;">${c.fundamentalQuestion.eyebrow}</span>
-            <h2 class="text-h2 mb-4" style="color: var(--color-ink); max-width: 720px; margin-left: auto; margin-right: auto;" ${isBn ? 'lang="bn"' : ''}>
+      <!-- 2. The Core Question (Open Editorial Pull-Quote) -->
+      <section class="proto-section proto-reveal" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+        <div class="container">
+          <div class="proto-editorial-quote">
+            <span class="text-label" style="color: var(--color-purple); display: block; margin-bottom: 12px;">${c.fundamentalQuestion.eyebrow}</span>
+            <h2 class="text-h2 mb-4" style="color: var(--color-ink);" ${isBn ? 'lang="bn"' : ''}>
               "${isBn ? bn.home.fundamentalQuestion : c.fundamentalQuestion.headline}"
             </h2>
-            <p class="text-lead mb-6 mx-auto" style="max-width: 680px;">
+            <p class="text-lead mb-5" style="color: var(--color-text-secondary); max-width: var(--measure-prose);">
               ${c.fundamentalQuestion.description}
             </p>
-            <div>
-              <a href="${c.fundamentalQuestion.cta.route}" class="btn btn-secondary" data-route="${c.fundamentalQuestion.cta.route}">
-                ${c.fundamentalQuestion.cta.label} &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Section 03: What SCIFINITY Believes
-           ================================================================== -->
-      <section class="section section-atmosphere-beliefs">
-        <div class="container">
-          <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
-            <div>
-              <span class="text-label">${c.beliefs.eyebrow}</span>
-              <h2 class="text-h2 mt-2">${c.beliefs.headline}</h2>
-            </div>
-            <a href="${c.beliefs.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.beliefs.cta.route}">
-              ${c.beliefs.cta.label} &rarr;
+            <a href="${c.fundamentalQuestion.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.fundamentalQuestion.cta.route}">
+              ${c.fundamentalQuestion.cta.label} &rarr;
             </a>
           </div>
+        </div>
+      </section>
 
-          <div class="grid grid-2 gap-6">
-            ${c.beliefs.principles.map((pr, idx) => `
-              <div class="card card-interactive" style="padding: var(--space-6); border-left: 4px solid ${idx === 0 ? 'var(--color-navy)' : idx === 1 ? 'var(--color-purple)' : idx === 2 ? 'var(--color-teal)' : 'var(--color-gold)'};">
-                <div class="flex items-center gap-2 mb-3">
-                  <span class="badge ${idx === 0 ? 'badge-primary' : idx === 1 ? 'badge-purple' : idx === 2 ? 'badge-teal' : 'badge-gold'}">
-                    Pillar 0${idx + 1}
-                  </span>
-                </div>
-                <h3 class="text-h3" style="font-size: 20px; margin-bottom: 8px; color: var(--color-ink);">${pr.title}</h3>
-                <p class="text-body text-muted" style="margin: 0; line-height: 1.65;">${pr.text}</p>
+      <!-- 3. Core Pedagogical Pillars (Sticky Left-Rail Split + Consolidated Development Path) -->
+      <section class="proto-section proto-reveal">
+        <div class="container">
+          <div class="proto-editorial-split">
+            <div class="proto-sticky-rail">
+              <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 10px;">${c.beliefs.eyebrow}</span>
+              <h2 class="text-h2 mb-4" style="color: var(--color-ink);">${c.beliefs.headline}</h2>
+              <p class="text-body text-muted mb-5" style="max-width: 340px;">
+                ${c.developmentPath.description}
+              </p>
+              <a href="${c.beliefs.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.beliefs.cta.route}">
+                ${c.beliefs.cta.label} &rarr;
+              </a>
+            </div>
+
+            <div>
+              <div class="proto-pillar-list">
+                ${c.beliefs.principles.map((pr, idx) => `
+                  <div class="proto-pillar-row">
+                    <span class="text-label tabular-nums" style="color: var(--color-teal-dark); padding-top: 4px;">0${idx + 1}</span>
+                    <div>
+                      <h3 class="text-h3" style="font-size: 20px; margin: 0 0 6px 0; color: var(--color-ink);">${pr.title}</h3>
+                      <p class="text-body text-muted" style="margin: 0; max-width: var(--measure-prose);">${pr.text}</p>
+                    </div>
+                  </div>
+                `).join('')}
               </div>
-            `).join('')}
+
+              <!-- Consolidated Student Development Path Summary (Full 8-phase progression on /system) -->
+              <div style="margin-top: 28px; padding: 20px 24px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                  <span class="text-label" style="color: var(--color-navy);">${c.developmentPath.eyebrow} &bull; ${c.developmentPath.headline}</span>
+                  <a href="/system" class="text-small" style="font-weight: 700; color: var(--color-teal-dark); text-decoration: none;" data-route="/system">View Full Progression &rarr;</a>
+                </div>
+                <p class="text-small text-muted" style="margin: 0; line-height: 1.7;">
+                  ${c.developmentPath.milestones.map((m, i) => `<strong class="tabular-nums" style="color: var(--color-ink);">0${i + 1}.</strong> ${m}`).join(' &rarr; ')}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================================================================
-           Section 04: The SCIFINITY Learning System
-           ================================================================== -->
-      <section class="section section-atmosphere-system">
+      <!-- 4. Interactive 9-Stage Learning Loop + 10-Minute Bridge -->
+      <section class="proto-section proto-reveal" style="background: #FFFFFF; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <div class="text-center max-w-prose mx-auto mb-8">
-            <span class="text-label">${c.learningSystem.eyebrow}</span>
-            <h2 class="text-h2 mt-2 mb-3" ${isBn ? 'lang="bn"' : ''}>${isBn ? bn.home.learningSystemHeadline : c.learningSystem.headline}</h2>
-            <p class="text-lead">${c.learningSystem.description}</p>
-          </div>
-
-          ${renderLearningSystemFlow()}
-
-          <div class="text-center mt-8">
-            <a href="${c.learningSystem.cta.route}" class="btn btn-primary" data-route="${c.learningSystem.cta.route}" ${isBn ? 'lang="bn"' : ''}>
+          <div class="flex items-end justify-between flex-wrap gap-4 mb-2">
+            <div>
+              <span class="text-label" style="color: var(--color-teal-dark);">${c.learningSystem.eyebrow}</span>
+              <h2 class="text-h2 mt-2 mb-2" ${isBn ? 'lang="bn"' : ''}>${isBn ? bn.home.learningSystemHeadline : c.learningSystem.headline}</h2>
+              <p class="text-lead text-muted" style="max-width: var(--measure-prose); margin: 0;">${c.learningSystem.description}</p>
+            </div>
+            <a href="${c.learningSystem.cta.route}" class="btn btn-primary btn-sm" data-route="${c.learningSystem.cta.route}" ${isBn ? 'lang="bn"' : ''}>
               ${isBn ? bn.global.exploreSystemCta : c.learningSystem.cta.label} &rarr;
             </a>
           </div>
-        </div>
-      </section>
 
-      <!-- ==================================================================
-           Section 05: The 10-Minute Bridge
-           ================================================================== -->
-      <section class="section section-atmosphere-bridge">
-        <div class="container">
-          <div class="max-w-prose mx-auto text-center">
-            <span class="text-label">${c.tenMinuteBridge.eyebrow}</span>
-            <h2 class="text-h2 mt-2 mb-3" ${isBn ? 'lang="bn"' : ''}>${isBn ? bn.home.bridgeHeadline : c.tenMinuteBridge.headline}</h2>
-            <p class="text-lead">${c.tenMinuteBridge.description}</p>
+          ${renderHomeLearningLoopPreview()}
+
+          <!-- Integrated 10-Minute Bridge -->
+          <div style="margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--color-border);">
+            <span class="text-label" style="color: var(--color-purple);">${c.tenMinuteBridge.eyebrow}</span>
+            <h2 class="text-h2 mt-2 mb-2" ${isBn ? 'lang="bn"' : ''}>${isBn ? bn.home.bridgeHeadline : c.tenMinuteBridge.headline}</h2>
+            <p class="text-lead text-muted" style="max-width: var(--measure-prose); margin: 0;">${c.tenMinuteBridge.description}</p>
+            ${renderHomeBridgePreview()}
           </div>
-
-          ${renderTenMinuteBridge()}
         </div>
       </section>
 
-      <!-- ==================================================================
-           Section 06: Academic Programs
-           ================================================================== -->
-      <section class="section section-atmosphere-programs">
+      <!-- 5. Program Discovery (4 Structured Academic Cards) -->
+      <section class="proto-section proto-reveal">
         <div class="container">
-          <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+          <div class="flex items-end justify-between mb-8 flex-wrap gap-4">
             <div>
               <span class="text-label">${c.programsSummary.eyebrow}</span>
-              <h2 class="text-h2 mt-2">${c.programsSummary.headline}</h2>
+              <h2 class="text-h2 mt-2 mb-0">${c.programsSummary.headline}</h2>
             </div>
             <a href="${c.programsSummary.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.programsSummary.cta.route}" ${isBn ? 'lang="bn"' : ''}>
               ${isBn ? bn.global.exploreProgramsCta : c.programsSummary.cta.label} &rarr;
@@ -176,28 +160,18 @@ export function renderHomePage(): string {
           </div>
 
           <div class="grid grid-4 gap-6">
-            ${c.programsSummary.programs.map((prog, idx) => `
-              <div class="card card-interactive flex flex-col justify-between" style="border-top: 3.5px solid ${idx === 0 ? 'var(--color-navy)' : idx === 1 ? 'var(--color-purple)' : idx === 2 ? 'var(--color-teal)' : 'var(--color-gold)'};">
+            ${c.programsSummary.programs.map((prog) => `
+              <div class="card card-interactive flex flex-col justify-between" style="${prog.id === 'final-sprint' ? 'border-color: rgba(214, 158, 46, 0.55); background: #FFFDF7;' : 'background: #FFFFFF;'}">
                 <div>
-                  <div class="flex items-center justify-between mb-3">
-                    <span class="badge ${idx === 0 ? 'badge-primary' : idx === 1 ? 'badge-purple' : idx === 2 ? 'badge-teal' : 'badge-gold'}">${prog.classes}</span>
-                  </div>
+                  <span class="text-label tabular-nums" style="color: ${prog.id === 'final-sprint' ? '#975A16' : 'var(--color-teal-dark)'}; display: block; margin-bottom: 8px;">${prog.classes}</span>
                   <h3 class="text-h3" style="font-size: 20px; margin-bottom: 8px; color: var(--color-ink);">${prog.title}</h3>
                   <p class="text-body text-muted mb-4" style="font-size: 14px; line-height: 1.6;">${prog.summary}</p>
-                  
-                  <div class="mb-6">
-                    <span class="text-label" style="font-size: 11px; display: block; margin-bottom: 8px;">${prog.id === 'final-sprint' ? 'Key Focus:' : 'Subjects Included:'}</span>
-                    <ul class="flex flex-col gap-1" style="padding-left: 0; list-style: none; margin: 0;">
-                      ${prog.subjects.map(s => `
-                        <li class="text-small flex items-center gap-2" style="color: var(--color-ink); font-weight: 500;">
-                          <span style="display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--color-navy);"></span>
-                          ${s}
-                        </li>
-                      `).join('')}
-                    </ul>
-                  </div>
+                  <ul class="flex flex-col gap-1 mb-6" style="padding-left: 0; list-style: none; margin: 0;">
+                    ${prog.subjects.map(s => `
+                      <li class="text-small" style="color: var(--color-ink); font-weight: 500;">&bull; ${s}</li>
+                    `).join('')}
+                  </ul>
                 </div>
-
                 <a href="${prog.route}" class="btn btn-secondary btn-sm w-full" data-route="${prog.route}">
                   ${prog.id === 'final-sprint' ? 'Explore FINAL SPRINT &rarr;' : `Explore ${prog.title} &rarr;`}
                 </a>
@@ -207,124 +181,88 @@ export function renderHomePage(): string {
         </div>
       </section>
 
-      <!-- ==================================================================
-           Section 07: Founder & Mentor (Leadership & Mentorship)
-           ================================================================== -->
-      <section class="section section-atmosphere-founder">
+      <!-- 6. Founder Spotlight (#0D1B36 Midnight Band + Genuine Photo Placeholder) -->
+      <section class="proto-section section-atmosphere-founder proto-reveal">
         <div class="container">
           <div class="grid grid-sidebar gap-8 items-center">
-            <div class="text-center">
-              <div style="position: relative; display: inline-block;">
-                <div style="position: absolute; inset: -4px; border-radius: calc(var(--radius-md) + 4px); background: linear-gradient(135deg, rgba(108, 63, 209, 0.6), rgba(8, 126, 139, 0.6)); filter: blur(8px); opacity: 0.7;"></div>
-                <img 
-                  src="/assets/founder-web.jpg" 
-                  alt="Rashed-Uz-Zaman Noor — Founder & Mentor, SCIFINITY" 
-                  width="280" 
-                  height="350" 
-                  loading="lazy" 
-                  decoding="async" 
-                  style="position: relative; width: 100%; max-width: 280px; height: auto; border-radius: var(--radius-md); object-fit: cover; aspect-ratio: 4/5; box-shadow: var(--shadow-dark-card); border: 2px solid rgba(255, 255, 255, 0.2); display: block;" 
-                />
+            <div class="flex justify-center">
+              <div class="proto-founder-placeholder" role="img" aria-label="Development placeholder for genuine natural-light founder portrait">
+                <span class="text-label tabular-nums" style="color: #93C5FD; margin-bottom: 8px;">DEV PLACEHOLDER &bull; 4:5</span>
+                <p class="text-small" style="color: #E2E8F0; margin: 0 0 8px 0; font-weight: 600;">
+                  Genuine Natural-Light Founder Portrait
+                </p>
+                <span class="text-small" style="color: #94A3B8; font-size: 12px;">
+                  Awaiting genuine photograph of ${c.founderSummary.name}
+                </span>
               </div>
             </div>
 
             <div>
               <span class="text-label" style="color: #93C5FD;">${c.founderSummary.eyebrow}</span>
-              <h2 class="text-h2 mt-2 mb-2" style="color: #FFFFFF;">${c.founderSummary.name}</h2>
+              <h2 class="text-h2 mt-2 mb-1" style="color: #FFFFFF;">${c.founderSummary.name}</h2>
               <p class="text-lead" style="color: #E2E8F0; font-weight: 600; margin-bottom: 4px;" ${isBn ? 'lang="bn"' : ''}>
                 ${isBn ? 'প্রতিষ্ঠাতা ও মেন্টর' : c.founderSummary.title}
               </p>
-              <p class="text-small mb-4" style="color: #94A3B8;">
+              <p class="text-small mb-5" style="color: #CBD5E1;">
                 ${c.founderSummary.credentials} &bull; ${c.founderSummary.experience}
               </p>
-              
-              <div class="card mb-6" style="background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.15); padding: var(--space-6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
-                <blockquote class="text-lead" style="font-style: italic; color: #F8FAFC; line-height: 1.7; margin: 0 0 var(--space-3) 0;">
+
+              <blockquote style="margin: 0 0 24px 0; padding-left: 20px; border-left: 3px solid var(--color-teal); max-width: var(--measure-prose);">
+                <p class="text-lead" style="font-style: italic; color: #F8FAFC; line-height: 1.7; margin: 0 0 8px 0;">
                   ${c.founderSummary.quote}
-                </blockquote>
-                <p class="text-small" style="color: #94A3B8; font-weight: 600; margin: 0;">
-                  — ${c.founderSummary.name}, Founder & Mentor
                 </p>
+                <footer class="text-small" style="color: #94A3B8; font-weight: 600;">— ${c.founderSummary.name}, Founder &amp; Mentor</footer>
+              </blockquote>
+
+              <div class="flex items-center gap-6 flex-wrap">
+                <a href="${c.founderSummary.cta.route}" class="btn btn-outline-white btn-sm" data-route="${c.founderSummary.cta.route}" ${isBn ? 'lang="bn"' : ''}>
+                  ${isBn ? bn.global.meetFounderCta : c.founderSummary.cta.label} &rarr;
+                </a>
               </div>
-
-              <a href="${c.founderSummary.cta.route}" class="btn btn-outline-white btn-sm" data-route="${c.founderSummary.cta.route}" ${isBn ? 'lang="bn"' : ''}>
-                ${isBn ? bn.global.meetFounderCta : c.founderSummary.cta.label} &rarr;
-              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================================================================
-           Section 08: Student Development Path
-           ================================================================== -->
-      <section class="section section-atmosphere-system">
+      <!-- 7. Verified Evidence + The Golden Seat -->
+      <section class="proto-section proto-reveal" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <div class="max-w-prose mx-auto text-center mb-8">
-            <span class="text-label">${c.developmentPath.eyebrow}</span>
-            <h2 class="text-h2 mt-2 mb-3">${c.developmentPath.headline}</h2>
-            <p class="text-lead">${c.developmentPath.description}</p>
+          <!-- Open Editorial Integrity Statement -->
+          <div style="max-width: 780px; margin-bottom: 32px;">
+            <span class="text-label" style="color: var(--color-navy);">${c.storiesNotice.eyebrow} &bull; COMING SOON</span>
+            <h2 class="text-h2 mt-2 mb-3" style="color: var(--color-ink);">${c.storiesNotice.headline}</h2>
+            <p class="text-body text-muted mb-4" style="max-width: var(--measure-prose);">${c.storiesNotice.text}</p>
+            <a href="${c.storiesNotice.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.storiesNotice.cta.route}">
+              ${c.storiesNotice.cta.label} &rarr;
+            </a>
           </div>
 
-          ${renderStudentDevelopmentPath()}
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Section 09: Evidence & Student Stories (Coming Soon)
-           ================================================================== -->
-      <section class="section section-atmosphere-beliefs">
-        <div class="container">
-          <div class="card card-elevated" style="padding: var(--space-8); border: 1.5px dashed var(--color-border); text-align: center; max-width: 840px; margin: 0 auto; background: #FFFFFF;">
-            <div class="flex items-center justify-center gap-2 mb-3">
-              <span class="text-label">${c.storiesNotice.eyebrow}</span>
-              <span class="status-tag planned">COMING SOON</span>
-            </div>
-            <h3 class="text-h3 mb-3">${c.storiesNotice.headline}</h3>
-            <p class="text-body text-muted mb-6 max-w-prose mx-auto" style="line-height: 1.65;">
-              ${c.storiesNotice.text}
-            </p>
-            <div>
-              <a href="${c.storiesNotice.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.storiesNotice.cta.route}">
-                ${c.storiesNotice.cta.label} &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Section 10: Golden Seat
-           ================================================================== -->
-      <section class="section">
-        <div class="container">
-          <div class="card card-gold" style="padding: var(--space-8); border-radius: var(--radius-lg);">
-            <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
+          <!-- Warm Fellowship Banner (Non-card flat editorial band) -->
+          <div style="background: #FEF9EC; border: 1px solid rgba(214, 158, 46, 0.45); border-left: 4px solid var(--color-gold); border-radius: var(--radius-md); padding: 22px 28px;">
+            <div class="flex items-center justify-between flex-wrap gap-4 mb-3">
               <div>
-                <span class="badge badge-gold mb-2">${c.goldenSeat.eyebrow}</span>
-                <h2 class="text-h2" style="color: #452102;">${c.goldenSeat.headline}</h2>
+                <span class="text-label" style="color: #854D0E;">${c.goldenSeat.eyebrow}</span>
+                <h2 class="text-h2 mt-1 mb-0" style="color: #452102;">${c.goldenSeat.headline}</h2>
               </div>
               <a href="${c.goldenSeat.cta.route}" class="btn btn-gold" data-route="${c.goldenSeat.cta.route}" ${isBn ? 'lang="bn"' : ''}>
                 ${isBn ? bn.global.exploreGoldenSeatCta : c.goldenSeat.cta.label} &rarr;
               </a>
             </div>
-            <p class="text-lead max-w-prose" style="color: #582C03; margin: 0;">
+            <p class="text-lead" style="color: #582C03; margin: 0; max-width: var(--measure-prose);">
               ${c.goldenSeat.description}
             </p>
           </div>
         </div>
       </section>
 
-      <!-- ==================================================================
-           Section 11: The Vault
-           ================================================================== -->
-      <section class="section section-atmosphere-vault">
+      <!-- 8. The Vault Preview -->
+      <section class="proto-section proto-reveal">
         <div class="container">
-          <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+          <div class="flex items-end justify-between mb-6 flex-wrap gap-4">
             <div>
               <span class="text-label">${c.vaultSummary.eyebrow}</span>
-              <h2 class="text-h2 mt-2">${c.vaultSummary.headline}</h2>
-              <p class="text-body text-muted mt-1">${c.vaultSummary.description}</p>
+              <h2 class="text-h2 mt-2 mb-1">${c.vaultSummary.headline}</h2>
+              <p class="text-body text-muted mb-0" style="max-width: var(--measure-prose);">${c.vaultSummary.description}</p>
             </div>
             <a href="${c.vaultSummary.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.vaultSummary.cta.route}" ${isBn ? 'lang="bn"' : ''}>
               ${isBn ? bn.global.enterVaultCta : c.vaultSummary.cta.label} &rarr;
@@ -333,72 +271,39 @@ export function renderHomePage(): string {
 
           <div class="grid grid-4 gap-4">
             ${c.vaultSummary.categories.map((cat, idx) => `
-              <div class="card card-interactive" style="padding: var(--space-5); background: #FFFFFF; border-left: 3.5px solid ${idx === 0 ? 'var(--color-navy)' : idx === 1 ? 'var(--color-purple)' : idx === 2 ? 'var(--color-teal)' : 'var(--color-gold)'};">
-                <span class="badge ${idx === 0 ? 'badge-primary' : idx === 1 ? 'badge-purple' : idx === 2 ? 'badge-teal' : 'badge-gold'} mb-2">Free Resource</span>
+              <div class="card card-interactive" style="padding: var(--space-5); background: #FFFFFF;">
+                <span class="text-label tabular-nums" style="color: var(--color-teal-dark); display: block; margin-bottom: 6px;">0${idx + 1} &bull; FREE RESOURCE</span>
                 <h3 class="text-h4" style="font-size: 17px; margin: 0; color: var(--color-ink);">${cat}</h3>
               </div>
             `).join('')}
           </div>
-
-          <div class="mt-6 p-4" style="background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: var(--radius-sm); box-shadow: var(--shadow-lvl1);">
-            <div class="flex items-center gap-2">
-              <span class="status-tag planned">[PLANNED]</span>
-              <span class="text-small" style="color: #0369A1; font-weight: 600;">${c.vaultSummary.plannedFeature}</span>
-            </div>
-          </div>
+          <p class="text-small text-muted mt-4 mb-0">
+            <strong style="color: var(--color-navy);">[PLANNED]</strong> ${c.vaultSummary.plannedFeature}
+          </p>
         </div>
       </section>
 
-      <!-- ==================================================================
-           Section: Collaboration Intro (Immediately before Connect & Locations)
-           ================================================================== -->
-      <section class="section section-atmosphere-collab">
-        <div class="container container-narrow text-center">
-          <div class="card card-elevated" style="padding: var(--space-8); background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-lg);">
-            <span class="text-label mb-2" style="display: inline-flex; color: var(--color-purple);">
-              ${c.collaborationIntro.eyebrow}
-            </span>
-            <h2 class="text-h2 mb-3" style="color: var(--color-ink);">
-              ${c.collaborationIntro.headline}
-            </h2>
-            <p class="text-lead mb-4" style="font-size: 18px; font-weight: 600; color: var(--color-purple); line-height: 1.5;">
-              ${c.collaborationIntro.supportingLine}
-            </p>
-            <p class="text-body max-w-prose mx-auto mb-6" style="font-size: 15.5px; line-height: 1.7; color: var(--color-text);">
-              ${c.collaborationIntro.description}
-            </p>
-            <div>
-              <a href="${c.collaborationIntro.cta.route}" class="btn btn-primary" data-route="${c.collaborationIntro.cta.route}">
+      <!-- 9. Editorial Collaboration & SCIFINITY Connect Diptych -->
+      <section class="proto-reveal">
+        <div class="container">
+          <div class="proto-diptych">
+            <div class="proto-diptych-col">
+              <span class="text-label" style="color: var(--color-purple);">${c.collaborationIntro.eyebrow}</span>
+              <h2 class="text-h2 mt-2 mb-3">${c.collaborationIntro.headline}</h2>
+              <p class="text-lead mb-3" style="color: var(--color-purple); font-weight: 600;">${c.collaborationIntro.supportingLine}</p>
+              <p class="text-body text-muted mb-5">${c.collaborationIntro.description}</p>
+              <a href="${c.collaborationIntro.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.collaborationIntro.cta.route}">
                 ${c.collaborationIntro.cta.label} &rarr;
               </a>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- ==================================================================
-           Section: SCIFINITY Connect Intro (Immediately before Locations)
-           ================================================================== -->
-      <section class="section section-atmosphere-connect">
-        <div class="container container-narrow text-center">
-          <div class="card card-elevated" style="padding: var(--space-8); background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-lg);">
-            <span class="text-label mb-2" style="display: inline-flex; color: var(--color-teal);">
-              ${c.connectIntro.eyebrow}
-            </span>
-            <h2 class="text-h2 mb-3" style="color: var(--color-ink);">
-              ${c.connectIntro.headline}
-            </h2>
-            <p class="text-lead mb-4" style="font-size: 18px; font-weight: 600; color: var(--color-teal); line-height: 1.5;">
-              ${c.connectIntro.supportingLine}
-            </p>
-            <p class="text-body max-w-prose mx-auto mb-4" style="font-size: 15.5px; line-height: 1.7; color: var(--color-text);">
-              ${c.connectIntro.body}
-            </p>
-            <p style="font-size: 17px; font-weight: 700; color: var(--color-ink); margin-bottom: var(--space-5);">
-              ${c.connectIntro.subtext}
-            </p>
-            <div>
-              <a href="${c.connectIntro.cta.route}" class="btn btn-primary" data-route="${c.connectIntro.cta.route}">
+            <div class="proto-diptych-col">
+              <span class="text-label" style="color: var(--color-teal-dark);">${c.connectIntro.eyebrow}</span>
+              <h2 class="text-h2 mt-2 mb-3">${c.connectIntro.headline}</h2>
+              <p class="text-lead mb-3" style="color: var(--color-teal-dark); font-weight: 600;">${c.connectIntro.supportingLine}</p>
+              <p class="text-body text-muted mb-3">${c.connectIntro.body}</p>
+              <p class="text-body mb-5" style="font-weight: 700; color: var(--color-ink);">${c.connectIntro.subtext}</p>
+              <a href="${c.connectIntro.cta.route}" class="btn btn-primary btn-sm" data-route="${c.connectIntro.cta.route}">
                 ${c.connectIntro.cta.label} &rarr;
               </a>
             </div>
@@ -406,16 +311,14 @@ export function renderHomePage(): string {
         </div>
       </section>
 
-      <!-- ==================================================================
-           Section 12: Locations
-           ================================================================== -->
-      <section class="section section-atmosphere-locations">
+      <!-- 10. Two Dhaka Locations -->
+      <section class="proto-section proto-reveal">
         <div class="container">
-          <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+          <div class="flex items-end justify-between mb-6 flex-wrap gap-4">
             <div>
               <span class="text-label">${c.locationsSummary.eyebrow}</span>
-              <h2 class="text-h2 mt-2">${c.locationsSummary.headline}</h2>
-              <p class="text-body text-muted mt-1">${c.locationsSummary.description}</p>
+              <h2 class="text-h2 mt-2 mb-1">${c.locationsSummary.headline}</h2>
+              <p class="text-body text-muted mb-0">${c.locationsSummary.description}</p>
             </div>
             <a href="${c.locationsSummary.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.locationsSummary.cta.route}" ${isBn ? 'lang="bn"' : ''}>
               ${isBn ? bn.global.viewLocationsCta : c.locationsSummary.cta.label} &rarr;
@@ -426,26 +329,22 @@ export function renderHomePage(): string {
             ${c.locationsSummary.locations.map(loc => `
               <div class="card card-interactive" style="padding: var(--space-6); background: #FFFFFF;">
                 <div class="flex items-center justify-between mb-2">
-                  <h3 class="text-h3" style="font-size: 20px; color: var(--color-ink);">${loc.name}</h3>
+                  <h3 class="text-h3" style="font-size: 20px; color: var(--color-ink); margin: 0;">${loc.name}</h3>
                   <span class="status-tag confirmed">Confirmed Hub</span>
                 </div>
-                <p class="text-small text-muted mb-4"><strong>Batches:</strong> ${loc.batches}</p>
-                <div class="p-4" style="background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 13.5px;">
-                  <strong>Address:</strong> <span style="font-weight: 700; color: var(--color-ink);">${loc.address}</span>
-                </div>
+                <p class="text-small text-muted mb-3"><strong>Batches:</strong> ${loc.batches}</p>
+                <p class="text-small mb-0" style="color: var(--color-ink);"><strong>Address:</strong> ${loc.address}</p>
               </div>
             `).join('')}
           </div>
         </div>
       </section>
 
-      <!-- ==================================================================
-           Section 13: Final CTA Banner (High-Impact Tech Gradient)
-           ================================================================== -->
-      <section class="section section-dark text-center" style="background: linear-gradient(180deg, #0D1B36 0%, #081020 100%); position: relative;">
+      <!-- 11. Final Dark CTA Banner (Only centered section band) -->
+      <section class="proto-section section-dark text-center" style="background: linear-gradient(180deg, #0D1B36 0%, #081020 100%);">
         <div class="container container-narrow">
-          <h2 class="text-h2 mb-4" style="color: #FFFFFF; font-size: clamp(26px, 3.4vw, 38px);">${c.finalCta.headline}</h2>
-          <p class="text-lead mb-6 mx-auto" style="color: #94A3B8; max-width: 600px;">
+          <h2 class="text-h2 mb-4" style="color: #FFFFFF;">${c.finalCta.headline}</h2>
+          <p class="text-lead mb-6 mx-auto" style="color: #CBD5E1; max-width: 600px;">
             ${c.finalCta.description}
           </p>
           <div class="flex gap-4 justify-center flex-wrap">
@@ -460,4 +359,37 @@ export function renderHomePage(): string {
       </section>
     </main>
   `;
+}
+
+export function bindHomePageInteractions(): () => void {
+  const cleanHero = bindHeroVisualEvents();
+  const cleanLoop = bindHomeLearningLoopEvents();
+  const cleanBridge = bindHomeBridgeEvents();
+
+  // Single shared IntersectionObserver for progressive reveals
+  const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('.proto-reveal'));
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let observer: IntersectionObserver | null = null;
+
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    revealNodes.forEach(el => el.classList.add('is-visible'));
+  } else {
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer?.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+    revealNodes.forEach(el => observer?.observe(el));
+  }
+
+  return () => {
+    cleanHero();
+    cleanLoop();
+    cleanBridge();
+    observer?.disconnect();
+  };
 }

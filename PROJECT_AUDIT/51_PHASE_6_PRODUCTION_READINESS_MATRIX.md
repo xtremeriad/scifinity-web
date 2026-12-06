@@ -1,0 +1,25 @@
+# SCIFINITY — Phase 6.0 Production Readiness Matrix
+
+**Date:** `2026-12-06`  
+**Workspace:** `D:\SCIFINITY Website - Local Folder`  
+**Classification Key:** `P0` = Mandatory before public launch | `P1` = Strongly recommended before launch | `P2` = Post-launch improvement
+
+| # | Area | Status | Observed Evidence | Gap / Action Required | Priority |
+| :---: | :--- | :---: | :--- | :--- | :---: |
+| **1** | **Build Reliability** | **READY** | `npm run build` (`tsc && vite build`, `54` modules) passes deterministically (`REPEAT_BUILD_IDENTICAL: True`). | None. | — |
+| **2** | **Runtime Stability** | **READY (Local)** | `0` `pageerror` exceptions and `0` non-404 console errors across `95+` route checks; Package C error boundary verified. | Re-verify on deployed staging preview. | **P0** *(verify)* |
+| **3** | **Routing & Refresh Behaviour** | **GAP (Hosting)** | Client-side routing, redirect, Back/Forward, and refresh work on `vite preview`. **No `vercel.json` or `firebase.json` exists in root.** | Add hosting SPA rewrite rule (`/* -> /index.html`) so direct deep-link loads/refreshes do not `404` in production. | **P0** |
+| **4** | **Responsive Behaviour** | **READY** | `95/95` canonical + `5/5` redirect checks pass with `0px` overflow (`1440×900` down to `360×800`). | None. | — |
+| **5** | **Accessibility** | **READY (Automated)** | `axe-core` `40/40` (`0` violations), `MobileNav.ts` `lang="bn"` fixed (`49_`). Live screen-reader speech (`NVDA`/`Narrator`) `NOT TESTED`. | Execute 15-minute manual Windows Narrator smoke check (`38_` Section 4) before launch. | **P1** |
+| **6** | **Performance** | **READY (Lab)** | Entry JS `20.04 kB` gzip; `unused-javascript: 0 B`; Mobile LCP `1471ms` (`/`), `1953ms` (`/founder`). Field CrUX/RUM unavailable. | Verify `Cache-Control: immutable` on `/assets/*` in production host; monitor field CWV post-launch. | **P1** *(headers)* / **P2** *(RUM)* |
+| **7** | **SEO & Metadata** | **GAP** | `seo.ts` updates title/meta/canonical client-side; `public/sitemap.xml` omits `6` canonical routes (`/collaboration`, `/connect`, `/programs/final-sprint`, `/privacy`, `/terms`, `/legal`) & hardcodes `scifinity.edu.bd` (`DEC-002`). | Resolve `DEC-002`, update `sitemap.xml` & `robots.txt` to include all `19` canonical routes on confirmed domain. | **P0** *(domain)* / **P1** *(sitemap)* |
+| **8** | **Social Sharing Metadata** | **GAP** | `index.html` has static `og:title`/`og:description` only; **no `og:image`, `og:url`, `twitter:card`, or `<link rel="icon">`**. | Add `<link rel="icon">` (eliminates `/favicon.ico` 404) and `og:image` / `twitter:card` tags in `index.html`. | **P1** |
+| **9** | **Image & Asset Optimization** | **READY (with `DEC-003`)** | Package B lazy/priority attributes & Package D `dist/assets/` filtering verified. `scifinity-logo.png` (`20.74 MB`) still included in `dist/` per `DEC-003`. | Confirm `DEC-003` if build artifact size (`~21 MB`) should be reduced before deploy; otherwise retained intentionally. | **P2** |
+| **10** | **Browser Compatibility** | **READY (Chromium)** | Verified on Chrome `v158` (Desktop & Mobile emulation). Safari/Firefox/Edge not tested separately. | Run quick manual check in Edge/Safari mobile before launch. | **P1** |
+| **11** | **Form Submission & Data Handling** | **UNVERIFIED LIVE** | Validation, honeypot, `#charCount` ARIA, and mocked submit/reset pass (`116/116` QA). **Live GAS `POST` never tested (`ISS-003`).** | Perform owner-authorized live GAS test (`1` test submission + Sheet/email check + cleanup). | **P0** |
+| **12** | **Privacy & Security** | **GAP (Legal Dates)** | Honeypot anti-spam present; no secrets/admin routes in bundle (`DEC-006`). `/privacy` & `/terms` still show `effectiveDate: '[Insert Date]'` (`DEC-005`). | Obtain owner-approved effective dates (`DEC-005`) and replace `[Insert Date]` before public launch. | **P0** |
+| **13** | **Error Handling** | **READY** | Package C chunk-load failure UI (`#routeRetryBtn` + Home link, no stack trace) and `admissionService.ts` error fallback verified. | None. | — |
+| **14** | **Analytics Readiness** | **NOT CONFIGURED** | Zero analytics or error-telemetry scripts in `index.html` or `src/`. | Decide if privacy-safe analytics / RUM is desired post-launch. | **P2** |
+| **15** | **Deployment Readiness** | **NOT AUTHORIZED** | `dist/` builds cleanly; Git working tree is unstaged/uncommitted (`DEC-007`); no host config (`vercel.json` / `firebase.json`). | Complete P0 fixes, commit clean release (`DEC-007`), and deploy to staging preview first. | **P0** |
+| **16** | **Domain & Canonical URL** | **PENDING (`DEC-002`)** | Conflicting references: `scifinity.vercel.app` vs `scifinity.edu.bd` (`robots.txt`, `sitemap.xml`). | Owner confirmation of canonical production domain (`DEC-002`). | **P0** |
+| **17** | **Backup & Recovery** | **READY (Local)** | Protected backup & timestamped scratch backups exist; `DEC-007` Git history untouched. | Tag/commit clean release before deploy (`DEC-007`) so instant rollback is available. | **P0** |

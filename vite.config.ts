@@ -4,7 +4,10 @@ import { defineConfig, type Plugin, type ResolvedConfig } from 'vite';
 
 const EXCLUDED_PUBLIC_ASSETS = new Set<string>([
   'assets/founder-signature.png',
-  'assets/founder-signature-transparent-candidate.png'
+  'assets/founder-signature-transparent-candidate.png',
+  'assets/founder.jpg',
+  'assets/founder.png',
+  'assets/scifinity-logo.png'
 ]);
 
 /**
@@ -53,7 +56,7 @@ export default defineConfig(({ command }) => ({
   plugins: [filteredPublicCopyPlugin()],
   build: {
     outDir: 'dist',
-    sourcemap: true,
+    sourcemap: false,
     emptyOutDir: true
   },
   server: {

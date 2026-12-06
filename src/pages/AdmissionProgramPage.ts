@@ -1,117 +1,123 @@
 /* ==========================================================================
-   PAGE 07 — ADMISSION TEST PROGRAM VIEW CONTROLLER
-   Source: 08_PROGRAM_ADMISSION_TEST.md
-   SCIFINITY Design System V2.0 — Admission Test Program Detail
-   ABSOLUTE CONTENT LOCK: All text, structure & links 100% exact
+   PAGE 07 — ADMISSION TEST PROGRAM VIEW CONTROLLER (PHASE 4.1 WAVE 1)
+   Uses HSC editorial template + interactive renderSystemBridgeExperience().
+   Preserves ADMISSION_PROGRAM_CONTENT verbatim.
    ========================================================================== */
 
 import { ADMISSION_PROGRAM_CONTENT } from '../content/en/programs.ts';
-import { renderTenMinuteBridge } from '../components/signature/TenMinuteBridge.ts';
+import { renderSystemBridgeExperience, bindSystemBridgeEvents } from '../components/signature/TenMinuteBridge.ts';
+import { BANGLA_CONTENT } from '../content/bn/index.ts';
+import { store } from '../state/store.ts';
 
 export function renderAdmissionProgramPage(): string {
   const c = ADMISSION_PROGRAM_CONTENT;
+  const isBn = store.language === 'bn';
+  const bn = BANGLA_CONTENT;
 
   return `
-    <main id="main-content">
-      <!-- ==================================================================
-           Hero
-           ================================================================== -->
-      <section class="section section-hero">
-        <div class="container container-narrow text-center">
-          <span class="badge badge-primary mb-3" style="padding: 5px 12px; font-size: 12px;">${c.hero.eyebrow}</span>
-          <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
-          <p class="text-lead max-w-prose mx-auto" style="color: var(--color-text-secondary);">${c.hero.positioning}</p>
-          <div class="mt-6 flex gap-4 justify-center flex-wrap">
-            <a href="/admission?prog=admission" class="btn btn-primary btn-lg" data-route="/admission">Apply for Admission Batch &rarr;</a>
-            <a href="/system" class="btn btn-secondary btn-lg" data-route="/system">Explore Our System</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Subject Focus
-           ================================================================== -->
-      <section class="section section-atmosphere-system">
+    <main id="main-content" class="proto-hsc">
+      <!-- 1. Editorial Admission Program Hero -->
+      <section class="proto-hsc-hero">
         <div class="container">
-          <div class="max-w-prose mb-8">
-            <span class="text-label">ENGINEERING & A-UNIT PREPARATION</span>
-            <h2 class="text-h2 mt-2" style="color: var(--color-ink);">Subjects Mentored at Admission Depth</h2>
-          </div>
-
-          <div class="grid grid-3 gap-6">
-            ${c.subjects.map((s, idx) => `
-              <div class="card card-interactive" style="padding: var(--space-6); background: #FFFFFF; border-left: 4px solid ${idx === 0 ? 'var(--color-navy)' : idx === 1 ? 'var(--color-purple)' : 'var(--color-teal)'};">
-                <span class="badge ${idx === 0 ? 'badge-primary' : idx === 1 ? 'badge-purple' : 'badge-teal'} mb-2">Subject 0${idx + 1}</span>
-                <h3 class="text-h3" style="font-size: 20px; color: var(--color-ink); margin-bottom: 8px;">${s.name}</h3>
-                <p class="text-body text-muted" style="margin: 0; line-height: 1.65;">${s.focus}</p>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Foundation vs Shortcuts
-           ================================================================== -->
-      <section class="section section-atmosphere-beliefs">
-        <div class="container container-narrow">
-          <div class="card card-elevated" style="padding: var(--space-8); border-left: 4.5px solid var(--color-navy); background: #FFFFFF; border-radius: var(--radius-lg);">
-            <span class="text-label">PHILOSOPHY OF ENTRANCE EXAMS</span>
-            <h3 class="text-h3 mt-2 mb-4" style="color: var(--color-ink); font-size: 24px;">${c.foundationFirst.headline}</h3>
-            <p class="text-lead text-muted max-w-prose" style="margin: 0; line-height: 1.7;">${c.foundationFirst.description}</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           10-Minute Bridge in Admission Context
-           ================================================================== -->
-      <section class="section section-atmosphere-bridge">
-        <div class="container">
-          <div class="max-w-prose mx-auto text-center">
-            <span class="text-label">CONTINUOUS INTEGRATION</span>
-            <h2 class="text-h2 mt-2 mb-3" style="color: var(--color-ink);">Connecting Board Foundations to Admission Testing</h2>
-          </div>
-          ${renderTenMinuteBridge()}
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           Vault Resources Integration
-           ================================================================== -->
-      <section class="section section-atmosphere-vault">
-        <div class="container container-narrow">
-          <div class="card card-elevated" style="padding: var(--space-7); background: #FFFFFF; border-radius: var(--radius-md);">
-            <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
-              <div>
-                <span class="badge badge-teal mb-2">Free Online Resources</span>
-                <h3 class="text-h3" style="font-size: 21px; color: var(--color-ink);">Access The Vault</h3>
-              </div>
-              <a href="/vault" class="btn btn-secondary btn-sm" data-route="/vault">
-                Enter The Vault &rarr;
+          <div style="max-width: 780px;">
+            <span class="text-label" style="color: var(--color-teal-dark); display: inline-block; margin-bottom: 10px;">
+              ${c.hero.eyebrow}
+            </span>
+            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+            <p class="text-lead mb-6" style="color: var(--color-text-secondary); max-width: var(--measure-prose);">
+              ${c.hero.positioning}
+            </p>
+            <div class="flex gap-4 flex-wrap">
+              <a href="/admission?prog=admission" class="btn btn-primary btn-lg" data-route="/admission?prog=admission" ${isBn ? 'lang="bn"' : ''}>
+                ${isBn ? bn.global.applyCta : 'Apply for Admission Batch'} &rarr;
+              </a>
+              <a href="/system" class="btn btn-secondary btn-lg" data-route="/system" ${isBn ? 'lang="bn"' : ''}>
+                ${isBn ? bn.global.exploreSystemCta : 'Explore Our System'}
               </a>
             </div>
-            <p class="text-body text-muted mb-4" style="line-height: 1.65;">${c.resources.current}</p>
-            <div class="p-3" style="background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: var(--radius-sm); box-shadow: var(--shadow-lvl1);">
-              <span class="status-tag planned">[PLANNED]</span>
-              <span class="text-small" style="color: #0369A1; font-weight: 600; margin-left: 6px;">${c.resources.futureStatus}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Subjects Mentored at Admission Depth + Foundation vs Shortcuts -->
+      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+        <div class="container">
+          <div style="max-width: var(--measure-prose); margin-bottom: 28px;">
+            <span class="text-label" style="color: var(--color-navy);">ENGINEERING &amp; A-UNIT PREPARATION</span>
+            <h2 class="text-h2 mt-2 mb-0" style="color: var(--color-ink);">Subjects Mentored at Admission Depth</h2>
+          </div>
+
+          <div class="proto-hsc-subject-grid">
+            <div class="flex flex-col gap-4">
+              ${c.subjects.map((s, idx) => `
+                <div class="proto-hsc-subject-row" style="border-left-color: ${idx === 0 ? 'var(--color-navy)' : idx === 1 ? 'var(--color-purple)' : 'var(--color-teal)'};">
+                  <span class="text-label tabular-nums" style="color: var(--color-teal-dark); display: block; margin-bottom: 4px;">
+                    SUBJECT 0${idx + 1}
+                  </span>
+                  <h3 class="text-h3" style="font-size: 20px; color: var(--color-ink); margin: 0 0 6px 0;">${s.name}</h3>
+                  <p class="text-body text-muted" style="margin: 0; line-height: 1.65;">${s.focus}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="proto-adm-mindset">
+              <span class="text-label" style="color: var(--color-purple); display: block; margin-bottom: 6px;">PHILOSOPHY OF ENTRANCE EXAMS</span>
+              <h3 class="text-h3 mb-2" style="color: var(--color-ink); font-size: 21px;">${c.foundationFirst.headline}</h3>
+              <p class="text-body text-muted mb-0" style="line-height: 1.68;">${c.foundationFirst.description}</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================================================================
-           Final CTA
-           ================================================================== -->
-      <section class="section section-dark text-center">
+      <!-- 3. Interactive 10-Minute Bridge in Admission Context -->
+      <section class="proto-section">
+        <div class="container">
+          <div style="max-width: var(--measure-prose);">
+            <span class="text-label" style="color: var(--color-purple);">CONTINUOUS INTEGRATION</span>
+            <h2 class="text-h2 mt-2 mb-2" style="color: var(--color-ink);">Connecting Board Foundations to Admission Testing</h2>
+          </div>
+          ${renderSystemBridgeExperience()}
+        </div>
+      </section>
+
+      <!-- 4. Vault Resources Integration -->
+      <section class="proto-section" style="background: #FFFFFF; border-top: 1px solid var(--color-border);">
+        <div class="container">
+          <div style="max-width: 820px; border-left: 3.5px solid var(--color-teal); padding-left: 24px;">
+            <div class="flex items-center justify-between flex-wrap gap-4 mb-3">
+              <div>
+                <span class="text-label" style="color: var(--color-teal-dark);">FREE ONLINE RESOURCES</span>
+                <h2 class="text-h3 mt-1 mb-0" style="color: var(--color-ink);">Access The Vault</h2>
+              </div>
+              <a href="/vault" class="btn btn-secondary btn-sm" data-route="/vault">Enter The Vault &rarr;</a>
+            </div>
+            <p class="text-body text-muted mb-3" style="line-height: 1.65;">${c.resources.current}</p>
+            <p class="text-small mb-0" style="color: #0369A1; font-weight: 600;">
+              <strong>[PLANNED]</strong> ${c.resources.futureStatus}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Final CTA -->
+      <section class="proto-section section-dark text-center" style="background: linear-gradient(180deg, #0D1B36 0%, #081020 100%);">
         <div class="container container-narrow">
           <h2 class="text-h2 mb-4" style="color: #FFFFFF;">Prepare with First-Principles Clarity</h2>
-          <p class="text-lead mb-6 mx-auto" style="color: #94A3B8;">Apply for an upcoming Admission Test cohort.</p>
-          <a href="/admission" class="btn btn-primary btn-lg" data-route="/admission">
-            Apply for Admission &rarr;
-          </a>
+          <p class="text-lead mb-6 mx-auto" style="color: #CBD5E1; max-width: 600px;">Apply for an upcoming Admission Test cohort.</p>
+          <div class="flex gap-4 justify-center flex-wrap">
+            <a href="/admission?prog=admission" class="btn btn-primary btn-lg" data-route="/admission?prog=admission">
+              Apply for Admission &rarr;
+            </a>
+            <a href="/connect" class="btn btn-outline-white btn-lg" data-route="/connect">
+              SCIFINITY Connect
+            </a>
+          </div>
         </div>
       </section>
     </main>
   `;
+}
+
+export function bindAdmissionProgramEvents(): () => void {
+  return bindSystemBridgeEvents();
 }

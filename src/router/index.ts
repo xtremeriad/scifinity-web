@@ -3,17 +3,17 @@
    Maps all 13 canonical routes + legal views with SEO & lifecycle hooks
    ========================================================================== */
 
-import { renderHeader } from '../components/global/Header.ts';
-import { renderMobileNav } from '../components/global/MobileNav.ts';
+import { renderHeader, bindPrototypeHeaderEvents } from '../components/global/Header.ts';
+import { renderMobileNav, bindPrototypeMobileNavEvents } from '../components/global/MobileNav.ts';
 import { renderFooter } from '../components/global/Footer.ts';
-import { renderHomePage } from '../pages/HomePage.ts';
+import { renderHomePage, bindHomePageInteractions } from '../pages/HomePage.ts';
 
 import { updatePageSEO } from '../utils/seo.ts';
 import { store } from '../state/store.ts';
 
 interface LoadedRouteModule {
   render: () => string;
-  onMount?: () => void;
+  onMount?: () => void | (() => void);
 }
 
 interface RouteDefinition {
@@ -26,7 +26,10 @@ const ROUTE_MAP: Record<string, RouteDefinition> = {
   '/': {
     title: 'SCIFINITY — Where Learning Becomes Understanding',
     description: 'SCIFINITY is a mentor-led educational ecosystem for SSC, HSC and Admission Test students—built to make learning meaningful, analytical and engaging.',
-    load: () => Promise.resolve({ render: renderHomePage })
+    load: () => Promise.resolve({
+      render: renderHomePage,
+      onMount: bindHomePageInteractions
+    })
   },
   '/why-scifinity': {
     title: 'Why SCIFINITY — Educational Philosophy & Origin',
@@ -36,12 +39,18 @@ const ROUTE_MAP: Record<string, RouteDefinition> = {
   '/system': {
     title: 'Our System — Student-Centered Learning & Debugging',
     description: 'Discover the 9-stage learning loop, 10-Minute Bridge, semicircular classroom architecture, and error debugging pedagogy at SCIFINITY.',
-    load: () => import('../pages/SystemPage.ts').then(m => ({ render: m.renderSystemPage }))
+    load: () => import('../pages/SystemPage.ts').then(m => ({
+      render: m.renderSystemPage,
+      onMount: m.bindSystemPageInteractions
+    }))
   },
   '/programs': {
     title: 'Academic Programs — SSC, HSC & Admission Test',
     description: 'Structured small-batch preparation (max 15 students) in General Mathematics, Higher Mathematics, Physics, and Chemistry.',
-    load: () => import('../pages/ProgramsPage.ts').then(m => ({ render: m.renderProgramsPage }))
+    load: () => import('../pages/ProgramsPage.ts').then(m => ({
+      render: m.renderProgramsPage,
+      onMount: m.bindProgramsPageEvents
+    }))
   },
   '/collaboration': {
     title: 'Collaboration — Academic & Institutional Partnerships',
@@ -56,17 +65,26 @@ const ROUTE_MAP: Record<string, RouteDefinition> = {
   '/programs/ssc': {
     title: 'SSC Program (Classes 9–10) — SCIFINITY',
     description: 'Build robust conceptual foundations behind the SSC syllabus instead of memorizing formulas blindly.',
-    load: () => import('../pages/SscProgramPage.ts').then(m => ({ render: m.renderSscProgramPage }))
+    load: () => import('../pages/SscProgramPage.ts').then(m => ({
+      render: m.renderSscProgramPage,
+      onMount: m.bindSscProgramEvents
+    }))
   },
   '/programs/hsc': {
     title: 'HSC Program (Classes 11–12) — SCIFINITY',
     description: 'Rigorous Higher Math, Physics, and Chemistry for HSC board excellence and early university admission integration.',
-    load: () => import('../pages/HscProgramPage.ts').then(m => ({ render: m.renderHscProgramPage }))
+    load: () => import('../pages/HscProgramPage.ts').then(m => ({
+      render: m.renderHscProgramPage,
+      onMount: m.bindHscProgramEvents
+    }))
   },
   '/programs/admission': {
     title: 'Admission Test Program — SCIFINITY',
     description: 'Engineering university and university A-Unit admission preparation grounded in first-principles analytical intuition.',
-    load: () => import('../pages/AdmissionProgramPage.ts').then(m => ({ render: m.renderAdmissionProgramPage }))
+    load: () => import('../pages/AdmissionProgramPage.ts').then(m => ({
+      render: m.renderAdmissionProgramPage,
+      onMount: m.bindAdmissionProgramEvents
+    }))
   },
   '/programs/final-sprint': {
     title: 'FINAL SPRINT Batch (SSC & HSC) — SCIFINITY',
@@ -136,11 +154,16 @@ export class Router {
   private moduleCache = new Map<string, LoadedRouteModule>();
   private navigationId = 0;
   private pendingNavigationId: number | null = null;
+  private currentCleanup: (() => void) | null = null;
+  private shellCleanup: (() => void) | null = null;
 
   constructor(appElement: HTMLElement) {
     this.appElement = appElement;
     // Keep HomePage synchronous on startup and during store-triggered re-renders
-    this.moduleCache.set('/', { render: renderHomePage });
+    this.moduleCache.set('/', {
+      render: renderHomePage,
+      onMount: bindHomePageInteractions
+    });
     this.init();
   }
 
@@ -252,17 +275,23 @@ export class Router {
     routeDef: RouteDefinition,
     loaded: LoadedRouteModule
   ) {
+    this.currentCleanup?.();
+    this.currentCleanup = null;
+
     updatePageSEO(routeDef.title, routeDef.description);
 
     this.appElement.innerHTML = `
       ${renderHeader(currentPath)}
       ${renderMobileNav(currentPath)}
       ${loaded.render()}
-      ${renderFooter()}
+      ${renderFooter(currentPath)}
     `;
 
     this.attachEventListeners();
-    loaded.onMount?.();
+    const cleanup = loaded.onMount?.();
+    if (typeof cleanup === 'function') {
+      this.currentCleanup = cleanup;
+    }
 
     if (this.shouldManageRouteFocus) {
       this.shouldManageRouteFocus = false;
@@ -326,6 +355,15 @@ export class Router {
   }
 
   private attachEventListeners() {
+    this.shellCleanup?.();
+    this.shellCleanup = null;
+    const cleanHeader = bindPrototypeHeaderEvents();
+    const cleanDrawer = bindPrototypeMobileNavEvents();
+    this.shellCleanup = () => {
+      cleanHeader();
+      cleanDrawer();
+    };
+
     // Language buttons
     document.querySelectorAll('[data-lang]').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -394,20 +432,35 @@ export class Router {
 
     // Vault Filter buttons & ?cat= query pre-selection
     const filterBtns = document.querySelectorAll('.vault-filter-btn');
+    const resultCountEl = document.getElementById('vaultResultCount');
+    const emptyStateEl = document.getElementById('vaultEmptyState') as HTMLElement | null;
+    const resetFilterBtn = document.getElementById('vaultResetFilterBtn');
+
     const applyVaultFilter = (cat: string | null) => {
       if (!cat) return;
       filterBtns.forEach(b => {
         const isMatch = b.getAttribute('data-category') === cat;
         b.classList.toggle('btn-primary', isMatch);
         b.classList.toggle('btn-secondary', !isMatch);
+        b.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
       });
 
       const cards = document.querySelectorAll('#vaultGrid .card');
+      let visibleCount = 0;
       cards.forEach(c => {
         const cardEl = c as HTMLElement;
         const cardCat = cardEl.getAttribute('data-category');
-        cardEl.style.display = (cat === 'All Resources' || cardCat === cat) ? 'flex' : 'none';
+        const show = cat === 'All Resources' || cardCat === cat;
+        cardEl.style.display = show ? 'flex' : 'none';
+        if (show) visibleCount++;
       });
+
+      if (resultCountEl) {
+        resultCountEl.textContent = `Showing ${visibleCount} of ${cards.length} resources`;
+      }
+      if (emptyStateEl) {
+        emptyStateEl.hidden = visibleCount > 0;
+      }
     };
 
     filterBtns.forEach(btn => {
@@ -416,6 +469,12 @@ export class Router {
         applyVaultFilter(target.getAttribute('data-category'));
       });
     });
+
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener('click', () => {
+        applyVaultFilter('All Resources');
+      });
+    }
 
     if (filterBtns.length > 0) {
       const catParam = new URLSearchParams(window.location.search).get('cat');

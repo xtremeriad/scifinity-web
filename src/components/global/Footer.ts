@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '../../content/site-config.ts';
 import { SCIFINITY_OWNER_DATA } from '../../content/placeholders.ts';
 import { store } from '../../state/store.ts';
 
-export function renderFooter(): string {
+export function renderFooter(_currentRoute?: string): string {
   const isBn = store.language === 'bn';
   const c = SCIFINITY_OWNER_DATA.contact;
   const loc = SCIFINITY_OWNER_DATA.locations;
@@ -16,7 +16,7 @@ export function renderFooter(): string {
   const qrCodeUrl = '/assets/scifinity-social-qr.png';
 
   return `
-    <footer class="site-footer" role="contentinfo" lang="${isBn ? 'bn' : 'en'}">
+    <footer class="site-footer proto-footer" role="contentinfo" lang="${isBn ? 'bn' : 'en'}">
       <div class="container">
         <div class="footer-top-grid">
           <!-- Identity Column with Social QR -->
@@ -28,21 +28,26 @@ export function renderFooter(): string {
               ${isBn ? 'এসএসসি, এইচএসসি এবং অ্যাডমিশন টেস্ট শিক্ষার্থীদের জন্য একটি মেন্টর-পরিচালিত শিক্ষামূলক ইকোসিস্টেম।' : 'A mentor-led educational ecosystem for SSC, HSC and Admission Test students—built to make learning meaningful, analytical and engaging.'}
             </p>
             
-            <!-- Prominent QR Connect Hub (3D Physical Floating Card) -->
-            <div style="margin-top: var(--space-3); margin-bottom: var(--space-2);">
-              <div style="background: #FFFFFF; padding: 12px; border-radius: var(--radius-md); display: inline-block; box-shadow: var(--shadow-lvl2); text-align: center; border: 1px solid rgba(255, 255, 255, 0.2);">
-                <img 
-                  src="${qrCodeUrl}" 
-                  alt="Connect with SCIFINITY QR Code" 
-                  width="136" 
-                  height="136" 
-                  loading="lazy" 
-                  decoding="async" 
-                  style="width: 136px; height: 136px; object-fit: contain; background: #FFFFFF; display: block; margin: 0 auto; border-radius: 4px;" 
+            <!-- Dark-Harmonized Editorial QR Connect Frame -->
+            <div class="proto-qr-frame">
+              <div class="proto-qr-img-wrap">
+                <img
+                  src="${qrCodeUrl}"
+                  alt="Connect with SCIFINITY QR Code"
+                  width="92"
+                  height="92"
+                  loading="lazy"
+                  decoding="async"
+                  style="width: 92px; height: 92px; object-fit: contain; display: block;"
                 />
-                <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-navy); display: block; margin-top: 8px;">
+              </div>
+              <div>
+                <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #93C5FD; display: block; margin-bottom: 4px;">
                   ${isBn ? 'সংযুক্ত থাকুন' : 'Connect With Us'}
                 </span>
+                <p class="text-small" style="color: #CBD5E1; margin: 0; font-size: 12.5px; line-height: 1.45; max-width: 150px;">
+                  Scan to access official channels &amp; updates.
+                </p>
               </div>
             </div>
           </div>

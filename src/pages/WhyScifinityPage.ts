@@ -1,8 +1,7 @@
 /* ==========================================================================
-   PAGE 02 — WHY SCIFINITY VIEW CONTROLLER
+   PAGE 02 — WHY SCIFINITY VIEW CONTROLLER (PHASE 4.3 WAVE 3)
    Source: 03_WHY_SCIFINITY.md
-   SCIFINITY Design System V2.0 — Technical & Conceptual Philosophy Identity
-   ABSOLUTE CONTENT LOCK: All text, structure & links 100% exact
+   Sticky-Rail Typographic Editorial Essay + Signature (No image placeholder)
    ========================================================================== */
 
 import { WHY_SCIFINITY_CONTENT } from '../content/en/why-scifinity.ts';
@@ -13,53 +12,71 @@ export function renderWhyScifinityPage(): string {
   const signatureUrl = SCIFINITY_OWNER_DATA.founder.signatureImagePath;
 
   return `
-    <main id="main-content">
+    <main id="main-content" class="proto-why">
       <!-- ==================================================================
-           Hero: Confident Conceptual Atmosphere
+           1. Editorial Hero
            ================================================================== -->
-      <section class="section section-hero">
-        <div class="container container-narrow text-center">
-          <span class="badge badge-primary mb-3" style="padding: 5px 12px; font-size: 12px;">${c.hero.eyebrow}</span>
-          <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
-          <p class="text-lead max-w-prose mx-auto" style="color: var(--color-text-secondary);">${c.hero.supporting}</p>
+      <section class="proto-w3-hero">
+        <div class="container">
+          <div style="max-width: 780px;">
+            <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 10px;">
+              ${c.hero.eyebrow}
+            </span>
+            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+            <p class="text-lead proto-w3-prose mb-0" style="color: var(--color-text-secondary);">
+              ${c.hero.supporting}
+            </p>
+          </div>
         </div>
       </section>
 
       <!-- ==================================================================
-           The Beginning: Founder Story with Signature Highlight
+           2. The Beginning (2014) — Typographic Essay + Founder Signature
            ================================================================== -->
-      <section class="section section-atmosphere-question">
-        <div class="container container-prose">
-          <div class="card card-elevated" style="padding: var(--space-8); background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-lg);">
-            <span class="text-label mb-2" style="display: inline-flex;">${c.beginning.eyebrow}</span>
-            <h2 class="text-h2 mt-1 mb-6" style="color: var(--color-ink);">${c.beginning.headline}</h2>
-            
-            <div class="quote-highlight mb-6" style="border-left-color: var(--color-navy); padding-left: var(--space-6);">
-              ${c.beginning.paragraphs.map(p => `<p class="mb-4 text-body" style="font-size: 17.5px; line-height: 1.75; color: var(--color-ink);">${p}</p>`).join('')}
-              <div class="mt-6 pt-4 flex items-center justify-between flex-wrap gap-3" style="border-top: 1px solid var(--color-border);">
-                <span class="text-small" style="font-weight: 700; color: var(--color-navy);">Rashed-Uz-Zaman Noor &bull; Founder & Mentor</span>
-                <img src="${signatureUrl}" alt="Signature of Rashed-Uz-Zaman Noor" style="height: 38px; width: auto; object-fit: contain;" />
-              </div>
+      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+        <div class="container">
+          <div class="proto-w3-prose mx-auto">
+            <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 8px;">
+              ${c.beginning.eyebrow}
+            </span>
+            <h2 class="text-h2 mb-6" style="color: var(--color-ink);">${c.beginning.headline}</h2>
+
+            <div class="proto-founder-origin">
+              ${c.beginning.paragraphs.map((p, idx) => `
+                <p class="text-body ${idx < c.beginning.paragraphs.length - 1 ? 'mb-4' : 'mb-0'}" style="font-size: 17px; line-height: 1.75; color: var(--color-ink);">
+                  ${p}
+                </p>
+              `).join('')}
+            </div>
+
+            <div class="mt-6 pt-4 flex items-center justify-between flex-wrap gap-3" style="border-top: 1px solid var(--color-border);">
+              <span class="text-small" style="font-weight: 700; color: var(--color-navy);">
+                Rashed-Uz-Zaman Noor &bull; Founder &amp; Mentor
+              </span>
+              <img src="${signatureUrl}" alt="Signature of Rashed-Uz-Zaman Noor" style="height: 38px; width: auto; object-fit: contain;" />
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==================================================================
-           The Problem: Diagnostic Cards
+           3. Systemic Challenges (2x2 Hairline Diagnostic Grid)
            ================================================================== -->
-      <section class="section section-atmosphere-beliefs">
+      <section class="proto-section" style="background: #FAFBFD; border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <div class="max-w-prose mb-8">
-            <span class="text-label">${c.theProblem.eyebrow}</span>
-            <h2 class="text-h2 mt-2" style="color: var(--color-ink);">${c.theProblem.headline}</h2>
+          <div class="proto-w3-prose mb-8">
+            <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 8px;">
+              ${c.theProblem.eyebrow}
+            </span>
+            <h2 class="text-h2 mb-0" style="color: var(--color-ink);">${c.theProblem.headline}</h2>
           </div>
 
-          <div class="grid grid-2 gap-6">
-            ${c.theProblem.points.map(pt => `
-              <div class="card card-interactive" style="border-left: 4px solid var(--color-navy); background: #FFFFFF;">
+          <div class="proto-w3-grid-2">
+            ${c.theProblem.points.map((pt, idx) => `
+              <div class="proto-w3-ruled-item proto-w3-ruled-item--navy">
+                <span class="proto-w3-index">0${idx + 1}</span>
                 <h3 class="text-h4 mb-2" style="color: var(--color-navy); font-size: 19px;">${pt.title}</h3>
-                <p class="text-body text-muted" style="margin: 0; line-height: 1.65;">${pt.desc}</p>
+                <p class="text-body text-muted mb-0" style="line-height: 1.65;">${pt.desc}</p>
               </div>
             `).join('')}
           </div>
@@ -67,68 +84,79 @@ export function renderWhyScifinityPage(): string {
       </section>
 
       <!-- ==================================================================
-           What We Believe: Core Belief Cards
+           4. Our Core Beliefs (CSS-Only Sticky Left-Rail Ledger)
            ================================================================== -->
-      <section class="section section-atmosphere-system">
+      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <div class="max-w-prose mb-8">
-            <span class="text-label">${c.beliefs.eyebrow}</span>
-            <h2 class="text-h2 mt-2" style="color: var(--color-ink);">${c.beliefs.headline}</h2>
-          </div>
+          <div class="proto-w3-split">
+            <div class="proto-w3-sticky">
+              <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 8px;">
+                ${c.beliefs.eyebrow}
+              </span>
+              <h2 class="text-h2 mb-0" style="color: var(--color-ink);">${c.beliefs.headline}</h2>
+            </div>
 
-          <div class="grid grid-3 gap-6">
-            ${c.beliefs.items.map((item, idx) => `
-              <div class="card card-interactive" style="background: #FFFFFF; border-top: 3.5px solid ${idx % 3 === 0 ? 'var(--color-navy)' : idx % 3 === 1 ? 'var(--color-purple)' : 'var(--color-teal)'};">
-                <div class="mb-3">
-                  <span class="badge ${idx % 3 === 0 ? 'badge-primary' : idx % 3 === 1 ? 'badge-purple' : 'badge-teal'}">${item.topic}</span>
+            <div class="proto-w3-ledger">
+              ${c.beliefs.items.map((item, idx) => `
+                <div class="proto-w3-ledger-row">
+                  <span class="proto-w3-index mb-0">0${idx + 1}</span>
+                  <div>
+                    <h3 class="text-h4 mb-2" style="color: var(--color-ink); font-size: 18px;">${item.topic}</h3>
+                    <p class="text-body text-muted mb-0" style="line-height: 1.65;">${item.text}</p>
+                  </div>
                 </div>
-                <p class="text-body text-muted" style="margin: 0; line-height: 1.65;">${item.text}</p>
-              </div>
-            `).join('')}
+              `).join('')}
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ==================================================================
-           The Student We Develop: Structured Progression
+           5. The Student We Develop (Asymmetric Split)
            ================================================================== -->
-      <section class="section section-atmosphere-bridge">
+      <section class="proto-section" style="background: #FAFBFD; border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <div class="grid grid-2 gap-8 items-center">
-            <div>
-              <span class="text-label">${c.targetStudent.eyebrow}</span>
-              <h2 class="text-h2 mt-2 mb-4" style="color: var(--color-ink);">${c.targetStudent.headline}</h2>
-              <p class="text-lead" style="color: var(--color-text-secondary); margin: 0; line-height: 1.7;">
+          <div class="proto-w3-split">
+            <div class="proto-w3-sticky">
+              <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 8px;">
+                ${c.targetStudent.eyebrow}
+              </span>
+              <h2 class="text-h2 mb-4" style="color: var(--color-ink);">${c.targetStudent.headline}</h2>
+              <p class="text-lead mb-0" style="color: var(--color-text-secondary); line-height: 1.7;">
                 We believe that education must cultivate independent thinkers who can navigate complex problems with poise.
               </p>
             </div>
-            <div>
-              <ul class="flex flex-col gap-3" style="padding-left: 0; list-style: none; margin: 0;">
-                ${c.targetStudent.qualities.map(q => `
-                  <li class="card card-interactive" style="padding: var(--space-4) var(--space-5); border-left: 3.5px solid var(--color-teal); background: #FFFFFF;">
-                    <span class="text-body flex items-center gap-2" style="font-weight: 600; color: var(--color-ink);">
-                      <span style="color: var(--color-teal); font-weight: 800;">✓</span> ${q}
-                    </span>
-                  </li>
-                `).join('')}
-              </ul>
-            </div>
+
+            <ul class="proto-why-qualities">
+              ${c.targetStudent.qualities.map(q => `
+                <li>
+                  <span style="color: var(--color-teal-dark); font-weight: 800;" aria-hidden="true">&#10003;</span>
+                  <span>${q}</span>
+                </li>
+              `).join('')}
+            </ul>
           </div>
         </div>
       </section>
 
       <!-- ==================================================================
-           What SCIFINITY Is Not (Anti-Vision: Dark Theme)
+           6. What SCIFINITY Is Not (Anti-Vision: High-Contrast Dark Band)
            ================================================================== -->
-      <section class="section section-atmosphere-founder">
-        <div class="container container-narrow text-center">
-          <span class="text-label" style="color: #FCA5A5;">${c.antiVision.eyebrow}</span>
-          <h2 class="text-h2 mt-2 mb-6" style="color: #FFFFFF;">${c.antiVision.headline}</h2>
-          
-          <div class="grid grid-2 gap-4 text-left">
+      <section class="proto-section section-dark">
+        <div class="container">
+          <div class="proto-w3-prose mb-8">
+            <span class="text-label" style="color: #FCA5A5; display: block; margin-bottom: 8px;">
+              ${c.antiVision.eyebrow}
+            </span>
+            <h2 class="text-h2 mb-0" style="color: #FFFFFF;">${c.antiVision.headline}</h2>
+          </div>
+
+          <div class="proto-why-refusals">
             ${c.antiVision.refusals.map(r => `
-              <div class="card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(239, 68, 68, 0.35); color: #F1F5F9; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
-                <p class="text-body" style="color: #FCA5A5; font-weight: 600; margin: 0; line-height: 1.5;">✕ ${r}</p>
+              <div class="proto-why-refusal-row">
+                <p class="text-body mb-0" style="color: #F8FAFC; font-weight: 600; line-height: 1.6;">
+                  <span style="color: #FCA5A5; margin-right: 6px;" aria-hidden="true">&#10005;</span>${r}
+                </p>
               </div>
             `).join('')}
           </div>
@@ -136,42 +164,46 @@ export function renderWhyScifinityPage(): string {
       </section>
 
       <!-- ==================================================================
-           Parent Expectations & National Reach
+           7. Parent Partnership & National Reach (2-Column Split)
            ================================================================== -->
-      <section class="section section-atmosphere-vault">
+      <section class="proto-section" style="background: #FFFFFF;">
         <div class="container">
-          <div class="grid grid-2 gap-8">
-            <div class="card card-elevated" style="padding: var(--space-7); background: #FFFFFF;">
-              <span class="text-label">${c.parentExpectations.eyebrow}</span>
-              <h3 class="text-h3 mt-2 mb-3" style="color: var(--color-ink);">${c.parentExpectations.headline}</h3>
-              <p class="text-body text-muted" style="margin: 0; line-height: 1.65;">${c.parentExpectations.description}</p>
+          <div class="proto-w3-grid-2">
+            <div class="proto-w3-ruled-item proto-w3-ruled-item--navy">
+              <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 8px;">
+                ${c.parentExpectations.eyebrow}
+              </span>
+              <h2 class="text-h3 mb-3" style="color: var(--color-ink);">${c.parentExpectations.headline}</h2>
+              <p class="text-body text-muted mb-0" style="line-height: 1.7;">${c.parentExpectations.description}</p>
             </div>
 
-            <div class="card card-elevated" style="padding: var(--space-7); background: #FFFFFF;">
-              <span class="text-label">${c.nationalReach.eyebrow}</span>
-              <h3 class="text-h3 mt-2 mb-3" style="color: var(--color-ink);">${c.nationalReach.headline}</h3>
-              <p class="text-body text-muted" style="margin: 0; line-height: 1.65;">${c.nationalReach.description}</p>
+            <div class="proto-w3-ruled-item proto-w3-ruled-item--navy">
+              <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 8px;">
+                ${c.nationalReach.eyebrow}
+              </span>
+              <h2 class="text-h3 mb-3" style="color: var(--color-ink);">${c.nationalReach.headline}</h2>
+              <p class="text-body text-muted mb-0" style="line-height: 1.7;">${c.nationalReach.description}</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==================================================================
-           Transition CTA Banner
+           8. Final Dark Transition CTA
            ================================================================== -->
-      <section class="section section-surface text-center">
+      <section class="proto-section section-dark text-center">
         <div class="container container-narrow">
-          <div class="card card-elevated" style="padding: var(--space-8); background: #FFFFFF; border-radius: var(--radius-lg);">
-            <h2 class="text-h2 mb-3" style="color: var(--color-ink);">${c.nextCta.headline}</h2>
-            <p class="text-lead mb-6 max-w-prose mx-auto" style="color: var(--color-text-secondary);">${c.nextCta.description}</p>
-            <div class="flex gap-4 justify-center flex-wrap">
-              <a href="${c.nextCta.primary.route}" class="btn btn-primary btn-lg" data-route="${c.nextCta.primary.route}">
-                ${c.nextCta.primary.label} &rarr;
-              </a>
-              <a href="${c.nextCta.secondary.route}" class="btn btn-secondary btn-lg" data-route="${c.nextCta.secondary.route}">
-                ${c.nextCta.secondary.label}
-              </a>
-            </div>
+          <h2 class="text-h2 mb-3" style="color: #FFFFFF;">${c.nextCta.headline}</h2>
+          <p class="text-lead mb-6 mx-auto" style="color: #CBD5E1; max-width: 620px;">
+            ${c.nextCta.description}
+          </p>
+          <div class="flex gap-4 justify-center flex-wrap">
+            <a href="${c.nextCta.primary.route}" class="btn btn-primary btn-lg" data-route="${c.nextCta.primary.route}">
+              ${c.nextCta.primary.label} &rarr;
+            </a>
+            <a href="${c.nextCta.secondary.route}" class="btn btn-outline-white btn-lg" data-route="${c.nextCta.secondary.route}">
+              ${c.nextCta.secondary.label}
+            </a>
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   PAGE 10 — GOLDEN SEAT VIEW CONTROLLER
+   PAGE 10 — GOLDEN SEAT VIEW CONTROLLER (PHASE 4.3 WAVE 3)
    Source: 11_GOLDEN_SEAT.md
-   Updated with official verified Golden Seat continuation criteria.
+   Dignified Gold Fellowship Charter preserving scholarship & 80% 3-month policy
    ========================================================================== */
 
 import { GOLDEN_SEAT_CONTENT } from '../content/en/golden-seat.ts';
@@ -10,71 +10,79 @@ export function renderGoldenSeatPage(): string {
   const c = GOLDEN_SEAT_CONTENT;
 
   return `
-    <main id="main-content">
-      <!-- Hero -->
-      <section class="section section-hero" style="background: radial-gradient(circle at 50% 15%, rgba(214, 158, 46, 0.1) 0%, transparent 60%), linear-gradient(180deg, #FFFDF8 0%, var(--color-surface) 100%);">
-        <div class="container container-narrow text-center">
-          <span class="badge badge-gold mb-3" style="font-weight: 700; letter-spacing: 0.06em;">${c.hero.eyebrow}</span>
-          <h1 class="text-h1 display-title mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
-          <p class="text-lead max-w-prose mx-auto mb-6" style="color: var(--color-text-secondary);">${c.hero.supporting}</p>
-          <div class="flex gap-4 justify-center flex-wrap">
-            <a href="/admission?type=golden-seat" class="btn btn-gold btn-lg" data-route="/admission">
-              Apply for the Golden Seat &rarr;
-            </a>
-            <a href="/admission?type=nomination" class="btn btn-secondary btn-lg" data-route="/admission">
-              Nominate a Peer
-            </a>
+    <main id="main-content" class="proto-golden-seat">
+      <!-- ==================================================================
+           1. Gold Fellowship Hero
+           ================================================================== -->
+      <section class="proto-w3-hero proto-w3-hero--gold">
+        <div class="container">
+          <div style="max-width: 780px;">
+            <span class="text-label" style="color: #78350F; display: block; margin-bottom: 10px;">
+              ${c.hero.eyebrow}
+            </span>
+            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+            <p class="text-lead proto-w3-prose mb-6" style="color: var(--color-text-secondary);">
+              ${c.hero.supporting}
+            </p>
+            <div class="flex gap-3 flex-wrap">
+              <a href="/admission?type=golden-seat" class="btn btn-gold btn-lg" data-route="/admission">
+                Apply for the Golden Seat &rarr;
+              </a>
+              <a href="/admission?type=nomination" class="btn btn-secondary btn-lg" data-route="/admission">
+                Nominate a Peer
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Eligibility & Mindset -->
-      <section class="section">
+      <!-- ==================================================================
+           2. Eligibility & Mindset (2x2 Gold Hairline Criteria Ledger)
+           ================================================================== -->
+      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <div class="max-w-prose mb-8">
-            <span class="text-label" style="color: var(--color-gold-dark);">${c.principles.eyebrow}</span>
-            <h2 class="text-h2 mt-2">${c.principles.headline}</h2>
-            <p class="text-lead text-muted mt-2">${c.principles.description}</p>
+          <div class="proto-w3-prose mb-8">
+            <span class="text-label" style="color: #78350F; display: block; margin-bottom: 8px;">
+              ${c.principles.eyebrow}
+            </span>
+            <h2 class="text-h2 mb-3" style="color: var(--color-ink);">${c.principles.headline}</h2>
+            <p class="text-lead text-muted mb-0">${c.principles.description}</p>
           </div>
 
-          <div class="grid grid-2 gap-6">
+          <div class="proto-w3-grid-2">
             ${c.principles.criteria.map((cr, idx) => `
-              <div class="card card-interactive card-gold" style="padding: var(--space-6); display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                  <div class="flex items-center justify-between mb-3">
-                    <span class="text-label" style="font-size: 11px; color: var(--color-gold-dark);">CRITERION 0${idx + 1}</span>
-                    <span style="color: var(--color-gold-dark); font-size: 16px;">✦</span>
-                  </div>
-                  <h3 class="text-h3" style="font-size: 20px; color: var(--color-gold-dark); margin-bottom: 8px;">${cr.title}</h3>
-                  <p class="text-body text-muted" style="line-height: 1.6;">${cr.desc}</p>
-                </div>
+              <div class="proto-w3-ruled-item proto-w3-ruled-item--gold">
+                <span class="proto-w3-index proto-w3-index--gold">CRITERION 0${idx + 1}</span>
+                <h3 class="text-h4 mb-2" style="font-size: 19px; color: #78350F;">${cr.title}</h3>
+                <p class="text-body text-muted mb-0" style="line-height: 1.65;">${cr.desc}</p>
               </div>
             `).join('')}
           </div>
         </div>
       </section>
 
-      <!-- Two Pathways to Apply -->
-      <section class="section section-surface">
+      <!-- ==================================================================
+           3. Two Pathways to the Golden Seat (Diptych)
+           ================================================================== -->
+      <section class="proto-section" style="background: #FAFBFD; border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <div class="max-w-prose mx-auto text-center mb-8">
-            <span class="text-label">${c.applicationRoutes.eyebrow}</span>
-            <h2 class="text-h2 mt-2">${c.applicationRoutes.headline}</h2>
+          <div class="proto-w3-prose mb-8">
+            <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 8px;">
+              ${c.applicationRoutes.eyebrow}
+            </span>
+            <h2 class="text-h2 mb-0" style="color: var(--color-ink);">${c.applicationRoutes.headline}</h2>
           </div>
 
-          <div class="grid grid-2 gap-8">
+          <div class="proto-gs-diptych">
             ${c.applicationRoutes.pathways.map(p => `
-              <div class="card card-interactive" style="padding: var(--space-7); display: flex; flex-direction: column; justify-content: space-between;">
+              <div class="proto-gs-pathway">
                 <div>
-                  <div class="flex items-center justify-between mb-3">
-                    <span class="badge badge-primary">Pathway ${p.number}</span>
-                    <span class="text-label" style="font-size: 11px;">DIRECT ROUTE</span>
-                  </div>
-                  <h3 class="text-h3" style="font-size: 22px; margin-bottom: 10px; color: var(--color-ink);">${p.title}</h3>
+                  <span class="proto-w3-index">PATHWAY ${p.number}</span>
+                  <h3 class="text-h3 mb-3" style="font-size: 22px; color: var(--color-ink);">${p.title}</h3>
                   <p class="text-body text-muted mb-6" style="line-height: 1.65;">${p.desc}</p>
                 </div>
                 <div>
-                  <a href="/admission?type=${p.number === '01' ? 'golden-seat' : 'nomination'}" class="btn btn-secondary btn-sm" data-route="/admission">
+                  <a href="/admission?type=${p.number === '01' ? 'golden-seat' : 'nomination'}" class="btn btn-secondary btn-md" data-route="/admission">
                     ${p.cta} &rarr;
                   </a>
                 </div>
@@ -84,47 +92,56 @@ export function renderGoldenSeatPage(): string {
         </div>
       </section>
 
-      <!-- Application Schedule & Evaluation -->
-      <section class="section">
+      <!-- ==================================================================
+           4. Application Schedule, Evaluation & Coverage (3-Column Strip)
+           ================================================================== -->
+      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <div class="grid grid-3 gap-6">
-            <div class="card card-interactive" style="padding: var(--space-6);">
-              <span class="text-label">${c.applicationWindow.eyebrow}</span>
-              <h3 class="text-h3 mt-2 mb-3" style="font-size: 20px; color: var(--color-ink);">${c.applicationWindow.headline}</h3>
-              <p class="text-body text-muted" style="line-height: 1.6;">${c.applicationWindow.text}</p>
+          <div class="proto-w3-grid-3">
+            <div class="proto-w3-ruled-item proto-w3-ruled-item--navy">
+              <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 8px;">
+                ${c.applicationWindow.eyebrow}
+              </span>
+              <h2 class="text-h3 mb-3" style="font-size: 20px; color: var(--color-ink);">${c.applicationWindow.headline}</h2>
+              <p class="text-body text-muted mb-0" style="line-height: 1.65;">${c.applicationWindow.text}</p>
             </div>
 
-            <div class="card card-interactive" style="padding: var(--space-6);">
-              <span class="text-label">EVALUATION PROCESS</span>
-              <h3 class="text-h3 mt-2 mb-3" style="font-size: 20px; color: var(--color-ink);">${c.evaluationAndCoverage.evaluator}</h3>
-              <p class="text-body text-muted" style="line-height: 1.6;">${c.evaluationAndCoverage.evaluatorDesc}</p>
+            <div class="proto-w3-ruled-item proto-w3-ruled-item--navy">
+              <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 8px;">
+                EVALUATION PROCESS
+              </span>
+              <h2 class="text-h3 mb-3" style="font-size: 20px; color: var(--color-ink);">${c.evaluationAndCoverage.evaluator}</h2>
+              <p class="text-body text-muted mb-0" style="line-height: 1.65;">${c.evaluationAndCoverage.evaluatorDesc}</p>
             </div>
 
-            <div class="card card-interactive" style="padding: var(--space-6);">
-              <span class="text-label">BENEFIT SCOPE</span>
-              <h3 class="text-h3 mt-2 mb-3" style="font-size: 20px; color: var(--color-ink);">${c.evaluationAndCoverage.coverageTitle}</h3>
-              <p class="text-body text-muted" style="line-height: 1.6;">${c.evaluationAndCoverage.coverageDesc}</p>
+            <div class="proto-w3-ruled-item proto-w3-ruled-item--navy">
+              <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 8px;">
+                BENEFIT SCOPE
+              </span>
+              <h2 class="text-h3 mb-3" style="font-size: 20px; color: var(--color-ink);">${c.evaluationAndCoverage.coverageTitle}</h2>
+              <p class="text-body text-muted mb-0" style="line-height: 1.65;">${c.evaluationAndCoverage.coverageDesc}</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Accountability & Approved Continuation Criteria -->
-      <section class="section section-surface">
-        <div class="container container-narrow">
-          <div class="card card-elevated" style="padding: var(--space-8); border: 1.5px solid var(--color-gold-border); background: linear-gradient(180deg, #FFFCF2 0%, #FFF9E6 100%);">
-            <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-              <span class="text-label" style="color: var(--color-gold-dark);">${c.accountability.eyebrow}</span>
-              <span class="status-tag confirmed">Approved Policy</span>
-            </div>
-            <h3 class="text-h3 mb-3" style="font-size: 24px; color: #7A2E0E;">${c.accountability.headline}</h3>
-            <p class="text-body mb-5" style="color: #7A2E0E; line-height: 1.65; font-size: 15.5px;">
+      <!-- ==================================================================
+           5. Accountability & Approved Continuation Criteria (Charter)
+           ================================================================== -->
+      <section class="proto-section" style="background: #FAFBFD;">
+        <div class="container">
+          <div class="proto-gs-charter" style="max-width: 820px; margin: 0 auto;">
+            <span class="text-label" style="color: #78350F; display: block; margin-bottom: 8px;">
+              ${c.accountability.eyebrow}
+            </span>
+            <h2 class="text-h2 mb-3" style="font-size: 24px; color: #78350F;">${c.accountability.headline}</h2>
+            <p class="text-body mb-5" style="color: #451A03; line-height: 1.65; font-size: 15.5px;">
               ${c.accountability.description}
             </p>
             <ul class="flex flex-col gap-3" style="list-style: none; padding: 0; margin: 0;">
               ${c.accountability.criteria.map(crit => `
-                <li class="flex items-start gap-3" style="font-size: 15px; color: #7A2E0E; line-height: 1.6;">
-                  <span style="font-weight: 800; color: #D97706; font-size: 18px; line-height: 1.2;">✦</span>
+                <li class="flex items-start gap-3" style="font-size: 15px; color: #451A03; line-height: 1.6;">
+                  <span style="font-weight: 800; color: #78350F; font-size: 16px; line-height: 1.4;" aria-hidden="true">&#10022;</span>
                   <span>${crit}</span>
                 </li>
               `).join('')}
@@ -133,10 +150,12 @@ export function renderGoldenSeatPage(): string {
         </div>
       </section>
 
-      <!-- CTA -->
-      <section class="section section-dark text-center">
+      <!-- ==================================================================
+           6. Final Dark CTA
+           ================================================================== -->
+      <section class="proto-section section-dark text-center">
         <div class="container container-narrow">
-          <h2 class="text-h2 mb-4" style="color: #FFFFFF;">${c.cta.headline}</h2>
+          <h2 class="text-h2 mb-5" style="color: #FFFFFF;">${c.cta.headline}</h2>
           <div class="flex gap-4 justify-center flex-wrap">
             <a href="${c.cta.primary.route}" class="btn btn-gold btn-lg" data-route="${c.cta.primary.route}">
               ${c.cta.primary.label}

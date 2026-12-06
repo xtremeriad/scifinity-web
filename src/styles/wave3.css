@@ -1,0 +1,370 @@
+/* ==========================================================================
+   SCIFINITY PHASE 4.3 — WAVE 3 EDITORIAL STYLES
+   Scoped strictly to:
+     .proto-founder (/founder)
+     .proto-why (/why-scifinity)
+     .proto-golden-seat (/golden-seat)
+     .proto-success (/success)
+   Preserves Phase 3, Wave 1, and Wave 2 styles without modification.
+   ========================================================================== */
+
+.proto-founder :focus-visible,
+.proto-why :focus-visible,
+.proto-golden-seat :focus-visible,
+.proto-success :focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.proto-founder .section-dark :focus-visible,
+.proto-why .section-dark :focus-visible,
+.proto-golden-seat .section-dark :focus-visible,
+.proto-success .section-dark :focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.proto-founder [lang="bn"],
+.proto-why [lang="bn"],
+.proto-golden-seat [lang="bn"],
+.proto-success [lang="bn"] {
+  line-height: 1.78;
+  letter-spacing: 0;
+}
+
+/* ==========================================================================
+   1. SHARED WAVE 3 EDITORIAL PRIMITIVES
+   ========================================================================== */
+.proto-w3-hero {
+  padding: 56px 0 48px;
+  background: radial-gradient(circle at 82% 18%, rgba(8, 126, 139, 0.06), transparent 52%),
+              linear-gradient(180deg, #FAFBFD 0%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.proto-w3-hero--gold {
+  background: radial-gradient(circle at 78% 18%, rgba(214, 158, 46, 0.14), transparent 54%),
+              linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%);
+}
+
+@media (min-width: 1024px) {
+  .proto-w3-hero {
+    padding: 76px 0 60px;
+  }
+}
+
+.proto-w3-prose {
+  max-width: var(--measure-prose);
+}
+
+.proto-w3-index {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-teal-dark);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+}
+
+.proto-w3-index--gold {
+  color: #78350F;
+}
+
+.proto-w3-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .proto-w3-split {
+    grid-template-columns: 0.4fr 0.6fr;
+    gap: 56px;
+  }
+
+  .proto-w3-sticky {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.proto-w3-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .proto-w3-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+}
+
+.proto-w3-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .proto-w3-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+.proto-w3-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .proto-w3-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .proto-w3-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+}
+
+.proto-w3-ruled-item {
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+.proto-w3-ruled-item--navy {
+  border-top: 2px solid var(--color-navy);
+}
+
+.proto-w3-ruled-item--gold {
+  border-top: 2px solid var(--color-gold-hover);
+}
+
+.proto-w3-ledger {
+  border-top: 1px solid var(--color-border);
+}
+
+.proto-w3-ledger-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-border);
+  align-items: baseline;
+}
+
+.proto-w3-matrix-3x2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+  background: #FFFFFF;
+}
+
+@media (min-width: 768px) {
+  .proto-w3-matrix-3x2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .proto-w3-matrix-3x2 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.proto-w3-matrix-cell {
+  padding: 24px;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ==========================================================================
+   2. /founder SPECIFICS (.proto-founder SCOPED)
+   ========================================================================== */
+.proto-founder-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .proto-founder-hero-grid {
+    grid-template-columns: 320px 1fr;
+    gap: 56px;
+  }
+}
+
+.proto-founder-portrait-frame {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.proto-founder-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.proto-founder-statement {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.proto-founder-origin {
+  border-left: 2px solid var(--color-navy);
+  padding-left: 24px;
+}
+
+.proto-founder-dark-quotes {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.proto-founder-dark-quote-row {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* ==========================================================================
+   3. /why-scifinity SPECIFICS (.proto-why SCOPED)
+   ========================================================================== */
+.proto-why-qualities {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.proto-why-qualities li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.proto-why-refusals {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .proto-why-refusals {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+.proto-why-refusal-row {
+  padding: 20px 0 20px 20px;
+  border-left: 2px solid #FCA5A5;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================================================
+   4. /golden-seat SPECIFICS (.proto-golden-seat SCOPED)
+   ========================================================================== */
+.proto-gs-diptych {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .proto-gs-diptych {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.proto-gs-pathway {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .proto-gs-pathway {
+    padding: 36px;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border);
+  }
+  .proto-gs-pathway:last-child {
+    border-right: 0;
+  }
+}
+
+.proto-gs-charter {
+  padding: 32px;
+  background: var(--color-gold-subtle);
+  border: 1px solid var(--color-gold-border);
+  border-left: 4px solid #78350F;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* ==========================================================================
+   5. /success SPECIFICS (.proto-success SCOPED)
+   ========================================================================== */
+.proto-success-charter {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #FAFBFD;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-navy);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.proto-success-integrity-pill {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* ==========================================================================
+   6. REDUCED MOTION COMPLIANCE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .proto-founder *,
+  .proto-why *,
+  .proto-golden-seat *,
+  .proto-success * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,6 +1,7 @@
 /* ==========================================================================
-   PAGE 11 — THE VAULT VIEW CONTROLLER
+   PAGE 11 — THE VAULT VIEW CONTROLLER (PHASE 4.4 WAVE 4)
    Source: 12_THE_VAULT.md
+   Editorial Knowledge Repository with accessible filtering & empty state
    ========================================================================== */
 
 import { VAULT_CONTENT } from '../content/en/vault.ts';
@@ -8,79 +9,129 @@ import { renderStatusBadge } from '../components/global/StatusBadge.ts';
 
 export function renderVaultPage(): string {
   const c = VAULT_CONTENT;
+  const totalCount = c.resources.length;
 
   return `
-    <main id="main-content">
-      <!-- Hero -->
-      <section class="section section-hero section-atmosphere-vault">
-        <div class="container container-narrow text-center">
-          <span class="text-label mb-3" style="display: inline-block;">${c.hero.eyebrow}</span>
-          <h1 class="text-h1 display-title mb-4">${c.hero.headline}</h1>
-          <p class="text-lead max-w-prose mx-auto mb-5" style="color: var(--color-text-secondary);">${c.hero.supporting}</p>
-          <span class="badge badge-accent" style="font-weight: 600; padding: 6px 14px; font-size: 13.5px;">${c.hero.accessNotice}</span>
+    <main id="main-content" class="proto-vault">
+      <!-- ==================================================================
+           1. Editorial Hero
+           ================================================================== -->
+      <section class="proto-w4-hero">
+        <div class="container">
+          <div style="max-width: 780px;">
+            <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 10px;">
+              ${c.hero.eyebrow}
+            </span>
+            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+            <p class="text-lead proto-w4-prose mb-0" style="color: var(--color-text-secondary);">
+              ${c.hero.supporting}
+            </p>
+            <div class="proto-vault-access-note">${c.hero.accessNotice}</div>
+          </div>
         </div>
       </section>
 
-      <!-- Category Filter Pills & Resource Repository -->
-      <section class="section">
+      <!-- ==================================================================
+           2. Accessible Category Filter & Resource Repository
+           ================================================================== -->
+      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+          <div class="proto-vault-toolbar">
             <div>
-              <span class="text-label">RESOURCE REPOSITORY</span>
-              <h2 class="text-h2 mt-2">Analytical Tips & Frameworks</h2>
+              <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 6px;">
+                RESOURCE REPOSITORY
+              </span>
+              <h2 class="text-h2 mb-0" style="color: var(--color-ink);">Analytical Tips &amp; Frameworks</h2>
             </div>
-            
-            <div class="flex gap-2 flex-wrap" id="vaultCategoryFilters">
+
+            <div class="proto-vault-filters" id="vaultCategoryFilters" role="group" aria-label="Filter Vault resources by category">
               ${c.categories.map((cat, i) => `
-                <button type="button" class="btn btn-sm ${i === 0 ? 'btn-primary' : 'btn-secondary'} vault-filter-btn" data-category="${cat.name}" data-cat-id="${cat.id}">
+                <button
+                  type="button"
+                  class="btn btn-sm ${i === 0 ? 'btn-primary' : 'btn-secondary'} vault-filter-btn"
+                  data-category="${cat.name}"
+                  data-cat-id="${cat.id}"
+                  aria-pressed="${i === 0 ? 'true' : 'false'}"
+                >
                   ${cat.name}
                 </button>
               `).join('')}
             </div>
           </div>
 
-          <!-- Resource Cards Grid -->
-          <div class="grid grid-3 gap-6" id="vaultGrid">
-            ${c.resources.map(res => `
-              <div class="card card-interactive flex flex-col justify-between" data-category="${res.category}" style="padding: var(--space-6);">
+          <div class="proto-vault-status-bar" id="vaultResultCount" aria-live="polite">
+            Showing ${totalCount} of ${totalCount} resources
+          </div>
+
+          <!-- Resource Entries Grid -->
+          <div class="proto-vault-grid" id="vaultGrid">
+            ${c.resources.map((res, idx) => `
+              <article class="card proto-vault-item" data-category="${res.category}">
                 <div>
-                  <div class="flex items-center justify-between mb-3">
-                    <span class="badge badge-accent" style="font-size: 11px;">${res.category}</span>
+                  <div class="proto-vault-meta">
+                    <span class="text-label" style="color: var(--color-teal-dark); font-size: 11px;">
+                      0${idx + 1} &middot; ${res.category}
+                    </span>
                     <span class="text-small text-muted" style="font-weight: 600;">${res.level}</span>
                   </div>
-                  <h3 class="text-h4 mb-3" style="font-size: 19px; color: var(--color-ink); line-height: 1.4;">${res.title}</h3>
-                  <p class="text-body text-muted mb-4" style="font-size: 14.5px; line-height: 1.6;">${res.description}</p>
+                  <h3 class="text-h4 mb-3" style="font-size: 18.5px; color: var(--color-ink); line-height: 1.4;">
+                    ${res.title}
+                  </h3>
+                  <p class="text-body text-muted mb-0" style="font-size: 14.5px; line-height: 1.65;">
+                    ${res.description}
+                  </p>
                 </div>
-                <div class="flex items-center justify-between pt-4" style="border-top: 1px solid var(--color-border-subtle);">
-                  <span class="text-small text-muted" style="font-weight: 500;">${res.readTime}</span>
-                  <span class="text-small" style="color: var(--color-primary); font-weight: 700;">Free Access &rarr;</span>
+
+                <div class="proto-vault-footer">
+                  <span>Open Guide &middot; ${res.readTime}</span>
+                  <span style="color: var(--color-navy);">Free Resource</span>
                 </div>
-              </div>
+              </article>
             `).join('')}
+          </div>
+
+          <!-- Empty State for Planned / Unpopulated Categories -->
+          <div class="proto-vault-empty" id="vaultEmptyState" hidden>
+            <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 8px;">
+              PLANNED COLLECTION
+            </span>
+            <h3 class="text-h3 mb-2" style="color: var(--color-ink); font-size: 20px;">
+              No Published Resources in This Category Yet
+            </h3>
+            <p class="text-body text-muted mb-5 mx-auto" style="max-width: 540px; line-height: 1.65;">
+              This section is currently planned in our roadmap. You can explore all currently published guides in Physics, Mathematics, Study Tips, and Exam Tips.
+            </p>
+            <button type="button" class="btn btn-primary btn-sm" id="vaultResetFilterBtn">
+              Show All Resources
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- Planned Expansion Notice -->
-      <section class="section section-surface">
-        <div class="container container-narrow">
-          <div class="card card-elevated" style="padding: var(--space-8); border: 1.5px solid #BAE6FD; background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%); text-align: center;">
-            <div class="flex items-center justify-center gap-2 mb-3 flex-wrap">
-              <span class="text-label" style="color: #0284C7;">${c.plannedExpansion.eyebrow}</span>
+      <!-- ==================================================================
+           3. Planned Expansion Charter
+           ================================================================== -->
+      <section class="proto-section" style="background: #FAFBFD;">
+        <div class="container">
+          <div class="proto-vault-charter">
+            <div class="flex items-center gap-3 flex-wrap mb-3">
+              <span class="text-label" style="color: var(--color-teal-dark);">${c.plannedExpansion.eyebrow}</span>
               ${renderStatusBadge(c.plannedExpansion.status)}
             </div>
-            <h3 class="text-h3 mb-3" style="color: #0369A1; font-size: 24px;">${c.plannedExpansion.headline}</h3>
-            <p class="text-body max-w-prose mx-auto" style="color: #0C4A6E; line-height: 1.65; font-size: 15.5px;">
+            <h2 class="text-h2 mb-3" style="color: var(--color-ink); font-size: 24px;">${c.plannedExpansion.headline}</h2>
+            <p class="text-body text-muted mb-0" style="line-height: 1.7; font-size: 15.5px;">
               ${c.plannedExpansion.description}
             </p>
           </div>
         </div>
       </section>
 
-      <!-- CTA -->
-      <section class="section section-dark text-center">
+      <!-- ==================================================================
+           4. Final Dark CTA
+           ================================================================== -->
+      <section class="proto-section section-dark text-center">
         <div class="container container-narrow">
-          <h2 class="text-h2 mb-4" style="color: #FFFFFF;">${c.cta.headline}</h2>
+          <h2 class="text-h2 mb-5" style="color: #FFFFFF;">${c.cta.headline}</h2>
           <div class="flex gap-4 justify-center flex-wrap">
             <a href="${c.cta.primary.route}" class="btn btn-primary btn-lg" data-route="${c.cta.primary.route}">
               ${c.cta.primary.label}
