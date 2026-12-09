@@ -11,6 +11,8 @@
 import type { AdmissionFormData } from '../content/types.ts';
 import { SCIFINITY_OWNER_DATA } from '../content/placeholders.ts';
 
+export const ADMISSION_REQUEST_TIMEOUT_MS = 15000;
+
 export interface SubmissionResponse {
   success: boolean;
   mode: 'LIVE_ENDPOINT' | 'UNCONFIGURED_PROTOTYPE';
@@ -18,11 +20,17 @@ export interface SubmissionResponse {
   applicantName?: string;
   referenceId?: string;
   error?: string;
+  timedOut?: boolean;
+}
+
+export function generateAdmissionReferenceId(): string {
+  return `SCF-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 899 + 100)}`;
 }
 
 export async function submitAdmissionApplication(
   data: AdmissionFormData,
-  honeypotField: string = ''
+  honeypotField: string = '',
+  providedReferenceId?: string
 ): Promise<SubmissionResponse> {
   // 1. Anti-spam / Honeypot verification
   if (honeypotField && honeypotField.trim().length > 0) {
@@ -38,8 +46,11 @@ export async function submitAdmissionApplication(
   const endpoint = SCIFINITY_OWNER_DATA.api.admissionEndpoint;
   const isConfigured = SCIFINITY_OWNER_DATA.api.isConfigured && Boolean(endpoint);
 
-  // Generate a unique client reference token for tracking
-  const referenceId = `SCF-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 899 + 100)}`;
+  // Generate or reuse client idempotency reference token before sending
+  const referenceId =
+    providedReferenceId && providedReferenceId.trim().length > 0
+      ? providedReferenceId.trim()
+      : generateAdmissionReferenceId();
 
   // Construct structured subject and message
   const subjectText = data.currentProgram
@@ -80,6 +91,9 @@ export async function submitAdmissionApplication(
 
   // 2. If endpoint is configured in production, perform POST request
   if (isConfigured && endpoint) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), ADMISSION_REQUEST_TIMEOUT_MS);
+
     try {
       // Use Content-Type text/plain;charset=utf-8 to ensure CORS simple-request compatibility with Google Apps Script
       const response = await fetch(endpoint, {
@@ -87,7 +101,8 @@ export async function submitAdmissionApplication(
         headers: {
           'Content-Type': 'text/plain;charset=utf-8'
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller.signal
       });
 
       if (!response.ok && response.status !== 0) {
@@ -103,12 +118,19 @@ export async function submitAdmissionApplication(
       };
     } catch (err) {
       console.error('[Admission Service] API Error:', err);
+      const isTimeout = err instanceof Error && err.name === 'AbortError';
       return {
         success: false,
         mode: 'LIVE_ENDPOINT',
-        message: 'Unable to submit application at this moment. Please try again or contact us directly.',
-        error: err instanceof Error ? err.message : 'UNKNOWN_ERROR'
+        timedOut: isTimeout,
+        referenceId,
+        message: isTimeout
+          ? `The request timed out after 15 seconds (Reference: ${referenceId}). Your application may already have been saved—please contact us below to confirm before submitting again.`
+          : 'Unable to submit application at this moment. Please try again or contact us directly below.',
+        error: isTimeout ? 'REQUEST_TIMEOUT' : (err instanceof Error ? err.message : 'UNKNOWN_ERROR')
       };
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 

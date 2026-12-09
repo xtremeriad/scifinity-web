@@ -179,7 +179,7 @@ async function runSuite() {
   assert(!locHtml.includes('THE STORY') && !locHtml.includes('Classroom Facility:'), 'THE STORY heading and Classroom Facility section removed from campus cards');
   assert(locHtml.includes('THE ENVIRONMENT'), 'THE ENVIRONMENT heading remains intact');
 
-  console.log('\n4. Form Validation & Honeypot Anti-Spam Audit:');
+  console.log('\n4. Form Validation, Honeypot & Mocked Frontend Service Audit:');
   const emptyForm = validateAdmissionForm({
     fullName: '',
     currentProgram: '',
@@ -211,14 +211,49 @@ async function runSuite() {
   const validForm = validateAdmissionForm(validPayload);
   assert(validForm.isValid, 'Valid 7-field submission is accepted');
 
-  const spamResult = await submitAdmissionApplication(validPayload, 'bot-spam-content');
-  assert(!spamResult.success && spamResult.error === 'SPAM_DETECTED', 'Honeypot trap catches automated bot submissions');
-
   assert(SCIFINITY_OWNER_DATA.api.isConfigured === true, 'Google Apps Script endpoint is active & configured');
   assert(SCIFINITY_OWNER_DATA.api.admissionEndpoint.includes('AKfycbzHGaVXlmJ4EHVhS_wmBeMQdp5A26e2xj7eeZ_m21v0AK__oXEW06shztBohT0DWsRv'), 'Exact Google Apps Script Web App endpoint URL configured');
 
-  const liveResult = await submitAdmissionApplication(validPayload, '');
-  assert(typeof liveResult.success === 'boolean' && typeof liveResult.message === 'string', 'Service executes submission attempt and returns structured response');
+  // Install deterministic local fetch mock so qa-test.ts NEVER sends live POSTs
+  const originalFetch = globalThis.fetch;
+  let interceptedRequests = 0;
+  let interceptedUrl = '';
+  let interceptedMethod = '';
+
+  const mockFetch: typeof fetch = async (input, init) => {
+    interceptedRequests++;
+    interceptedUrl = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    interceptedMethod = (init?.method || 'GET').toUpperCase();
+    return new Response(JSON.stringify({ success: true, mocked: true }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  };
+
+  globalThis.fetch = mockFetch;
+  try {
+    if (globalThis.fetch !== mockFetch) {
+      throw new Error('QA isolation failure: deterministic fetch mock is not installed.');
+    }
+
+    const spamResult = await submitAdmissionApplication(validPayload, 'bot-spam-content');
+    assert(!spamResult.success && spamResult.error === 'SPAM_DETECTED', 'Honeypot trap catches automated bot submissions');
+    assert(interceptedRequests === 0, 'Honeypot trap triggers zero network requests');
+
+    const mockedResult = await submitAdmissionApplication(validPayload, '');
+    assert(
+      mockedResult.success === true && typeof mockedResult.message === 'string',
+      'Frontend service executes submission attempt against mocked fetch and returns structured response'
+    );
+    assert(
+      interceptedRequests === 1 &&
+        interceptedMethod === 'POST' &&
+        interceptedUrl === SCIFINITY_OWNER_DATA.api.admissionEndpoint,
+      'Deterministic fetch mock intercepted the single POST locally (zero live network requests)'
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 
   console.log('\n5. Adyanta Collaboration Audit:');
   const collabHtml = renderCollaborationPage();

@@ -5,7 +5,11 @@
 
 import { ADMISSION_CONTENT } from '../../content/en/admission.ts';
 import { validateAdmissionForm } from '../../utils/validation.ts';
-import { submitAdmissionApplication } from '../../services/admissionService.ts';
+import {
+  submitAdmissionApplication,
+  generateAdmissionReferenceId
+} from '../../services/admissionService.ts';
+import { SCIFINITY_OWNER_DATA } from '../../content/placeholders.ts';
 
 export function renderAdmissionForm(): string {
   const specs = ADMISSION_CONTENT.formSpecs;
@@ -130,8 +134,15 @@ export function renderAdmissionForm(): string {
         </div>
 
         <div id="formErrorState" role="alert" class="p-4 mb-4" style="display: none; background: var(--color-error-bg); border: 1.5px solid #FECDCA; border-radius: var(--radius-sm); color: #B42318; font-size: 14px; line-height: 1.5;">
-          <strong style="display: block; margin-bottom: 2px;">Submission Failed</strong>
+          <strong id="formErrorHeading" style="display: block; margin-bottom: 2px;">Submission Failed</strong>
           <span id="formErrorText"></span>
+          <div class="mt-3 pt-3" style="border-top: 1px solid #FECDCA; font-size: 13px; color: #7A271A;">
+            <strong>Need immediate assistance?</strong>
+            Reach us via
+            <a href="https://wa.me/88${SCIFINITY_OWNER_DATA.contact.whatsapp.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" style="color: #7A271A; font-weight: 700; text-decoration: underline;">WhatsApp (${SCIFINITY_OWNER_DATA.contact.whatsapp})</a>,
+            <a href="tel:${SCIFINITY_OWNER_DATA.contact.phoneFormatted.replace(/[^\d+]/g, '')}" style="color: #7A271A; font-weight: 700; text-decoration: underline;">Phone (${SCIFINITY_OWNER_DATA.contact.phone})</a>, or
+            <a href="mailto:${SCIFINITY_OWNER_DATA.contact.email}" style="color: #7A271A; font-weight: 700; text-decoration: underline;">${SCIFINITY_OWNER_DATA.contact.email}</a>.
+          </div>
         </div>
 
         <button type="submit" class="btn btn-primary btn-lg w-full" id="submitBtn">
@@ -270,6 +281,11 @@ export function bindAdmissionFormEvents(): void {
     el.addEventListener('change', onEdit);
   });
 
+  let activeReferenceId: string | null = null;
+  form.addEventListener('input', () => {
+    activeReferenceId = null;
+  });
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -317,13 +333,24 @@ export function bindAdmissionFormEvents(): void {
     }
 
     const errorState = document.getElementById('formErrorState');
+    const errorHeading = document.getElementById('formErrorHeading');
     const errorText = document.getElementById('formErrorText');
     if (errorState) errorState.style.display = 'none';
 
+    // Generate idempotency referenceId before sending; reuse if retrying unchanged form
+    if (!activeReferenceId) {
+      activeReferenceId = generateAdmissionReferenceId();
+    }
+
     try {
-      const result = await submitAdmissionApplication(payload, honeypot);
+      const result = await submitAdmissionApplication(payload, honeypot, activeReferenceId);
 
       if (!result.success) {
+        if (errorHeading) {
+          errorHeading.textContent = result.timedOut
+            ? 'Submission Status Uncertain (Timed Out)'
+            : 'Submission Failed';
+        }
         if (errorState && errorText) {
           errorText.textContent = result.message || 'Submission could not be completed. Please try again.';
           errorState.style.display = 'block';
@@ -337,6 +364,7 @@ export function bindAdmissionFormEvents(): void {
       const applicantTextEl = document.getElementById('successApplicantText');
 
       if (form && successState && formContainer) {
+        if (errorState) errorState.style.display = 'none';
         form.style.display = 'none';
         successState.style.display = 'block';
 
@@ -351,6 +379,7 @@ export function bindAdmissionFormEvents(): void {
         if (resetBtn && resetBtn.dataset.bound !== 'true') {
           resetBtn.dataset.bound = 'true';
           resetBtn.addEventListener('click', () => {
+            activeReferenceId = null;
             form.reset();
             formFields.forEach(clearFieldError);
             if (charCount) {
@@ -364,6 +393,7 @@ export function bindAdmissionFormEvents(): void {
         }
       }
     } catch {
+      if (errorHeading) errorHeading.textContent = 'Submission Failed';
       if (errorState && errorText) {
         errorText.textContent = 'Submission could not be completed. Please try again.';
         errorState.style.display = 'block';
