@@ -129,13 +129,14 @@
   border-top: 2px solid var(--color-navy);
   border-radius: var(--radius-sm);
   box-shadow: none;
-  transition: border-color 180ms ease;
 }
 
 .proto-vault-item.card:hover {
-  border-color: var(--color-teal);
+  border-color: var(--color-border);
+  border-top-color: var(--color-navy);
   transform: none;
   box-shadow: none;
+  cursor: default;
 }
 
 .proto-vault-meta {

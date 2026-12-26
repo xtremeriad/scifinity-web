@@ -83,7 +83,7 @@ export function renderVaultPage(): string {
                 </div>
 
                 <div class="proto-vault-footer">
-                  <span>Open Guide &middot; ${res.readTime}</span>
+                  <span>Full Guide Coming Soon &middot; ${res.readTime}</span>
                   <span style="color: var(--color-navy);">Free Resource</span>
                 </div>
               </article>

@@ -110,7 +110,7 @@ export const HOME_CONTENT = {
           'Examination Strategy'
         ],
         summary: 'An intensive final-stage preparation program for SSC and HSC students after their respective Test Examinations—focused on revision, problem-solving, exam strategy, and stronger board examination performance.',
-        route: '/programs'
+        route: '/programs/final-sprint'
       }
     ],
     cta: { label: 'View All Programs', route: '/programs' },
