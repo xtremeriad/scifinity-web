@@ -86,18 +86,8 @@ function validateTargetSubjects(
   value: unknown,
   errors: ValidationErrors
 ): string[] {
-  /*
-   * targetSubjects is defined as string[] in AdmissionFormData.
-   * Empty array is allowed because some programs may not require
-   * subject selection.
-   */
-
-  if (value === undefined || value === null) {
-    return [];
-  }
-
-  if (!Array.isArray(value)) {
-    errors.targetSubjects = 'Invalid subject selection.';
+  if (value === undefined || value === null || !Array.isArray(value)) {
+    errors.targetSubjects = 'Please select at least one target subject.';
     return [];
   }
 
@@ -129,6 +119,11 @@ function validateTargetSubjects(
     }
 
     normalizedSubjects.push(normalizedSubject);
+  }
+
+  if (normalizedSubjects.length === 0) {
+    errors.targetSubjects = 'Please select at least one target subject.';
+    return [];
   }
 
   return normalizedSubjects;

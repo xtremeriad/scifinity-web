@@ -300,9 +300,14 @@ async function runSuite() {
   assert(fs.existsSync(vercelPath), 'vercel.json exists at project root');
   const vercelCfg = JSON.parse(fs.readFileSync(vercelPath, 'utf8'));
   assert(
-    Array.isArray(vercelCfg.rewrites) &&
-    vercelCfg.rewrites.some((r: { source?: string; destination?: string }) => r.source === '/(.*)' && r.destination === '/index.html'),
-    'vercel.json defines standard SPA rewrite /(.*) -> /index.html'
+    vercelCfg.cleanUrls === true &&
+    vercelCfg.trailingSlash === false &&
+    Array.isArray(vercelCfg.redirects) &&
+    vercelCfg.redirects.some((r: { source?: string; destination?: string; permanent?: boolean }) =>
+      r.source === '/programs/admission-test' && r.destination === '/programs/admission' && r.permanent === true
+    ) &&
+    Array.isArray(vercelCfg.headers),
+    'vercel.json defines cleanUrls, trailingSlash, permanent admission redirect, and security headers'
   );
 
   const robotsTxt = fs.readFileSync(path.join(rootDir, 'public', 'robots.txt'), 'utf8');
@@ -403,11 +408,11 @@ async function runSuite() {
   );
   const footerHtml = renderFooter();
   assert(
-    !footerHtml.includes('href="/privacy"') &&
-    !footerHtml.includes('href="/terms"') &&
-    !footerHtml.includes('href="/legal"') &&
+    footerHtml.includes('href="/privacy"') &&
+    footerHtml.includes('href="/terms"') &&
+    footerHtml.includes('href="/legal"') &&
     footerHtml.includes('2014–2026 SCIFINITY'),
-    'Footer does not expose Privacy, Terms, or Legal links while preserving copyright'
+    'Footer exposes Privacy, Terms, and Legal links while preserving copyright'
   );
 
   console.log(`\n========================================`);

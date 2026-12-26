@@ -55,7 +55,7 @@ export function renderAdmissionForm(): string {
         </div>
 
         <!-- Target Subjects (Checkbox Group) -->
-        <fieldset class="form-group" style="border: none; padding: 0; margin: 0 0 var(--space-4) 0;">
+        <fieldset class="form-group" id="targetSubjects" style="border: none; padding: 0; margin: 0 0 var(--space-4) 0;">
           <legend class="form-label" style="padding: 0;">
             Target Subjects of Focus <span class="required-indicator">*</span>
           </legend>
@@ -73,6 +73,7 @@ export function renderAdmissionForm(): string {
               <input type="checkbox" name="targetSubjects" value="General Mathematics"> General Mathematics (SSC only)
             </label>
           </div>
+          <div class="form-error-msg" id="targetSubjectsError" role="alert" style="display: none;"></div>
         </fieldset>
 
         <!-- Phone Number & Email Address -->
@@ -156,7 +157,7 @@ export function renderAdmissionForm(): string {
         <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--color-success-bg); color: var(--color-success); display: inline-flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: var(--space-4);">
           ✓
         </div>
-        <h3 class="text-h3" style="font-size: 22px; margin-bottom: 8px; color: var(--color-ink);">Application Received</h3>
+        <h3 class="text-h3" id="successHeading" style="font-size: 22px; margin-bottom: 8px; color: var(--color-ink);">Application Received</h3>
         <p class="text-body text-muted mb-4" id="successApplicantText">
           Thank you. Your application details have been validated.
         </p>
@@ -171,6 +172,32 @@ export function renderAdmissionForm(): string {
         <button type="button" class="btn btn-secondary btn-sm" id="resetFormBtn">
           Submit Another Application
         </button>
+      </div>
+
+      <!-- Unverified Status Container (Neutral Treatment, No Green Checkmark, No Immediate Resubmit) -->
+      <div id="formUnverifiedState" role="status" style="display: none; text-align: center; padding: var(--space-6);">
+        <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--color-surface-muted); border: 1px solid var(--color-border); color: var(--color-ink); display: inline-flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; margin-bottom: var(--space-4);" aria-hidden="true">
+          ?
+        </div>
+        <h3 class="text-h3" id="unverifiedHeading" style="font-size: 22px; margin-bottom: 8px; color: var(--color-ink);">Submission Status Uncertain</h3>
+        <p class="text-body text-muted mb-4" id="unverifiedApplicantText" style="max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.65;">
+          We could not verify whether your application was processed. Please contact SCIFINITY and provide your Reference ID before submitting again. This will help prevent duplicate applications.
+        </p>
+
+        <div class="p-4 mb-5" style="background: var(--color-surface-muted); border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); font-size: 13px; color: var(--color-ink); text-align: left; max-width: 480px; margin-left: auto; margin-right: auto;">
+          <div class="flex items-center justify-between mb-1">
+            <strong>Application Reference:</strong>
+            <code id="unverifiedRefCode" style="font-weight: 700; background: #FFFFFF; border: 1px solid var(--color-border); padding: 2px 8px; border-radius: 4px;">SCF-REF</code>
+          </div>
+        </div>
+
+        <div class="p-4" style="background: #FAFBFD; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 13.5px; color: var(--color-text-secondary); max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+          <strong style="color: var(--color-ink); display: block; margin-bottom: 4px;">Contact SCIFINITY to Confirm</strong>
+          Reach us via
+          <a href="https://wa.me/88${SCIFINITY_OWNER_DATA.contact.whatsapp.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" style="color: var(--color-navy); font-weight: 700; text-decoration: underline;">WhatsApp (${SCIFINITY_OWNER_DATA.contact.whatsapp})</a>,
+          <a href="tel:${SCIFINITY_OWNER_DATA.contact.phoneFormatted.replace(/[^\d+]/g, '')}" style="color: var(--color-navy); font-weight: 700; text-decoration: underline;">Phone (${SCIFINITY_OWNER_DATA.contact.phone})</a>, or
+          <a href="mailto:${SCIFINITY_OWNER_DATA.contact.email}" style="color: var(--color-navy); font-weight: 700; text-decoration: underline;">${SCIFINITY_OWNER_DATA.contact.email}</a>.
+        </div>
       </div>
     </div>
 
@@ -266,8 +293,19 @@ export function bindAdmissionFormEvents(): void {
     };
   };
 
-  const formFields = ['fullName', 'email', 'currentProgram', 'phoneNumber', 'preferredLocation', 'preferredBatch', 'reasonForApplying'] as const;
+  const formFields = ['fullName', 'email', 'currentProgram', 'targetSubjects', 'phoneNumber', 'preferredLocation', 'preferredBatch', 'reasonForApplying'] as const;
   formFields.forEach(field => {
+    if (field === 'targetSubjects') {
+      form.querySelectorAll('input[name="targetSubjects"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const { errors } = validateAdmissionForm(readPayload());
+          if (!errors.targetSubjects) {
+            clearFieldError('targetSubjects');
+          }
+        });
+      });
+      return;
+    }
     const el = document.getElementById(field);
     if (!el) return;
     const onEdit = () => {
@@ -308,7 +346,10 @@ export function bindAdmissionFormEvents(): void {
           errorEl.style.display = 'block';
         }
         if (inputEl) {
-          if (!firstInvalid) firstInvalid = inputEl;
+          const focusTarget = field === 'targetSubjects'
+            ? (inputEl.querySelector('input[type="checkbox"]') as HTMLElement | null) || inputEl
+            : inputEl;
+          if (!firstInvalid) firstInvalid = focusTarget;
           inputEl.classList.add('is-invalid');
           inputEl.setAttribute('aria-invalid', 'true');
           const describedBy = (inputEl.getAttribute('aria-describedby') || '')
@@ -363,14 +404,36 @@ export function bindAdmissionFormEvents(): void {
 
       const formContainer = document.getElementById('admissionFormContainer');
       const successState = document.getElementById('formSuccessState');
+      const unverifiedState = document.getElementById('formUnverifiedState');
+      const successHeadingEl = document.getElementById('successHeading');
       const refCodeEl = document.getElementById('successRefCode');
       const applicantTextEl = document.getElementById('successApplicantText');
+      const unverifiedRefCodeEl = document.getElementById('unverifiedRefCode');
+      const unverifiedApplicantTextEl = document.getElementById('unverifiedApplicantText');
 
-      if (form && successState && formContainer) {
+      if (form && formContainer && result.unverifiedResponse) {
         if (errorState) errorState.style.display = 'none';
+        if (successState) successState.style.display = 'none';
+        form.style.display = 'none';
+
+        if (unverifiedState) {
+          unverifiedState.style.display = 'block';
+        }
+        if (unverifiedRefCodeEl && result.referenceId) {
+          unverifiedRefCodeEl.textContent = result.referenceId;
+        }
+        if (unverifiedApplicantTextEl) {
+          unverifiedApplicantTextEl.textContent = 'We could not verify whether your application was processed. Please contact SCIFINITY and provide your Reference ID before submitting again. This will help prevent duplicate applications.';
+        }
+      } else if (form && successState && formContainer) {
+        if (errorState) errorState.style.display = 'none';
+        if (unverifiedState) unverifiedState.style.display = 'none';
         form.style.display = 'none';
         successState.style.display = 'block';
 
+        if (successHeadingEl) {
+          successHeadingEl.textContent = 'Application Received';
+        }
         if (refCodeEl && result.referenceId) {
           refCodeEl.textContent = result.referenceId;
         }
@@ -385,11 +448,15 @@ export function bindAdmissionFormEvents(): void {
             activeReferenceId = null;
             form.reset();
             formFields.forEach(clearFieldError);
+            if (successHeadingEl) {
+              successHeadingEl.textContent = 'Application Received';
+            }
             if (charCount) {
               charCount.textContent = '0 / 15 min';
               charCount.style.color = 'var(--color-text-muted)';
             }
             if (errorState) errorState.style.display = 'none';
+            if (unverifiedState) unverifiedState.style.display = 'none';
             form.style.display = 'block';
             successState.style.display = 'none';
           });

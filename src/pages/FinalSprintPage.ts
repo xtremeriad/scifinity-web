@@ -16,7 +16,7 @@ export function renderFinalSprintPage(): string {
   return `
     <main id="main-content" class="proto-hsc">
       <!-- 1. Exclusive Achievement Gold Editorial Hero -->
-      <section class="proto-section" style="background: linear-gradient(180deg, #FEF9EC 0%, #FFFFFF 100%); border-bottom: 1px solid rgba(214, 158, 46, 0.35);">
+      <section class="proto-w3-hero proto-w3-hero--gold">
         <div class="container">
           <div style="max-width: 780px;">
             <span class="text-label" style="color: #854D0E; display: inline-block; margin-bottom: 10px;">

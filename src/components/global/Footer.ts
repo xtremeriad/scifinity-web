@@ -112,9 +112,24 @@ export function renderFooter(_currentRoute?: string): string {
           <div>
             <h3 class="footer-col-title">${isBn ? 'যোগাযোগ' : 'Contact'}</h3>
             <ul class="footer-link-list">
-              <li><a href="tel:${c.phone}" class="footer-link footer-contact-link" style="color: #CBD5E1;">📞 ${c.phone}</a></li>
-              <li><a href="https://wa.me/88${c.whatsapp.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" class="footer-link footer-contact-link" style="color: #4ADE80; font-weight: 600;">💬 ${c.whatsapp}</a></li>
-              <li><a href="mailto:${c.email}" class="footer-link footer-contact-link" style="color: #CBD5E1;">✉️ ${c.email}</a></li>
+              <li>
+                <a href="tel:${c.phone}" class="footer-link footer-contact-link" style="color: #CBD5E1; display: inline-flex; align-items: center; gap: 8px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>${c.phone}</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://wa.me/88${c.whatsapp.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" class="footer-link footer-contact-link" style="color: #4ADE80; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span>${c.whatsapp}</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:${c.email}" class="footer-link footer-contact-link" style="color: #CBD5E1; display: inline-flex; align-items: center; gap: 8px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span>${c.email}</span>
+                </a>
+              </li>
               <li style="margin-top: 6px;">
                 <a href="${c.facebookUrl}" target="_blank" rel="noopener noreferrer" class="footer-link" style="color: #60A5FA; font-weight: 600;">Facebook</a>
                 <span style="color: #475569; margin: 0 4px;">&bull;</span>

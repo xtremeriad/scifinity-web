@@ -182,26 +182,97 @@ async function runTests() {
     'AbortError returns REQUEST_TIMEOUT with non-blind-resubmission guidance and referenceId'
   );
 
-  globalThis.fetch = (async () => new Response('Forbidden', { status: 403 })) as typeof fetch;
-  const rejectedResult = await submitAdmissionApplication(basePayload, '', 'SCF-REJECT-TEST');
+  // 6. Three-state response semantics (Confirmed / Unverified / Rejected) & Timeout distinction
+  globalThis.fetch = (async () => ({ ok: false, status: 0, text: async () => '' } as Response)) as typeof fetch;
+  const statusZeroResult = await submitAdmissionApplication(basePayload, '', 'SCF-ZERO-TEST');
   assert(
-    !rejectedResult.success &&
-      rejectedResult.timedOut === false &&
-      rejectedResult.error === 'Server returned status 403',
-    'Server HTTP 403 is distinguished from timeout (timedOut === false)'
+    statusZeroResult.success === true &&
+      statusZeroResult.unverifiedResponse === true &&
+      statusZeroResult.referenceId === 'SCF-ZERO-TEST',
+    'HTTP status 0 returns Unverified with referenceId preserved'
+  );
+
+  globalThis.fetch = (async () => new Response(JSON.stringify({ ok: true }), { status: 200 })) as typeof fetch;
+  const confirmedResult = await submitAdmissionApplication(basePayload, '', 'SCF-OK-TEST');
+  assert(
+    confirmedResult.success === true &&
+      confirmedResult.unverifiedResponse === false &&
+      confirmedResult.referenceId === 'SCF-OK-TEST',
+    'HTTP 200 with explicit JSON success returns Confirmed with referenceId preserved'
+  );
+
+  globalThis.fetch = (async () => new Response('', { status: 200 })) as typeof fetch;
+  const empty200Result = await submitAdmissionApplication(basePayload, '', 'SCF-EMPTY200-TEST');
+  assert(
+    empty200Result.success === true &&
+      empty200Result.unverifiedResponse === true &&
+      empty200Result.referenceId === 'SCF-EMPTY200-TEST',
+    'HTTP 200 with empty body returns Unverified'
+  );
+
+  globalThis.fetch = (async () => new Response('<html>not json</html>', { status: 200 })) as typeof fetch;
+  const malformed200Result = await submitAdmissionApplication(basePayload, '', 'SCF-HTML200-TEST');
+  assert(
+    malformed200Result.success === true &&
+      malformed200Result.unverifiedResponse === true &&
+      malformed200Result.referenceId === 'SCF-HTML200-TEST',
+    'HTTP 200 with malformed/non-JSON body returns Unverified'
+  );
+
+  globalThis.fetch = (async () =>
+    new Response(JSON.stringify({ success: false, error: 'INVALID_PAYLOAD', message: 'Rejected by backend' }), { status: 400 })) as typeof fetch;
+  const rejected400Result = await submitAdmissionApplication(basePayload, '', 'SCF-REJ400-TEST');
+  assert(
+    rejected400Result.success === false &&
+      rejected400Result.unverifiedResponse === false &&
+      rejected400Result.error === 'INVALID_PAYLOAD' &&
+      rejected400Result.message === 'Rejected by backend' &&
+      rejected400Result.referenceId === 'SCF-REJ400-TEST',
+    'HTTP 400 with explicit JSON rejection returns Rejected with referenceId preserved'
+  );
+
+  globalThis.fetch = (async () => new Response('Forbidden', { status: 403 })) as typeof fetch;
+  const unverified403Result = await submitAdmissionApplication(basePayload, '', 'SCF-403-TEST');
+  assert(
+    unverified403Result.success === true &&
+      unverified403Result.unverifiedResponse === true &&
+      unverified403Result.referenceId === 'SCF-403-TEST',
+    'HTTP 403 with plain-text body returns Unverified with referenceId preserved'
+  );
+
+  globalThis.fetch = (async () => new Response('', { status: 500 })) as typeof fetch;
+  const unverified500Result = await submitAdmissionApplication(basePayload, '', 'SCF-500-TEST');
+  assert(
+    unverified500Result.success === true &&
+      unverified500Result.unverifiedResponse === true &&
+      unverified500Result.referenceId === 'SCF-500-TEST',
+    'HTTP 500 with empty body returns Unverified with referenceId preserved'
+  );
+
+  globalThis.fetch = (async () =>
+    new Response(JSON.stringify({ status: 'error', error: 'SHEET_WRITE_FAILED', message: 'Backend error' }), { status: 500 })) as typeof fetch;
+  const rejected500Result = await submitAdmissionApplication(basePayload, '', 'SCF-REJ500-TEST');
+  assert(
+    rejected500Result.success === false &&
+      rejected500Result.unverifiedResponse === false &&
+      rejected500Result.error === 'SHEET_WRITE_FAILED' &&
+      rejected500Result.referenceId === 'SCF-REJ500-TEST',
+    'HTTP 500 with explicit JSON rejection returns Rejected with referenceId preserved'
   );
 
   globalThis.fetch = originalFetch;
 
-  // 6. Error recovery fallback UI
+  // 7. Error recovery & unverified fallback UI
   const formHtml = renderAdmissionForm();
   assert(
     formHtml.includes('id="formErrorState"') &&
       formHtml.includes('id="formErrorHeading"') &&
+      formHtml.includes('id="formUnverifiedState"') &&
+      formHtml.includes('Submission Status Uncertain') &&
       formHtml.includes('https://wa.me/8801711997941') &&
       formHtml.includes('tel:+8801711997941') &&
       formHtml.includes('mailto:team.scifinity@gmail.com'),
-    'Admission form error state includes WhatsApp, phone, and email fallback links'
+    'Admission form error and unverified states include expected headings and contact fallback links'
   );
 
   console.log(`\nSummary: ${passed} passed, ${failed} failed\n`);

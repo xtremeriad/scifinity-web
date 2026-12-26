@@ -21,6 +21,7 @@ export interface SubmissionResponse {
   referenceId?: string;
   error?: string;
   timedOut?: boolean;
+  unverifiedResponse?: boolean;
 }
 
 export function generateAdmissionReferenceId(): string {
@@ -105,13 +106,68 @@ export async function submitAdmissionApplication(
         signal: controller.signal
       });
 
-      if (!response.ok && response.status !== 0) {
-        throw new Error(`Server returned status ${response.status}`);
+      if (response.status === 0) {
+        return {
+          success: true,
+          mode: 'LIVE_ENDPOINT',
+          unverifiedResponse: true,
+          message: 'We could not verify whether your application was processed. Please contact SCIFINITY and provide your Reference ID before submitting again. This will help prevent duplicate applications.',
+          applicantName: data.fullName,
+          referenceId
+        };
+      }
+
+      // Inspect readable response body before classifying 2xx vs non-2xx responses
+      let explicitConfirmation = false;
+      try {
+        const rawText = typeof response.text === 'function' ? await response.text() : '';
+        const trimmed = rawText.trim();
+        if (trimmed) {
+          const parsed = JSON.parse(trimmed) as {
+            success?: boolean;
+            ok?: boolean;
+            status?: string;
+            message?: string;
+            error?: string;
+          };
+          if (parsed.success === false || parsed.ok === false || parsed.status === 'error') {
+            return {
+              success: false,
+              mode: 'LIVE_ENDPOINT',
+              unverifiedResponse: false,
+              referenceId,
+              message: parsed.message || 'Unable to process application at this moment. Please try again or contact us directly below.',
+              error: parsed.error || 'SERVER_REJECTED'
+            };
+          }
+          if (
+            parsed.success === true ||
+            parsed.ok === true ||
+            parsed.status === 'success' ||
+            parsed.status === 'ok'
+          ) {
+            explicitConfirmation = true;
+          }
+        }
+      } catch {
+        explicitConfirmation = false;
+      }
+
+      if (!response.ok || !explicitConfirmation) {
+        return {
+          success: true,
+          mode: 'LIVE_ENDPOINT',
+          unverifiedResponse: true,
+          message: 'We could not verify whether your application was processed. Please contact SCIFINITY and provide your Reference ID before submitting again. This will help prevent duplicate applications.',
+          applicantName: data.fullName,
+          referenceId
+        };
       }
 
       return {
         success: true,
         mode: 'LIVE_ENDPOINT',
+        unverifiedResponse: false,
         message: 'Your application has been received. Our mentorship team will contact you shortly.',
         applicantName: data.fullName,
         referenceId
@@ -137,7 +193,14 @@ export async function submitAdmissionApplication(
   // 3. Fallback: Prototype Mode
   await new Promise(resolve => setTimeout(resolve, 600));
 
-  console.info('[SCIFINITY Diagnostic] Application submitted in prototype mode:', payload);
+  console.info('[SCIFINITY Diagnostic] Application submitted in prototype mode:', {
+    referenceId,
+    currentProgram: data.currentProgram,
+    preferredLocation: data.preferredLocation,
+    preferredBatch: data.preferredBatch,
+    targetSubjectsCount: data.targetSubjects?.length ?? 0,
+    hasEmail: Boolean(data.email)
+  });
 
   return {
     success: true,

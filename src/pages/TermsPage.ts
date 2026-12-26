@@ -11,22 +11,24 @@ export function renderTermsPage(): string {
   const terms = SCIFINITY_OWNER_DATA.termsOfAdmission;
 
   return `
-    <main id="main-content">
-      <section class="section section-hero">
-        <div class="container container-prose text-center">
-          <span class="text-label mb-2" style="display: inline-block;">INSTITUTIONAL GOVERNANCE</span>
-          <h1 class="text-h1 display-title mb-3">Terms & Conditions</h1>
-          <div class="flex items-center justify-center gap-4 text-small text-muted flex-wrap">
-            <span><strong>Effective Date:</strong> <span class="status-tag review">${terms.effectiveDate}</span></span>
-            <span>&bull;</span>
-            <span><strong>Last Updated:</strong> ${terms.lastUpdated}</span>
+    <main id="main-content" class="proto-founder">
+      <section class="proto-w3-hero">
+        <div class="container">
+          <div style="max-width: 780px;">
+            <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 10px;">INSTITUTIONAL GOVERNANCE</span>
+            <h1 class="text-display mb-4" style="color: var(--color-ink);">Terms &amp; Conditions</h1>
+            <div class="flex items-center gap-4 text-small text-muted flex-wrap">
+              <span><strong>Effective Date:</strong> <span class="status-tag review">${terms.effectiveDate}</span></span>
+              <span>&bull;</span>
+              <span><strong>Last Updated:</strong> ${terms.lastUpdated}</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section">
-        <div class="container container-prose">
-          <div class="card card-elevated" style="padding: var(--space-8); background: #FFFFFF; line-height: 1.8;">
+      <section class="proto-section" style="background: #FFFFFF;">
+        <div class="container">
+          <div class="proto-w3-prose" style="line-height: 1.8;">
             
             <h2 class="text-h3 mb-3" style="font-size: 20px; color: var(--color-ink);">1. Introduction & Acceptance of Terms</h2>
             <p class="text-body text-muted mb-6" style="line-height: 1.7;">
