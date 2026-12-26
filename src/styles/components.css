@@ -800,14 +800,14 @@
   animation: pulseGlow 4s ease-in-out infinite;
 }
 
-/* Scroll Reveal classes */
-.reveal-init {
+/* Scroll Reveal classes (progressive: visible unless JS reveal observer is active) */
+.js-reveal-ready .reveal-init {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity 0.65s var(--ease-spring), transform 0.65s var(--ease-spring);
 }
 
-.reveal-visible {
+.js-reveal-ready .reveal-visible {
   opacity: 1;
   transform: translateY(0);
 }

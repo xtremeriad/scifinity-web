@@ -24,7 +24,7 @@ const PROGRAM_ITEMS: ProtoDropdownItem[] = [
   { labelEn: 'SSC Batch', labelBn: 'এসএসসি প্রোগ্রাম', route: '/programs/ssc' },
   { labelEn: 'HSC Batch', labelBn: 'এইচএসসি প্রোগ্রাম', route: '/programs/hsc' },
   { labelEn: 'Admission Batch', labelBn: 'অ্যাডমিশন টেস্ট', route: '/programs/admission' },
-  { labelEn: 'FINAL SPRINT Batch', labelBn: 'FINAL SPRINT Batch', route: '/programs/final-sprint' },
+  { labelEn: 'FINAL SPRINT Batch', labelBn: 'ফাইনাল স্প্রিন্ট ব্যাচ', route: '/programs/final-sprint' },
   { labelEn: 'The Golden Seat', labelBn: 'দ্য গোল্ডেন সিট', route: '/golden-seat', isGold: true }
 ];
 
@@ -83,6 +83,7 @@ export function renderHeader(currentRoute: string): string {
   const isBn = store.language === 'bn';
 
   return `
+    <a href="#main-content" class="sr-only skip-to-content">Skip to main content</a>
     <header class="site-header proto-header" role="banner" lang="${isBn ? 'bn' : 'en'}">
       <div class="container header-inner">
         <a href="/" class="brand-logo" data-route="/" aria-label="SCIFINITY Home">
@@ -98,7 +99,7 @@ export function renderHeader(currentRoute: string): string {
             ${isBn ? 'আমাদের পদ্ধতি' : 'Our System'}
           </a>
           ${renderDropdownGroup('programs', 'Programs', 'প্রোগ্রামসমূহ', PROGRAM_ITEMS, isBn, currentRoute)}
-          ${renderDropdownGroup('resources', 'Resources', 'Resources', RESOURCE_ITEMS, isBn, currentRoute)}
+          ${renderDropdownGroup('resources', 'Resources', 'রিসোর্সসমূহ', RESOURCE_ITEMS, isBn, currentRoute)}
           <a href="/connect" class="nav-link ${currentRoute === '/connect' ? 'active' : ''}" data-nav-link data-route="/connect" ${currentRoute === '/connect' ? 'aria-current="page"' : ''}>
             ${isBn ? 'সাইফিনিটি কানেক্ট' : 'SCIFINITY Connect'}
           </a>

@@ -6,6 +6,7 @@
 
 import { HOME_CONTENT } from '../content/en/home.ts';
 import { BANGLA_CONTENT } from '../content/bn/index.ts';
+import { SCIFINITY_OWNER_DATA } from '../content/placeholders.ts';
 import { renderHeroVisual, bindHeroVisualEvents } from '../components/signature/HeroVisual.ts';
 import { renderHomeLearningLoopPreview, bindHomeLearningLoopEvents } from '../components/signature/LearningSystemFlow.ts';
 import { renderHomeBridgePreview, bindHomeBridgeEvents } from '../components/signature/TenMinuteBridge.ts';
@@ -186,14 +187,16 @@ export function renderHomePage(): string {
         <div class="container">
           <div class="grid grid-sidebar gap-8 items-center">
             <div class="flex justify-center">
-              <div class="proto-founder-placeholder" role="img" aria-label="Development placeholder for genuine natural-light founder portrait">
-                <span class="text-label tabular-nums" style="color: #93C5FD; margin-bottom: 8px;">DEV PLACEHOLDER &bull; 4:5</span>
-                <p class="text-small" style="color: #E2E8F0; margin: 0 0 8px 0; font-weight: 600;">
-                  Genuine Natural-Light Founder Portrait
-                </p>
-                <span class="text-small" style="color: #94A3B8; font-size: 12px;">
-                  Awaiting genuine photograph of ${c.founderSummary.name}
-                </span>
+              <div style="width: 100%; max-width: 300px; aspect-ratio: 4 / 5; border-radius: var(--radius-md); overflow: hidden; border: 1px solid rgba(147, 197, 253, 0.25); background: #0D1B36; padding: 6px;">
+                <img
+                  src="${SCIFINITY_OWNER_DATA.founder.portraitImagePath}"
+                  alt="${c.founderSummary.name} — Founder &amp; Mentor, SCIFINITY"
+                  width="300"
+                  height="375"
+                  loading="lazy"
+                  decoding="async"
+                  style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm); display: block;"
+                />
               </div>
             </div>
 

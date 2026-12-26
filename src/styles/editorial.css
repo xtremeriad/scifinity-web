@@ -620,14 +620,14 @@
 /* ==========================================================================
    5. EDITORIAL SCROLL REVEAL & REDUCED MOTION PARITY
    ========================================================================== */
-.proto-reveal {
+.js-reveal-ready .proto-reveal {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity var(--duration-entrance) var(--ease-editorial),
               transform var(--duration-entrance) var(--ease-editorial);
 }
 
-.proto-reveal.is-visible {
+.js-reveal-ready .proto-reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }

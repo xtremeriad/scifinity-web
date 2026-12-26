@@ -1,8 +1,11 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/programs/admission-test",
+      "destination": "/programs/admission",
+      "permanent": true
     }
   ]
 }

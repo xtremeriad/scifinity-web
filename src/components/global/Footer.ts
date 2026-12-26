@@ -73,6 +73,7 @@ export function renderFooter(_currentRoute?: string): string {
               <li><a href="/programs/ssc" class="footer-link" data-route="/programs/ssc">${isBn ? 'এসএসসি প্রোগ্রাম' : 'SSC Batch'}</a></li>
               <li><a href="/programs/hsc" class="footer-link" data-route="/programs/hsc">${isBn ? 'এইচএসসি প্রোগ্রাম' : 'HSC Batch'}</a></li>
               <li><a href="/programs/admission" class="footer-link" data-route="/programs/admission">${isBn ? 'অ্যাডমিশন টেস্ট' : 'Admission Batch'}</a></li>
+              <li><a href="/programs/final-sprint" class="footer-link" data-route="/programs/final-sprint">${isBn ? 'ফাইনাল স্প্রিন্ট ব্যাচ' : 'FINAL SPRINT Batch'}</a></li>
             </ul>
           </div>
 
@@ -128,10 +129,15 @@ export function renderFooter(_currentRoute?: string): string {
           <strong>Independent Ecosystem Notice:</strong> ${SITE_CONFIG.adyantaNotice.textEn}
         </div>
 
-        <!-- Bottom Copyright -->
-        <div class="footer-bottom" lang="en">
+        <!-- Bottom Copyright & Legal Links -->
+        <div class="footer-bottom flex items-center justify-between flex-wrap gap-4" lang="en">
           <div>
             &copy; 2014–2026 SCIFINITY. All rights reserved. Precision with Curiosity.
+          </div>
+          <div class="flex items-center gap-4 flex-wrap">
+            <a href="/privacy" class="footer-link" data-route="/privacy">Privacy Policy</a>
+            <a href="/terms" class="footer-link" data-route="/terms">Terms &amp; Conditions</a>
+            <a href="/legal" class="footer-link" data-route="/legal">Legal</a>
           </div>
         </div>
       </div>

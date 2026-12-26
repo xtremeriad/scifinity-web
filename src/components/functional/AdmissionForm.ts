@@ -156,7 +156,7 @@ export function renderAdmissionForm(): string {
         <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--color-success-bg); color: var(--color-success); display: inline-flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: var(--space-4);">
           ✓
         </div>
-        <h3 class="text-h3" style="font-size: 22px; margin-bottom: 8px; color: var(--color-ink);">Application Validation Complete</h3>
+        <h3 class="text-h3" style="font-size: 22px; margin-bottom: 8px; color: var(--color-ink);">Application Received</h3>
         <p class="text-body text-muted mb-4" id="successApplicantText">
           Thank you. Your application details have been validated.
         </p>
@@ -299,6 +299,7 @@ export function bindAdmissionFormEvents(): void {
     formFields.forEach(clearFieldError);
 
     if (!isValid) {
+      let firstInvalid: HTMLElement | null = null;
       Object.entries(errors).forEach(([field, msg]) => {
         const errorEl = document.getElementById(`${field}Error`);
         const inputEl = document.getElementById(field);
@@ -307,6 +308,7 @@ export function bindAdmissionFormEvents(): void {
           errorEl.style.display = 'block';
         }
         if (inputEl) {
+          if (!firstInvalid) firstInvalid = inputEl;
           inputEl.classList.add('is-invalid');
           inputEl.setAttribute('aria-invalid', 'true');
           const describedBy = (inputEl.getAttribute('aria-describedby') || '')
@@ -318,6 +320,7 @@ export function bindAdmissionFormEvents(): void {
           inputEl.setAttribute('aria-describedby', describedBy.join(' '));
         }
       });
+      (firstInvalid as HTMLElement | null)?.focus();
       return;
     }
 

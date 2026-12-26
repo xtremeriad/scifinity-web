@@ -10,143 +10,76 @@ import { renderHomePage, bindHomePageInteractions } from '../pages/HomePage.ts';
 
 import { updatePageSEO } from '../utils/seo.ts';
 import { store } from '../state/store.ts';
+import {
+  ROUTE_METADATA_MAP,
+  REDIRECT_MAP,
+  normalizeRoutePath,
+  type RouteMetadata
+} from './routes.ts';
 
 interface LoadedRouteModule {
   render: () => string;
   onMount?: () => void | (() => void);
 }
 
-interface RouteDefinition {
-  title: string;
-  description: string;
-  load: () => Promise<LoadedRouteModule>;
+type RouteLoader = () => Promise<LoadedRouteModule>;
+
+interface RouteDefinition extends RouteMetadata {
+  load: RouteLoader;
 }
 
-const ROUTE_MAP: Record<string, RouteDefinition> = {
-  '/': {
-    title: 'SCIFINITY — Where Learning Becomes Understanding',
-    description: 'SCIFINITY is a mentor-led educational ecosystem for SSC, HSC and Admission Test students—built to make learning meaningful, analytical and engaging.',
-    load: () => Promise.resolve({
-      render: renderHomePage,
-      onMount: bindHomePageInteractions
-    })
+const ROUTE_LOADERS: Record<string, RouteLoader> = {
+  '/': () => Promise.resolve({
+    render: renderHomePage,
+    onMount: bindHomePageInteractions
+  }),
+  '/why-scifinity': () => import('../pages/WhyScifinityPage.ts').then(m => ({ render: m.renderWhyScifinityPage })),
+  '/system': () => import('../pages/SystemPage.ts').then(m => ({
+    render: m.renderSystemPage,
+    onMount: m.bindSystemPageInteractions
+  })),
+  '/programs': () => import('../pages/ProgramsPage.ts').then(m => ({
+    render: m.renderProgramsPage,
+    onMount: m.bindProgramsPageEvents
+  })),
+  '/collaboration': () => import('../pages/CollaborationPage.ts').then(m => ({ render: m.renderCollaborationPage })),
+  '/connect': () => import('../pages/ConnectPage.ts').then(m => ({ render: m.renderConnectPage })),
+  '/programs/ssc': () => import('../pages/SscProgramPage.ts').then(m => ({
+    render: m.renderSscProgramPage,
+    onMount: m.bindSscProgramEvents
+  })),
+  '/programs/hsc': () => import('../pages/HscProgramPage.ts').then(m => ({
+    render: m.renderHscProgramPage,
+    onMount: m.bindHscProgramEvents
+  })),
+  '/programs/admission': () => import('../pages/AdmissionProgramPage.ts').then(m => ({
+    render: m.renderAdmissionProgramPage,
+    onMount: m.bindAdmissionProgramEvents
+  })),
+  '/programs/final-sprint': () => import('../pages/FinalSprintPage.ts').then(m => ({ render: m.renderFinalSprintPage })),
+  '/founder': () => import('../pages/FounderPage.ts').then(m => ({ render: m.renderFounderPage })),
+  '/success': () => import('../pages/SuccessPage.ts').then(m => ({ render: m.renderSuccessPage })),
+  '/golden-seat': () => import('../pages/GoldenSeatPage.ts').then(m => ({ render: m.renderGoldenSeatPage })),
+  '/vault': () => import('../pages/VaultPage.ts').then(m => ({ render: m.renderVaultPage })),
+  '/locations': () => import('../pages/LocationsPage.ts').then(m => ({ render: m.renderLocationsPage })),
+  '/admission': async () => {
+    const [{ renderAdmissionPage }, { bindAdmissionFormEvents }] = await Promise.all([
+      import('../pages/AdmissionPage.ts'),
+      import('../components/functional/AdmissionForm.ts')
+    ]);
+    return { render: renderAdmissionPage, onMount: bindAdmissionFormEvents };
   },
-  '/why-scifinity': {
-    title: 'Why SCIFINITY — Educational Philosophy & Origin',
-    description: 'Learn why SCIFINITY was founded in 2014 to replace rote-learning routines with first-principles comprehension and direct mentorship.',
-    load: () => import('../pages/WhyScifinityPage.ts').then(m => ({ render: m.renderWhyScifinityPage }))
-  },
-  '/system': {
-    title: 'Our System — Student-Centered Learning & Debugging',
-    description: 'Discover the 9-stage learning loop, 10-Minute Bridge, semicircular classroom architecture, and error debugging pedagogy at SCIFINITY.',
-    load: () => import('../pages/SystemPage.ts').then(m => ({
-      render: m.renderSystemPage,
-      onMount: m.bindSystemPageInteractions
-    }))
-  },
-  '/programs': {
-    title: 'Academic Programs — SSC, HSC & Admission Test',
-    description: 'Structured small-batch preparation (max 15 students) in General Mathematics, Higher Mathematics, Physics, and Chemistry.',
-    load: () => import('../pages/ProgramsPage.ts').then(m => ({
-      render: m.renderProgramsPage,
-      onMount: m.bindProgramsPageEvents
-    }))
-  },
-  '/collaboration': {
-    title: 'Collaboration — Academic & Institutional Partnerships',
-    description: 'Fostering academic synergy between educators, institutions, guardians, and passionate learners.',
-    load: () => import('../pages/CollaborationPage.ts').then(m => ({ render: m.renderCollaborationPage }))
-  },
-  '/connect': {
-    title: 'SCIFINITY Connect — Student & Guardian Consultation',
-    description: 'A private consultation opportunity for students and guardians to discuss academic challenges, motivation, and study guidance with a mentor.',
-    load: () => import('../pages/ConnectPage.ts').then(m => ({ render: m.renderConnectPage }))
-  },
-  '/programs/ssc': {
-    title: 'SSC Program (Classes 9–10) — SCIFINITY',
-    description: 'Build robust conceptual foundations behind the SSC syllabus instead of memorizing formulas blindly.',
-    load: () => import('../pages/SscProgramPage.ts').then(m => ({
-      render: m.renderSscProgramPage,
-      onMount: m.bindSscProgramEvents
-    }))
-  },
-  '/programs/hsc': {
-    title: 'HSC Program (Classes 11–12) — SCIFINITY',
-    description: 'Rigorous Higher Math, Physics, and Chemistry for HSC board excellence and early university admission integration.',
-    load: () => import('../pages/HscProgramPage.ts').then(m => ({
-      render: m.renderHscProgramPage,
-      onMount: m.bindHscProgramEvents
-    }))
-  },
-  '/programs/admission': {
-    title: 'Admission Test Program — SCIFINITY',
-    description: 'Engineering university and university A-Unit admission preparation grounded in first-principles analytical intuition.',
-    load: () => import('../pages/AdmissionProgramPage.ts').then(m => ({
-      render: m.renderAdmissionProgramPage,
-      onMount: m.bindAdmissionProgramEvents
-    }))
-  },
-  '/programs/final-sprint': {
-    title: 'FINAL SPRINT Batch (SSC & HSC) — SCIFINITY',
-    description: 'Intensive final-stage preparation program for SSC and HSC candidates after Test Examinations. Revision, problem-solving, and exam strategy.',
-    load: () => import('../pages/FinalSprintPage.ts').then(m => ({ render: m.renderFinalSprintPage }))
-  },
-  '/founder': {
-    title: 'Founder & Mentor — Leadership & Teaching Background',
-    description: 'Meet the founder: BSc in EEE from IUT, mentoring Dhaka students since 2014 across core physics and mathematics.',
-    load: () => import('../pages/FounderPage.ts').then(m => ({ render: m.renderFounderPage }))
-  },
-  '/success': {
-    title: 'Success & Stories — Evidence & Mastery Outcomes',
-    description: 'How SCIFINITY defines genuine student mastery beyond raw test scores through understanding, diagnosis, and long-term independence.',
-    load: () => import('../pages/SuccessPage.ts').then(m => ({ render: m.renderSuccessPage }))
-  },
-  '/golden-seat': {
-    title: 'The Golden Seat — Tuition Support Opportunity',
-    description: 'Tuition support for one deserving, determined student in every batch through direct application or peer nomination.',
-    load: () => import('../pages/GoldenSeatPage.ts').then(m => ({ render: m.renderGoldenSeatPage }))
-  },
-  '/vault': {
-    title: 'The Vault — Free Study, Exam, Physics & Math Tips',
-    description: 'Free public repository of analytical frameworks, examination strategies, and problem-solving tips for secondary and higher-secondary learners.',
-    load: () => import('../pages/VaultPage.ts').then(m => ({ render: m.renderVaultPage }))
-  },
-  '/locations': {
-    title: 'Locations — Uttara & Patuatuli Centers (Dhaka)',
-    description: 'Explore SCIFINITY’s dual Dhaka hubs operating on shared alternate-day schedules with strict 15-student batch limits.',
-    load: () => import('../pages/LocationsPage.ts').then(m => ({ render: m.renderLocationsPage }))
-  },
-  '/admission': {
-    title: 'Admission Application — Apply for SCIFINITY Cohorts',
-    description: 'Apply for a selective 15-student batch at our Uttara or Patuatuli centers. Mindset-driven application and evaluation.',
-    load: async () => {
-      const [{ renderAdmissionPage }, { bindAdmissionFormEvents }] = await Promise.all([
-        import('../pages/AdmissionPage.ts'),
-        import('../components/functional/AdmissionForm.ts')
-      ]);
-      return { render: renderAdmissionPage, onMount: bindAdmissionFormEvents };
-    }
-  },
-  '/privacy': {
-    title: 'Privacy Policy — SCIFINITY',
-    description: 'Information management and student data privacy practices at SCIFINITY.',
-    load: () => import('../pages/PrivacyPage.ts').then(m => ({ render: m.renderPrivacyPage }))
-  },
-  '/terms': {
-    title: 'Terms of Admission — SCIFINITY',
-    description: 'Academic expectations, batch attendance, and code of conduct.',
-    load: () => import('../pages/TermsPage.ts').then(m => ({ render: m.renderTermsPage }))
-  },
-  '/legal': {
-    title: 'Legal Information — SCIFINITY',
-    description: 'Access SCIFINITY Privacy Policy and Terms & Conditions.',
-    load: () => import('../pages/LegalPage.ts').then(m => ({ render: m.renderLegalPage }))
-  }
+  '/privacy': () => import('../pages/PrivacyPage.ts').then(m => ({ render: m.renderPrivacyPage })),
+  '/terms': () => import('../pages/TermsPage.ts').then(m => ({ render: m.renderTermsPage })),
+  '/legal': () => import('../pages/LegalPage.ts').then(m => ({ render: m.renderLegalPage }))
 };
 
-const REDIRECT_MAP: Record<string, string> = {
-  '/programs/admission-test': '/programs/admission'
-};
+function getRouteDefinition(path: string): RouteDefinition | undefined {
+  const meta = ROUTE_METADATA_MAP[path];
+  const load = ROUTE_LOADERS[path];
+  if (!meta || !load) return undefined;
+  return { ...meta, load };
+}
 
 export class Router {
   private appElement: HTMLElement;
@@ -156,6 +89,7 @@ export class Router {
   private pendingNavigationId: number | null = null;
   private currentCleanup: (() => void) | null = null;
   private shellCleanup: (() => void) | null = null;
+  private isInitialMount = true;
 
   constructor(appElement: HTMLElement) {
     this.appElement = appElement;
@@ -184,16 +118,21 @@ export class Router {
 
     // Subscribe to language / drawer changes to re-render synchronously when route is cached
     store.subscribe(() => {
+      this.isInitialMount = false;
       if (this.pendingNavigationId !== null) {
         // An async route chunk is currently loading; the winning commitRouteRender()
         // will read the latest store state when it resolves.
         return;
       }
-      const currentPath = window.location.pathname || '/';
-      const routeKey = ROUTE_MAP[currentPath] ? currentPath : '/';
-      const cached = this.moduleCache.get(routeKey);
+      const currentPath = normalizeRoutePath(window.location.pathname);
+      const routeDef = getRouteDefinition(currentPath);
+      if (!routeDef) {
+        this.renderNotFound(currentPath);
+        return;
+      }
+      const cached = this.moduleCache.get(currentPath);
       if (cached) {
-        this.commitRouteRender(currentPath, ROUTE_MAP[routeKey], cached);
+        this.commitRouteRender(currentPath, routeDef, cached);
       }
     });
 
@@ -201,9 +140,14 @@ export class Router {
   }
 
   public navigate(path: string) {
-    if (window.location.pathname + window.location.search !== path) {
+    this.isInitialMount = false;
+    const [rawPathname, rawSearch] = path.split('?');
+    const normalizedPathname = normalizeRoutePath(rawPathname);
+    const normalizedTarget = rawSearch ? `${normalizedPathname}?${rawSearch}` : normalizedPathname;
+    const currentFull = `${normalizeRoutePath(window.location.pathname)}${window.location.search}`;
+    if (currentFull !== normalizedTarget) {
       this.shouldManageRouteFocus = true;
-      window.history.pushState({}, '', path);
+      window.history.pushState({}, '', normalizedTarget);
       this.handleRoute();
     }
   }
@@ -212,7 +156,9 @@ export class Router {
     const target = (e.target as HTMLElement).closest('[data-route], [data-nav-link]') as HTMLAnchorElement | null;
     if (target && target.getAttribute('href') && !target.getAttribute('href')?.startsWith('http')) {
       e.preventDefault();
-      const route = target.getAttribute('data-route') || target.getAttribute('href') || '/';
+      const href = target.getAttribute('href');
+      const dataRoute = target.getAttribute('data-route');
+      const route = (href && href.includes('?')) ? href : (dataRoute || href || '/');
       
       // Close mobile drawer if open
       if (store.isMobileNavOpen) {
@@ -225,15 +171,28 @@ export class Router {
 
   private handleRoute() {
     const rawPath = window.location.pathname || '/';
-    const redirectTarget = REDIRECT_MAP[rawPath];
+    const normalizedRaw = normalizeRoutePath(rawPath);
+    const redirectTarget = REDIRECT_MAP[normalizedRaw];
     if (redirectTarget) {
+      this.isInitialMount = false;
       window.history.replaceState({}, '', `${redirectTarget}${window.location.search}`);
+    } else if (rawPath !== normalizedRaw) {
+      window.history.replaceState({}, '', `${normalizedRaw}${window.location.search}`);
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });
 
-    const currentPath = window.location.pathname || '/';
-    const routeKey = ROUTE_MAP[currentPath] ? currentPath : '/';
-    const routeDef = ROUTE_MAP[routeKey];
+    if (!this.isInitialMount) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    const currentPath = normalizeRoutePath(window.location.pathname);
+    const routeDef = getRouteDefinition(currentPath);
+    if (!routeDef) {
+      this.isInitialMount = false;
+      this.pendingNavigationId = null;
+      this.renderNotFound(currentPath);
+      return;
+    }
+    const routeKey = currentPath;
     const navId = ++this.navigationId;
 
     const cached = this.moduleCache.get(routeKey);
@@ -278,14 +237,25 @@ export class Router {
     this.currentCleanup?.();
     this.currentCleanup = null;
 
-    updatePageSEO(routeDef.title, routeDef.description);
+    updatePageSEO(routeDef.title, routeDef.description, { routePath: currentPath });
 
-    this.appElement.innerHTML = `
-      ${renderHeader(currentPath)}
-      ${renderMobileNav(currentPath)}
-      ${loaded.render()}
-      ${renderFooter(currentPath)}
-    `;
+    const canHydrateInPlace =
+      this.isInitialMount &&
+      this.appElement.children.length > 0 &&
+      Boolean(this.appElement.querySelector('#main-content')) &&
+      this.appElement.getAttribute('data-prerendered-route') === currentPath;
+
+    this.isInitialMount = false;
+
+    if (!canHydrateInPlace) {
+      this.appElement.removeAttribute('data-prerendered-route');
+      this.appElement.innerHTML = `
+        ${renderHeader(currentPath)}
+        ${renderMobileNav(currentPath)}
+        ${loaded.render()}
+        ${renderFooter(currentPath)}
+      `;
+    }
 
     this.attachEventListeners();
     const cleanup = loaded.onMount?.();
@@ -296,6 +266,45 @@ export class Router {
     if (this.shouldManageRouteFocus) {
       this.shouldManageRouteFocus = false;
       this.announceAndFocusRoute(routeDef.title);
+    }
+  }
+
+  private renderNotFound(currentPath: string) {
+    this.currentCleanup?.();
+    this.currentCleanup = null;
+
+    const notFoundTitle = 'Page Not Found (404) — SCIFINITY';
+    updatePageSEO(
+      notFoundTitle,
+      'The requested page could not be found on SCIFINITY. Explore our SSC, HSC, and Admission Test programs or return home.',
+      { noindex: true }
+    );
+
+    this.appElement.innerHTML = `
+      ${renderHeader(currentPath)}
+      ${renderMobileNav(currentPath)}
+      <main id="main-content" class="container section" style="padding-top: var(--space-16); padding-bottom: var(--space-16);">
+        <div class="card card-elevated" style="max-width: 640px; margin: 0 auto; padding: var(--space-8); text-align: center;">
+          <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 8px;">404 &bull; PAGE NOT FOUND</span>
+          <h1 class="text-h2" style="margin-bottom: var(--space-3); color: var(--color-ink);">We could not find that page</h1>
+          <p class="text-body text-muted" style="margin-bottom: var(--space-6);">
+            The link may be outdated or the address may have been mistyped. You can return home or explore our programs below.
+          </p>
+          <div class="flex items-center justify-center gap-3 flex-wrap">
+            <a href="/" class="btn btn-primary" data-route="/">Return Home</a>
+            <a href="/programs" class="btn btn-secondary" data-route="/programs">Explore Programs</a>
+            <a href="/admission" class="btn btn-secondary" data-route="/admission">Apply for Admission</a>
+          </div>
+        </div>
+      </main>
+      ${renderFooter(currentPath)}
+    `;
+
+    this.attachEventListeners();
+
+    if (this.shouldManageRouteFocus) {
+      this.shouldManageRouteFocus = false;
+      this.announceAndFocusRoute(notFoundTitle);
     }
   }
 

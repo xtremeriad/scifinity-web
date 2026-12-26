@@ -101,11 +101,11 @@ export function renderMobileNav(currentRoute: string): string {
             { labelEn: 'SSC Batch', labelBn: 'এসএসসি প্রোগ্রাম', route: '/programs/ssc' },
             { labelEn: 'HSC Batch', labelBn: 'এইচএসসি প্রোগ্রাম', route: '/programs/hsc' },
             { labelEn: 'Admission Batch', labelBn: 'অ্যাডমিশন টেস্ট', route: '/programs/admission' },
-            { labelEn: 'FINAL SPRINT Batch', labelBn: 'FINAL SPRINT Batch', route: '/programs/final-sprint' },
+            { labelEn: 'FINAL SPRINT Batch', labelBn: 'ফাইনাল স্প্রিন্ট ব্যাচ', route: '/programs/final-sprint' },
             { labelEn: 'The Golden Seat', labelBn: 'দ্য গোল্ডেন সিট', route: '/golden-seat', isGold: true }
           ], isProgramsActive, isBn, currentRoute)}
 
-          ${renderProtoDrawerGroup('resources', 'Resources', 'Resources', [
+          ${renderProtoDrawerGroup('resources', 'Resources', 'রিসোর্সসমূহ', [
             { labelEn: 'The Vault', labelBn: 'দ্য ভল্ট', route: '/vault' },
             { labelEn: 'Collaboration', labelBn: 'সহযোগিতা', route: '/collaboration' }
           ], isResourcesActive, isBn, currentRoute)}
