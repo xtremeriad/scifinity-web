@@ -34,9 +34,15 @@ export function renderSemicircularClassroom(): string {
       <div class="proto-classroom-grid">
         <div>
           <div style="background: #FAFBFD; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 18px;">
-            <svg viewBox="0 0 480 245" width="100%" role="img" aria-label="15-Student Semicircular Classroom with direct mentor sightlines" style="height: auto; display: block; margin: 0 auto;">
-              <!-- Architectural Arc Guide -->
-              <path d="M 88 205 A 152 152 0 0 1 392 205" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4" />
+            <svg viewBox="0 0 480 256" width="100%" role="group" aria-label="15-Student Semicircular Classroom with direct mentor sightlines" style="height: auto; display: block; margin: 0 auto;">
+              <title>15-Student Semicircular Classroom with direct mentor sightlines</title>
+              <!-- 2.5D Architectural Floor Curves & Equidistant Radius -->
+              <g aria-hidden="true">
+                <ellipse cx="${CENTER_X}" cy="${CENTER_Y + 6}" rx="176" ry="120" fill="none" stroke="#E2E8F0" stroke-width="1" />
+                <path d="M 88 205 A 152 152 0 0 1 392 205" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4" />
+                <path d="M 134 205 A 106 106 0 0 1 346 205" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="2 3" />
+                <text x="366" y="106" fill="#64748B" font-size="9.5" font-weight="700" font-family="'Manrope', sans-serif">r = constant</text>
+              </g>
 
               <!-- Sightline Vectors (15 exact lines from Mentor to each workstation) -->
               ${SEATS.map((s) => `
@@ -46,28 +52,34 @@ export function renderSemicircularClassroom(): string {
                   stroke-width="${s.index === defaultSeat.index ? '2.2' : '1'}"
                   stroke-dasharray="${s.index === defaultSeat.index ? 'none' : '3 3'}"
                   data-seat-line="${s.index}"
+                  aria-hidden="true"
                 />
               `).join('')}
 
               <!-- Central Mentor Podium -->
-              <circle cx="${CENTER_X}" cy="${CENTER_Y}" r="22" fill="#16366B" />
-              <text x="${CENTER_X}" y="${CENTER_Y + 4}" fill="#FFFFFF" font-size="10" font-weight="800" text-anchor="middle" font-family="'Manrope', sans-serif">MENTOR</text>
+              <g aria-hidden="true">
+                <circle cx="${CENTER_X}" cy="${CENTER_Y}" r="22" fill="#16366B" />
+                <text x="${CENTER_X}" y="${CENTER_Y + 4}" fill="#FFFFFF" font-size="10" font-weight="800" text-anchor="middle" font-family="'Manrope', sans-serif">MENTOR</text>
+              </g>
 
               <!-- Exact 15 Interactive Student Workstations -->
               ${SEATS.map((s) => `
                 <g
-                  class="proto-classroom-seat"
+                  class="proto-classroom-seat ${s.index === defaultSeat.index ? 'active' : ''}"
                   data-classroom-seat="${s.index}"
                   tabindex="0"
                   role="button"
                   aria-label="Inspect Seat ${s.index < 10 ? '0' + s.index : s.index} sightline"
+                  aria-pressed="${s.index === defaultSeat.index}"
                 >
+                  <circle class="proto-svg-focus-ring" cx="${s.x}" cy="${s.y}" r="15" fill="none" stroke="#16366B" stroke-width="2.2" stroke-dasharray="2.5 2" aria-hidden="true" />
                   <circle
                     cx="${s.x}" cy="${s.y}" r="11"
                     fill="${s.index === defaultSeat.index ? '#087E8B' : '#FFFFFF'}"
                     stroke="#087E8B"
                     stroke-width="2"
                     data-seat-circle="${s.index}"
+                    aria-hidden="true"
                   />
                   <text
                     x="${s.x}" y="${s.y + 3.5}"
@@ -77,6 +89,7 @@ export function renderSemicircularClassroom(): string {
                     text-anchor="middle"
                     font-family="'Manrope', sans-serif"
                     data-seat-text="${s.index}"
+                    aria-hidden="true"
                   >${s.index}</text>
                 </g>
               `).join('')}
@@ -111,12 +124,15 @@ export function renderSemicircularClassroom(): string {
             </div>
           </div>
 
-          <div class="proto-classroom-placeholder" role="img" aria-label="Development placeholder for genuine semicircular classroom photograph">
-            <span class="text-label tabular-nums" style="color: var(--color-navy); margin-bottom: 4px;">DEV PLACEHOLDER &bull; 16:10</span>
-            <p class="text-small" style="color: var(--color-ink); font-weight: 600; margin: 0;">
-              Genuine Semicircular Classroom Photograph
+          <!-- Architectural Sightline Spec Card (Preserves future genuine classroom photo slot) -->
+          <div class="proto-classroom-spec" data-photo-slot="classroom-16-10">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-label tabular-nums" style="color: var(--color-navy);">ARCHITECTURAL SPEC &bull; 15 SEATS</span>
+              <span class="text-label tabular-nums" style="color: var(--color-teal-dark);">r = CONSTANT</span>
+            </div>
+            <p class="text-small text-muted mb-0" style="line-height: 1.55;">
+              Every workstation sits on a single equidistant semicircular arc facing the mentor podium—eliminating back-row disengagement across all 15 seats.
             </p>
-            <span class="text-small text-muted" style="font-size: 12px;">Awaiting genuine Uttara / Patuatuli classroom capture</span>
           </div>
         </div>
       </div>
@@ -133,10 +149,15 @@ export function bindSystemClassroomEvents(): () => void {
   const selectSeat = (seatIdx: number) => {
     SEATS.forEach(s => {
       const active = s.index === seatIdx;
+      const seatGroup = root.querySelector<HTMLElement>(`[data-classroom-seat="${s.index}"]`);
       const line = root.querySelector(`[data-seat-line="${s.index}"]`);
       const circle = root.querySelector(`[data-seat-circle="${s.index}"]`);
       const text = root.querySelector(`[data-seat-text="${s.index}"]`);
 
+      if (seatGroup) {
+        seatGroup.classList.toggle('active', active);
+        seatGroup.setAttribute('aria-pressed', String(active));
+      }
       if (line) {
         line.setAttribute('stroke', active ? '#087E8B' : '#E2E8F0');
         line.setAttribute('stroke-width', active ? '2.2' : '1');

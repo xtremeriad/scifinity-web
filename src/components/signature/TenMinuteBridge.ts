@@ -84,12 +84,12 @@ export function renderSystemBridgeExperience(): string {
   const active = parts[1];
 
   return `
-    <div id="protoSystemBridge" style="margin-top: 28px;">
-      <div class="proto-bridge-grid" role="group" aria-label="10-Minute Bridge Interactive Horizons">
+    <div id="protoSystemBridge" class="proto-bridge-depth-stage" style="margin-top: 28px;">
+      <div class="proto-bridge-grid proto-bridge-depth-grid" role="group" aria-label="10-Minute Bridge Interactive Horizons">
         ${parts.map((p, idx) => `
           <button
             type="button"
-            class="proto-bridge-btn"
+            class="proto-bridge-btn proto-bridge-plane"
             aria-pressed="${idx === 1}"
             data-sys-bridge-idx="${idx}"
           >

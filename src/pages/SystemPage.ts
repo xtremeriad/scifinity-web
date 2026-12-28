@@ -7,6 +7,7 @@
 import { SYSTEM_CONTENT } from '../content/en/system.ts';
 import { HOME_CONTENT } from '../content/en/home.ts';
 import { BANGLA_CONTENT } from '../content/bn/index.ts';
+import { renderLearningEngineVisual, bindLearningEngineEvents } from '../components/signature/LearningEngineVisual.ts';
 import { renderHomeLearningLoopPreview, bindHomeLearningLoopEvents } from '../components/signature/LearningSystemFlow.ts';
 import { renderSemicircularClassroom, bindSystemClassroomEvents } from '../components/signature/SemicircularClassroom.ts';
 import { renderDebuggingFlow, bindSystemDebugEvents } from '../components/signature/DebuggingFlow.ts';
@@ -22,17 +23,36 @@ export function renderSystemPage(): string {
   const phaseOneMilestones = h.developmentPath.milestones.slice(0, 4);
   const phaseTwoMilestones = h.developmentPath.milestones.slice(4, 8);
 
+  const mechanismGroup = (numStr: string): string => {
+    const n = Number(numStr);
+    if (n <= 4 || n === 13) return 'mindset';
+    if (n >= 5 && n <= 9) return 'classroom';
+    return 'diagnosis';
+  };
+
   return `
     <main id="main-content" class="proto-system">
       <!-- ==================================================================
-           1. Editorial System Hero
+           1. Asymmetric Learning Engine Hero
            ================================================================== -->
       <section class="proto-sys-hero">
         <div class="container">
-          <div style="max-width: 780px;">
-            <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 12px;">${c.hero.eyebrow}</span>
-            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
-            <p class="text-lead" style="color: var(--color-text-secondary); max-width: var(--measure-prose); margin: 0;">${c.hero.supporting}</p>
+          <div class="proto-sys-hero-grid">
+            <div>
+              <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 12px;">${c.hero.eyebrow}</span>
+              <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+              <p class="text-lead mb-6" style="color: var(--color-text-secondary); max-width: var(--measure-prose);">${c.hero.supporting}</p>
+              <div class="flex gap-2 flex-wrap" aria-label="Jump to system sections">
+                <button type="button" class="btn btn-secondary btn-sm" data-sys-jump="sysLoop">9-Stage Loop &darr;</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-sys-jump="sysClassroom">Semicircle &darr;</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-sys-jump="sysDebug">Debug Loop &darr;</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-sys-jump="sysBridge">10-Min Bridge &darr;</button>
+              </div>
+            </div>
+
+            <div>
+              ${renderLearningEngineVisual()}
+            </div>
           </div>
         </div>
       </section>
@@ -40,7 +60,7 @@ export function renderSystemPage(): string {
       <!-- ==================================================================
            2. Signature Experience 1: Nine-Stage Learning Loop Explorer
            ================================================================== -->
-      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section proto-reveal" id="sysLoop" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
         <div class="container">
           <div style="max-width: var(--measure-prose);">
             <span class="text-label" style="color: var(--color-teal-dark);">${h.learningSystem.eyebrow}</span>
@@ -50,14 +70,14 @@ export function renderSystemPage(): string {
             <p class="text-lead text-muted" style="margin: 0;">${h.learningSystem.description}</p>
           </div>
 
-          ${renderHomeLearningLoopPreview()}
+          ${renderHomeLearningLoopPreview({ showOrbital: true })}
         </div>
       </section>
 
       <!-- ==================================================================
            3. Signature Experience 2: 15-Student Semicircular Classroom
            ================================================================== -->
-      <section class="proto-section">
+      <section class="proto-section proto-reveal" id="sysClassroom">
         <div class="container">
           ${renderSemicircularClassroom()}
         </div>
@@ -66,7 +86,7 @@ export function renderSystemPage(): string {
       <!-- ==================================================================
            4. Signature Experience 3: Engineering Debugging Loop
            ================================================================== -->
-      <section class="proto-section" style="background: #FFFFFF; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section proto-reveal" id="sysDebug" style="background: #FFFFFF; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
         <div class="container">
           ${renderDebuggingFlow()}
         </div>
@@ -75,7 +95,7 @@ export function renderSystemPage(): string {
       <!-- ==================================================================
            5. Signature Experience 4: The Ten-Minute Bridge
            ================================================================== -->
-      <section class="proto-section">
+      <section class="proto-section proto-reveal" id="sysBridge">
         <div class="container">
           <div style="max-width: var(--measure-prose);">
             <span class="text-label" style="color: var(--color-purple);">CONTINUOUS SYNTHESIS &bull; ${h.tenMinuteBridge.eyebrow}</span>
@@ -92,9 +112,9 @@ export function renderSystemPage(): string {
       </section>
 
       <!-- ==================================================================
-           6. Signature Experience 5: Student Development Path (2 Phases + Lifecycle)
+           6. Signature Experience 5: Student Development Path & Lifecycle Spine
            ================================================================== -->
-      <section class="proto-section" style="background: #FFFFFF; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section proto-reveal" id="sysDevelopment" style="background: #FFFFFF; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
         <div class="container">
           <div style="max-width: var(--measure-prose); margin-bottom: 28px;">
             <span class="text-label" style="color: var(--color-navy);">${h.developmentPath.eyebrow} &bull; ${c.developmentCycle.eyebrow}</span>
@@ -130,12 +150,12 @@ export function renderSystemPage(): string {
             </div>
           </div>
 
-          <!-- Development Lifecycle Summary Strip (Preserving SYSTEM_CONTENT.developmentCycle) -->
-          <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--color-border);">
+          <!-- Unified 5-Stage Student Lifecycle Spine -->
+          <div class="proto-sys-lifecycle-wrap">
             <h3 class="text-h3 mb-4" style="color: var(--color-ink);">${c.developmentCycle.headline}</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px;">
+            <div class="proto-sys-lifecycle-spine">
               ${c.developmentCycle.stages.map((st, i) => `
-                <div style="padding: 14px 16px; background: #FAFBFD; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+                <div class="proto-sys-lifecycle-node">
                   <span class="text-label tabular-nums" style="color: var(--color-teal-dark);">STAGE 0${i + 1}</span>
                   <h4 class="text-h4 mt-1 mb-1" style="font-size: 16px; color: var(--color-ink);">${st.name}</h4>
                   <p class="text-small text-muted" style="margin: 0; line-height: 1.5;">${st.desc}</p>
@@ -147,22 +167,29 @@ export function renderSystemPage(): string {
       </section>
 
       <!-- ==================================================================
-           7. 14 Foundational Mechanisms (Sticky Left-Rail Editorial Index)
+           7. 14 Foundational Mechanisms (Sticky Rail + Non-Destructive Filter)
            ================================================================== -->
-      <section class="proto-section">
+      <section class="proto-section proto-reveal" id="sysMechanisms">
         <div class="container">
           <div class="proto-editorial-split">
             <div class="proto-sticky-rail">
               <span class="text-label" style="color: var(--color-navy);">FOUNDATIONAL MECHANISMS</span>
               <h2 class="text-h2 mt-2 mb-3" style="color: var(--color-ink);">How We Mentor Every Day</h2>
-              <p class="text-body text-muted" style="max-width: 340px;">
+              <p class="text-body text-muted mb-4" style="max-width: 340px;">
                 All 14 day-to-day pedagogical principles governing classroom questioning, explanation, homework review, and guardian partnership.
               </p>
+
+              <div class="proto-mech-filters" role="tablist" aria-label="Filter foundational mechanisms by phase">
+                <button type="button" class="proto-mech-filter-btn" role="tab" aria-selected="true" data-mech-filter="all">All (14)</button>
+                <button type="button" class="proto-mech-filter-btn" role="tab" aria-selected="false" data-mech-filter="mindset">Inquiry &amp; Mindset</button>
+                <button type="button" class="proto-mech-filter-btn" role="tab" aria-selected="false" data-mech-filter="classroom">Class Practice</button>
+                <button type="button" class="proto-mech-filter-btn" role="tab" aria-selected="false" data-mech-filter="diagnosis">Diagnosis &amp; Home</button>
+              </div>
             </div>
 
-            <div class="proto-pillar-list">
+            <div class="proto-pillar-list" id="protoMechanismsList">
               ${c.sections.map((sec) => `
-                <div class="proto-pillar-row">
+                <div class="proto-pillar-row" data-mech-group="${mechanismGroup(sec.number)}">
                   <span class="text-label tabular-nums" style="color: var(--color-teal-dark); padding-top: 4px;">${sec.number}</span>
                   <div>
                     <h3 class="text-h3" style="font-size: 19px; margin: 0 0 6px 0; color: var(--color-ink);">${sec.title}</h3>
@@ -205,15 +232,67 @@ export function renderSystemPage(): string {
 }
 
 export function bindSystemPageInteractions(): () => void {
+  const cleanEngine = bindLearningEngineEvents();
   const cleanLoop = bindHomeLearningLoopEvents();
   const cleanClassroom = bindSystemClassroomEvents();
   const cleanDebug = bindSystemDebugEvents();
   const cleanBridge = bindSystemBridgeEvents();
 
+  // Hero jump pill buttons
+  const onHeroJumpClick = (e: Event) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-sys-jump]');
+    if (!btn) return;
+    const targetId = btn.getAttribute('data-sys-jump');
+    const el = targetId ? document.getElementById(targetId) : null;
+    if (el) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
+  document.addEventListener('click', onHeroJumpClick);
+
+  // Non-destructive 14 Mechanisms Phase Filtering
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mech-filter]'));
+  const mechRows = Array.from(document.querySelectorAll<HTMLElement>('#protoMechanismsList [data-mech-group]'));
+  const onFilterClick = (e: Event) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-mech-filter]');
+    if (!btn) return;
+    const filter = btn.getAttribute('data-mech-filter') || 'all';
+    filterBtns.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+    mechRows.forEach(row => {
+      const match = filter === 'all' || row.getAttribute('data-mech-group') === filter;
+      row.hidden = !match;
+    });
+  };
+  filterBtns.forEach(b => b.addEventListener('click', onFilterClick));
+
+  // Shared IntersectionObserver for .proto-reveal sections
+  const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('.proto-system .proto-reveal'));
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let observer: IntersectionObserver | null = null;
+
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    revealNodes.forEach(el => el.classList.add('is-visible'));
+  } else {
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer?.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+    revealNodes.forEach(el => observer?.observe(el));
+  }
+
   return () => {
+    cleanEngine();
     cleanLoop();
     cleanClassroom();
     cleanDebug();
     cleanBridge();
+    document.removeEventListener('click', onHeroJumpClick);
+    filterBtns.forEach(b => b.removeEventListener('click', onFilterClick));
+    observer?.disconnect();
   };
 }

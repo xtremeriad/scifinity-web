@@ -826,6 +826,64 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+.proto-sys-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .proto-sys-hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+  }
+}
+
+/* Shared SVG Circular Focus Ring (non-overlapping with labels) */
+.proto-svg-focus-ring {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.proto-schematic-node:focus-visible,
+.proto-orbital-node:focus-visible,
+.proto-classroom-seat:focus-visible {
+  outline: none;
+}
+
+.proto-schematic-node:focus-visible .proto-svg-focus-ring,
+.proto-orbital-node:focus-visible .proto-svg-focus-ring,
+.proto-classroom-seat:focus-visible .proto-svg-focus-ring {
+  opacity: 1;
+}
+
+/* 9-Stage Orbital Layout on /system */
+.proto-sys-loop-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .proto-sys-loop-layout {
+    grid-template-columns: 340px 1fr;
+    gap: 28px;
+  }
+}
+
+.proto-sys-orbital-wrap {
+  background: #FAFBFD;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.proto-orbital-node {
+  cursor: pointer;
+}
+
 .proto-sys-loop-progress {
   height: 4px;
   background: #E2E8F0;
@@ -863,18 +921,68 @@
   filter: drop-shadow(0 2px 6px rgba(8, 126, 139, 0.25));
 }
 
-.proto-classroom-placeholder {
+.proto-classroom-spec {
   margin-top: 20px;
-  aspect-ratio: 16 / 10;
-  background: linear-gradient(145deg, #F1F5F9 0%, #E2E8F0 100%);
-  border: 1.5px dashed rgba(22, 54, 107, 0.3);
+  background: #FAFBFD;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-teal);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+
+.proto-debug-trace-wrap {
+  background: #FAFBFD;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.proto-sys-lifecycle-wrap {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.proto-sys-lifecycle-spine {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.proto-sys-lifecycle-node {
+  padding: 14px 16px;
+  background: #FAFBFD;
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-teal);
+  border-radius: var(--radius-sm);
+}
+
+.proto-mech-filters {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  text-align: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.proto-mech-filter-btn {
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.proto-mech-filter-btn[aria-selected="true"] {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #FFFFFF;
+}
+
+.proto-pillar-row[hidden] {
+  display: none;
 }
 
 .proto-debug-stepper {
@@ -944,7 +1052,9 @@
 @media (prefers-reduced-motion: reduce) {
   .proto-system .proto-sys-loop-bar,
   .proto-system .proto-debug-btn,
-  .proto-system .proto-classroom-seat {
+  .proto-system .proto-classroom-seat,
+  .proto-system #protoLoopOrbitArc,
+  .proto-system #protoDebugTraceLine {
     transition: none !important;
   }
 }

@@ -45,9 +45,30 @@ export function renderDebuggingFlow(): string {
       <h2 class="text-h2 mt-2 mb-2" style="color: var(--color-ink);">
         The Engineering Debugging Loop for Mistakes
       </h2>
-      <p class="text-lead text-muted mb-6" style="max-width: 720px; line-height: 1.65;">
+      <p class="text-lead text-muted mb-5" style="max-width: 720px; line-height: 1.65;">
         When an engineering system fails, you don't guess—you isolate the faulty component. We treat student errors with the same objective precision.
       </p>
+
+      <!-- 5-Node Diagnostic Signal Trace SVG -->
+      <div class="proto-debug-trace-wrap mb-5">
+        <svg viewBox="0 0 600 84" width="100%" role="img" aria-label="Five-stage diagnostic signal trace from independent attempt to verified retry" style="max-width: 600px; height: auto; display: block; margin: 0 auto;">
+          <line x1="60" y1="36" x2="540" y2="36" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round" />
+          <line id="protoDebugTraceLine" x1="60" y1="36" x2="60" y2="36" stroke="#087E8B" stroke-width="3" stroke-linecap="round" style="transition: x2 240ms cubic-bezier(0.22, 1, 0.36, 1), stroke 200ms ease;" />
+          ${DEBUG_STAGES.map((st, idx) => {
+            const nx = 60 + idx * 120;
+            const active = idx === 0;
+            const nodeColors = ['#16366B', '#B42318', '#6C3FD1', '#087E8B', '#12B76A'];
+            const shortLabels = ['Attempt', 'Error', 'Isolate', 'Correct', 'Retry'];
+            return `
+              <g data-debug-trace-node="${idx}">
+                <circle cx="${nx}" cy="36" r="14" fill="${active ? nodeColors[idx] : '#FFFFFF'}" stroke="${nodeColors[idx]}" stroke-width="2" data-debug-trace-circle="${idx}" />
+                <text x="${nx}" y="39.5" fill="${active ? '#FFFFFF' : nodeColors[idx]}" font-size="9.5" font-weight="800" text-anchor="middle" font-family="'Manrope', sans-serif" data-debug-trace-num="${idx}">${st.num}</text>
+                <text x="${nx}" y="68" fill="#475467" font-size="10.5" font-weight="700" text-anchor="middle" font-family="'Manrope', sans-serif">${shortLabels[idx]}</text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      </div>
 
       <!-- 5-Stage Interactive Selector -->
       <div class="proto-debug-stepper" role="tablist" aria-label="Engineering Debugging Loop Stages">
@@ -97,6 +118,7 @@ export function bindSystemDebugEvents(): () => void {
 
   let activeIdx = 0;
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const traceLine = document.getElementById('protoDebugTraceLine');
   const panel = document.getElementById('protoDebugPanel');
   const eyebrowEl = document.getElementById('protoDebugEyebrow');
   const titleEl = document.getElementById('protoDebugTitle');
@@ -118,6 +140,24 @@ export function bindSystemDebugEvents(): () => void {
         stepLabel.style.color = selected ? '#93C5FD' : 'var(--color-teal-dark)';
       }
       if (selected && moveFocus) tab.focus();
+    });
+
+    const nodeColors = ['#16366B', '#B42318', '#6C3FD1', '#087E8B', '#12B76A'];
+    if (traceLine) {
+      traceLine.setAttribute('x2', String(60 + activeIdx * 120));
+      traceLine.setAttribute('stroke', nodeColors[activeIdx] || '#087E8B');
+    }
+    DEBUG_STAGES.forEach((_, i) => {
+      const circle = root.querySelector(`[data-debug-trace-circle="${i}"]`);
+      const num = root.querySelector(`[data-debug-trace-num="${i}"]`);
+      const reached = i <= activeIdx;
+      const current = i === activeIdx;
+      if (circle) {
+        circle.setAttribute('fill', current ? nodeColors[i] : reached ? '#F0F4FA' : '#FFFFFF');
+      }
+      if (num) {
+        num.setAttribute('fill', current ? '#FFFFFF' : nodeColors[i]);
+      }
     });
 
     if (panel) panel.setAttribute('aria-labelledby', `debug-tab-${item.num}`);

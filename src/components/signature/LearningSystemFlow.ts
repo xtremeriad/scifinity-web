@@ -25,9 +25,67 @@ export function renderLearningSystemFlow(): string {
   `;
 }
 
-export function renderHomeLearningLoopPreview(): string {
+export interface LearningLoopOptions {
+  showOrbital?: boolean;
+}
+
+const ORBIT_CX = 170;
+const ORBIT_CY = 128;
+const ORBIT_R = 92;
+const ORBIT_CIRCUMFERENCE = Number((2 * Math.PI * ORBIT_R).toFixed(2));
+
+export function renderHomeLearningLoopPreview(options: LearningLoopOptions = {}): string {
   const steps = HOME_CONTENT.learningSystem.steps;
   const first = steps[0];
+  const showOrbital = Boolean(options.showOrbital);
+
+  const orbitalMarkup = showOrbital
+    ? `
+      <div class="proto-sys-orbital-wrap">
+        <svg viewBox="0 0 340 256" width="100%" role="group" aria-label="Nine-Stage Orbital Learning Loop" style="max-width: 340px; height: auto; display: block; margin: 0 auto;">
+          <title>Nine-Stage Orbital Learning Loop</title>
+          <g aria-hidden="true">
+            <circle cx="${ORBIT_CX}" cy="${ORBIT_CY}" r="${ORBIT_R}" fill="none" stroke="#E2E8F0" stroke-width="2" />
+            <circle
+              id="protoLoopOrbitArc"
+              cx="${ORBIT_CX}" cy="${ORBIT_CY}" r="${ORBIT_R}"
+              fill="none"
+              stroke="#087E8B"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-dasharray="${ORBIT_CIRCUMFERENCE}"
+              stroke-dashoffset="${(ORBIT_CIRCUMFERENCE * (1 - 1 / steps.length)).toFixed(2)}"
+              transform="rotate(-90 ${ORBIT_CX} ${ORBIT_CY})"
+              style="transition: stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1);"
+            />
+            <circle cx="${ORBIT_CX}" cy="${ORBIT_CY}" r="34" fill="#16366B" />
+            <text x="${ORBIT_CX}" y="${ORBIT_CY - 3}" fill="#FFFFFF" font-size="9.5" font-weight="800" text-anchor="middle" font-family="'Manrope', sans-serif">9-STAGE</text>
+            <text x="${ORBIT_CX}" y="${ORBIT_CY + 10}" fill="#93C5FD" font-size="9" font-weight="700" text-anchor="middle" font-family="'Manrope', sans-serif">LOOP</text>
+          </g>
+          ${steps.map((s, idx) => {
+            const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / steps.length;
+            const nx = Number((ORBIT_CX + ORBIT_R * Math.cos(angle)).toFixed(1));
+            const ny = Number((ORBIT_CY + ORBIT_R * Math.sin(angle)).toFixed(1));
+            const active = idx === 0;
+            return `
+              <g
+                class="proto-orbital-node ${active ? 'active' : ''}"
+                data-orbital-idx="${idx}"
+                tabindex="0"
+                role="button"
+                aria-label="Stage ${s.step}: ${s.title}"
+                aria-pressed="${active}"
+              >
+                <circle class="proto-svg-focus-ring" cx="${nx}" cy="${ny}" r="18" fill="none" stroke="#087E8B" stroke-width="2.5" stroke-dasharray="3 2" aria-hidden="true" />
+                <circle cx="${nx}" cy="${ny}" r="13.5" fill="${active ? '#16366B' : '#FFFFFF'}" stroke="${active ? '#16366B' : '#087E8B'}" stroke-width="2" data-orbital-circle="${idx}" aria-hidden="true" />
+                <text x="${nx}" y="${ny + 3.5}" fill="${active ? '#FFFFFF' : '#16366B'}" font-size="9.5" font-weight="800" text-anchor="middle" font-family="'Manrope', sans-serif" data-orbital-text="${idx}" aria-hidden="true">${s.step}</text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      </div>
+    `
+    : '';
 
   return `
     <div id="protoLoopExplorer" style="margin-top: 28px;">
@@ -55,14 +113,16 @@ export function renderHomeLearningLoopPreview(): string {
         `).join('')}
       </div>
 
-      <!-- Synchronized Live Stage Inspector -->
-      <div
-        class="proto-loop-inspector"
-        id="protoLoopInspector"
-        role="tabpanel"
-        aria-labelledby="loop-tab-${first.step}"
-        aria-live="polite"
-      >
+      <!-- Synchronized Live Stage Inspector + Optional Orbital Ring -->
+      <div class="${showOrbital ? 'proto-sys-loop-layout' : ''}">
+        ${orbitalMarkup}
+        <div
+          class="proto-loop-inspector"
+          id="protoLoopInspector"
+          role="tabpanel"
+          aria-labelledby="loop-tab-${first.step}"
+          aria-live="polite"
+        >
         <div>
           <span class="text-label tabular-nums" id="protoLoopEyebrow" style="color: var(--color-teal-dark);">STAGE ${first.step} OF 09</span>
           <h3 class="text-h3 mt-1 mb-2" id="protoLoopTitle" style="color: var(--color-ink);">${first.title}</h3>
@@ -71,6 +131,7 @@ export function renderHomeLearningLoopPreview(): string {
         <div class="flex items-center gap-2">
           <button type="button" class="btn btn-secondary btn-sm" id="protoLoopPrev" aria-label="Previous stage">&larr; Prev</button>
           <button type="button" class="btn btn-secondary btn-sm" id="protoLoopNext" aria-label="Next stage">Next &rarr;</button>
+        </div>
         </div>
       </div>
     </div>
@@ -85,6 +146,8 @@ export function bindHomeLearningLoopEvents(): () => void {
   let activeIndex = 0;
 
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const orbitalNodes = Array.from(root.querySelectorAll<HTMLElement>('[data-orbital-idx]'));
+  const orbitArc = document.getElementById('protoLoopOrbitArc');
   const inspector = document.getElementById('protoLoopInspector');
   const barEl = document.getElementById('protoLoopBar');
   const eyebrowEl = document.getElementById('protoLoopEyebrow');
@@ -106,6 +169,26 @@ export function bindHomeLearningLoopEvents(): () => void {
       }
     });
 
+    orbitalNodes.forEach((node, idx) => {
+      const selected = idx === activeIndex;
+      node.classList.toggle('active', selected);
+      node.setAttribute('aria-pressed', String(selected));
+      const circle = node.querySelector(`[data-orbital-circle="${idx}"]`);
+      const text = node.querySelector(`[data-orbital-text="${idx}"]`);
+      if (circle) {
+        circle.setAttribute('fill', selected ? '#16366B' : '#FFFFFF');
+        circle.setAttribute('stroke', selected ? '#16366B' : '#087E8B');
+      }
+      if (text) {
+        text.setAttribute('fill', selected ? '#FFFFFF' : '#16366B');
+      }
+    });
+
+    if (orbitArc) {
+      const offset = ORBIT_CIRCUMFERENCE * (1 - (activeIndex + 1) / steps.length);
+      orbitArc.setAttribute('stroke-dashoffset', offset.toFixed(2));
+    }
+
     if (barEl) {
       barEl.style.width = `${(((activeIndex + 1) / steps.length) * 100).toFixed(2)}%`;
     }
@@ -118,10 +201,26 @@ export function bindHomeLearningLoopEvents(): () => void {
   };
 
   const onTabClick = (e: Event) => {
+    const orbitalBtn = (e.target as HTMLElement).closest<HTMLElement>('[data-orbital-idx]');
+    if (orbitalBtn) {
+      const idx = Number(orbitalBtn.getAttribute('data-orbital-idx'));
+      if (!Number.isNaN(idx)) selectIndex(idx);
+      return;
+    }
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-loop-step]');
     if (!btn) return;
     const idx = tabs.indexOf(btn);
     if (idx !== -1) selectIndex(idx);
+  };
+
+  const onOrbitalKeyDown = (e: KeyboardEvent) => {
+    const node = (e.target as HTMLElement).closest<HTMLElement>('[data-orbital-idx]');
+    if (!node) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const idx = Number(node.getAttribute('data-orbital-idx'));
+      if (!Number.isNaN(idx)) selectIndex(idx);
+    }
   };
 
   const onTabKeyDown = (e: KeyboardEvent) => {
@@ -147,12 +246,14 @@ export function bindHomeLearningLoopEvents(): () => void {
 
   root.addEventListener('click', onTabClick);
   root.addEventListener('keydown', onTabKeyDown);
+  root.addEventListener('keydown', onOrbitalKeyDown);
   prevBtn?.addEventListener('click', onPrev);
   nextBtn?.addEventListener('click', onNext);
 
   return () => {
     root.removeEventListener('click', onTabClick);
     root.removeEventListener('keydown', onTabKeyDown);
+    root.removeEventListener('keydown', onOrbitalKeyDown);
     prevBtn?.removeEventListener('click', onPrev);
     nextBtn?.removeEventListener('click', onNext);
   };
