@@ -18,9 +18,8 @@ export function renderPrivacyPage(): string {
           <div style="max-width: 780px;">
             <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 10px;">INSTITUTIONAL GOVERNANCE</span>
             <h1 class="text-display mb-4" style="color: var(--color-ink);">Privacy Policy</h1>
-            <div class="flex items-center gap-4 text-small text-muted flex-wrap">
+            <div class="flex items-center text-small text-muted flex-wrap" style="row-gap: 6px; column-gap: 20px;">
               <span><strong>Effective Date:</strong> <span class="status-tag review">${policy.effectiveDate}</span></span>
-              <span>&bull;</span>
               <span><strong>Last Updated:</strong> ${policy.lastUpdated}</span>
             </div>
           </div>

@@ -133,18 +133,18 @@ export function renderProgramsPage(): string {
               <tbody>
                 ${TRACKS.map(t => `
                   <tr class="proto-matrix-row ${t.isGold ? 'is-gold' : ''}" data-track-row="${t.id}">
-                    <td>
+                    <td data-label="Program Track">
                       <strong style="color: ${t.isGold ? '#452102' : 'var(--color-ink)'}; font-size: 15.5px; display: block;">${t.title}</strong>
                       <span class="text-small tabular-nums" style="color: ${t.isGold ? '#854D0E' : 'var(--color-teal-dark)'}; font-weight: 700;">Max 15 Students</span>
                     </td>
-                    <td style="color: var(--color-ink); font-weight: 600;">${t.target}</td>
-                    <td>
+                    <td data-label="Target Audience" style="color: var(--color-ink); font-weight: 600;">${t.target}</td>
+                    <td data-label="Curriculum / Key Focus">
                       <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 3px;">
                         ${t.items.map(item => `<li style="color: var(--color-ink);">&bull; ${item}</li>`).join('')}
                       </ul>
                     </td>
-                    <td class="text-muted" style="max-width: 300px;">${t.positioning}</td>
-                    <td>
+                    <td data-label="Core Positioning" class="text-muted" style="max-width: 300px;">${t.positioning}</td>
+                    <td data-label="Action">
                       <a href="${t.route}" class="btn ${t.isGold ? 'btn-gold' : 'btn-secondary'} btn-sm" data-route="${t.route}" style="white-space: nowrap;">
                         ${t.buttonLabel} &rarr;
                       </a>

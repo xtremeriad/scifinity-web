@@ -35,18 +35,18 @@ export function renderHomeBridgePreview(): string {
   const parts = HOME_CONTENT.tenMinuteBridge.parts;
 
   return `
-    <div id="protoBridgeTimeline" style="margin-top: 24px;">
-      <div class="proto-bridge-grid" role="group" aria-label="10-Minute Bridge Horizons">
+    <div id="protoBridgeTimeline" class="proto-bridge-depth-stage" style="margin-top: 24px;">
+      <div class="proto-bridge-grid proto-bridge-depth-grid" role="group" aria-label="10-Minute Bridge Temporal Depth Stack">
         ${parts.map((p, idx) => `
           <button
             type="button"
-            class="proto-bridge-btn"
+            class="proto-bridge-btn proto-bridge-plane"
             aria-pressed="${idx === 1}"
             data-bridge-idx="${idx}"
           >
             <div class="flex items-center justify-between mb-3">
               <span class="text-label tabular-nums" style="color: ${idx === 1 ? 'var(--color-teal-dark)' : 'var(--color-navy)'};">${p.stage}</span>
-              <span class="text-label tabular-nums" style="color: var(--color-ink-muted);">0${idx + 1} / 03</span>
+              <span class="text-label tabular-nums" style="color: var(--color-ink-muted);">LAYER 0${idx + 1}</span>
             </div>
             <h3 class="text-h4 mb-2" style="color: var(--color-ink); margin: 0 0 8px 0;">${p.title}</h3>
             <p class="text-body text-muted" style="font-size: 14.5px; line-height: 1.6; margin: 0;">${p.desc}</p>

@@ -43,13 +43,9 @@ export function renderFounderPage(): string {
               <p class="text-lead proto-w3-prose mb-3" style="font-size: 17.5px; color: var(--color-ink); line-height: 1.65;">
                 ${c.hero.credentials}
               </p>
-              <p class="text-body text-muted mb-5" style="font-weight: 500;">
+              <p class="text-body text-muted mb-0" style="font-weight: 500;">
                 ${c.hero.mentoringSpan}
               </p>
-
-              <div>
-                <img src="${signatureUrl}" alt="Signature of ${c.hero.name}" style="height: 52px; width: auto; object-fit: contain;" />
-              </div>
             </div>
           </div>
         </div>

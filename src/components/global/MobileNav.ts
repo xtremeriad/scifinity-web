@@ -123,7 +123,7 @@ export function renderMobileNav(currentRoute: string): string {
         </nav>
 
         <div class="proto-drawer-footer flex flex-col gap-3">
-          <div class="flex items-center justify-between p-3" style="background: var(--color-surface-muted); border-radius: var(--radius-sm);">
+          <div class="flex items-center justify-between" style="background: var(--color-surface-muted); border-radius: var(--radius-sm); padding: 12px 16px;">
             <span class="text-small" style="font-weight: 600;">Language / ভাষা</span>
             <div class="lang-toggle" role="group" aria-label="Language selector">
               <button type="button" class="lang-btn ${!isBn ? 'active' : ''}" data-lang="en" aria-pressed="${!isBn}">EN</button>

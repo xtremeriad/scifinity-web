@@ -96,7 +96,7 @@ export function renderHomePage(): string {
             <div>
               <div class="proto-pillar-list">
                 ${c.beliefs.principles.map((pr, idx) => `
-                  <div class="proto-pillar-row">
+                  <div class="proto-pillar-row" style="--stagger-idx: ${idx};">
                     <span class="text-label tabular-nums" style="color: var(--color-teal-dark); padding-top: 4px;">0${idx + 1}</span>
                     <div>
                       <h3 class="text-h3" style="font-size: 20px; margin: 0 0 6px 0; color: var(--color-ink);">${pr.title}</h3>
@@ -174,7 +174,7 @@ export function renderHomePage(): string {
                   </ul>
                 </div>
                 <a href="${prog.route}" class="btn btn-secondary btn-sm w-full" data-route="${prog.route}">
-                  ${prog.id === 'final-sprint' ? 'Explore FINAL SPRINT &rarr;' : `Explore ${prog.title} &rarr;`}
+                  ${prog.id === 'final-sprint' ? 'Explore FINAL SPRINT &rarr;' : prog.id === 'admission' ? 'Explore Admission Track &rarr;' : `Explore ${prog.title} &rarr;`}
                 </a>
               </div>
             `).join('')}
@@ -182,12 +182,12 @@ export function renderHomePage(): string {
         </div>
       </section>
 
-      <!-- 6. Founder Spotlight (#0D1B36 Midnight Band + Genuine Photo Placeholder) -->
+      <!-- 6. Founder Spotlight (#0D1B36 Midnight Band + Studio-Harmonized Portrait) -->
       <section class="proto-section section-atmosphere-founder proto-reveal">
         <div class="container">
           <div class="grid grid-sidebar gap-8 items-center">
             <div class="flex justify-center">
-              <div style="width: 100%; max-width: 300px; aspect-ratio: 4 / 5; border-radius: var(--radius-md); overflow: hidden; border: 1px solid rgba(147, 197, 253, 0.25); background: #0D1B36; padding: 6px;">
+              <div class="proto-founder-portrait-frame">
                 <img
                   src="${SCIFINITY_OWNER_DATA.founder.portraitImagePath}"
                   alt="${c.founderSummary.name} — Founder &amp; Mentor, SCIFINITY"
@@ -195,8 +195,9 @@ export function renderHomePage(): string {
                   height="375"
                   loading="lazy"
                   decoding="async"
-                  style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm); display: block;"
+                  class="proto-founder-portrait-img"
                 />
+                <div class="proto-founder-portrait-vignette" aria-hidden="true"></div>
               </div>
             </div>
 
@@ -227,17 +228,58 @@ export function renderHomePage(): string {
         </div>
       </section>
 
-      <!-- 7. Verified Evidence + The Golden Seat -->
+      <!-- 7. Verified Evidence + Interactive Mastery Triad + The Golden Seat -->
       <section class="proto-section proto-reveal" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
         <div class="container">
-          <!-- Open Editorial Integrity Statement -->
-          <div style="max-width: 780px; margin-bottom: 32px;">
-            <span class="text-label" style="color: var(--color-navy);">${c.storiesNotice.eyebrow} &bull; COMING SOON</span>
-            <h2 class="text-h2 mt-2 mb-3" style="color: var(--color-ink);">${c.storiesNotice.headline}</h2>
-            <p class="text-body text-muted mb-4" style="max-width: var(--measure-prose);">${c.storiesNotice.text}</p>
-            <a href="${c.storiesNotice.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.storiesNotice.cta.route}">
-              ${c.storiesNotice.cta.label} &rarr;
-            </a>
+          <div class="proto-success-split mb-8">
+            <div>
+              <span class="text-label" style="color: var(--color-navy);">${c.storiesNotice.eyebrow} &bull; ROADMAP</span>
+              <h2 class="text-h2 mt-2 mb-3" style="color: var(--color-ink);">${c.storiesNotice.headline}</h2>
+              <p class="text-body text-muted mb-5" style="max-width: var(--measure-prose);">${c.storiesNotice.text}</p>
+              <a href="${c.storiesNotice.cta.route}" class="btn btn-secondary btn-sm" data-route="${c.storiesNotice.cta.route}">
+                ${c.storiesNotice.cta.label} &rarr;
+              </a>
+            </div>
+
+            <!-- Interactive Mastery Triad -->
+            <div class="proto-triad-card" id="protoMasteryTriad" role="region" aria-label="Interactive SCIFINITY Mastery Triad">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-label" style="color: var(--color-teal-dark);">MASTERY TRIAD</span>
+                <span class="text-small text-muted">Select a vertex</span>
+              </div>
+              <svg viewBox="0 0 320 218" width="100%" role="group" aria-label="Triad of Concept Clarity, Error Diagnosis, and Independent Mastery" style="max-width: 320px; height: auto; display: block; margin: 0 auto;">
+                <title>Triad of Concept Clarity, Error Diagnosis, and Independent Mastery</title>
+                <g aria-hidden="true">
+                  <polygon points="160,36 52,168 268,168" fill="rgba(22, 54, 107, 0.04)" stroke="#CBD5E1" stroke-width="1.5" />
+                  <line x1="160" y1="36" x2="160" y2="124" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <line x1="52" y1="168" x2="160" y2="124" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <line x1="268" y1="168" x2="160" y2="124" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <circle cx="160" cy="124" r="22" fill="#16366B" />
+                  <text x="160" y="127" fill="#FFFFFF" font-size="8.5" font-weight="800" text-anchor="middle" font-family="'Manrope', sans-serif">MASTERY</text>
+                </g>
+                <g class="proto-triad-node active" data-triad-node="clarity" tabindex="0" role="button" aria-label="Concept Clarity" aria-pressed="true">
+                  <circle class="proto-triad-focus-ring" cx="160" cy="36" r="19" fill="none" stroke="#087E8B" stroke-width="2.5" stroke-dasharray="3 2" />
+                  <circle cx="160" cy="36" r="14" fill="#FFFFFF" stroke="#087E8B" stroke-width="2.5" />
+                  <circle cx="160" cy="36" r="5" fill="#087E8B" />
+                  <text x="160" y="11" fill="#172033" font-size="10.5" font-weight="700" text-anchor="middle" font-family="'Manrope', sans-serif">Concept Clarity</text>
+                </g>
+                <g class="proto-triad-node" data-triad-node="diagnosis" tabindex="0" role="button" aria-label="Error Diagnosis" aria-pressed="false">
+                  <circle class="proto-triad-focus-ring" cx="52" cy="168" r="19" fill="none" stroke="#6C3FD1" stroke-width="2.5" stroke-dasharray="3 2" />
+                  <circle cx="52" cy="168" r="14" fill="#FFFFFF" stroke="#6C3FD1" stroke-width="2" />
+                  <circle cx="52" cy="168" r="5" fill="#6C3FD1" />
+                  <text x="52" y="205" fill="#172033" font-size="10.5" font-weight="700" text-anchor="middle" font-family="'Manrope', sans-serif">Error Diagnosis</text>
+                </g>
+                <g class="proto-triad-node" data-triad-node="independence" tabindex="0" role="button" aria-label="Independent Thinking" aria-pressed="false">
+                  <circle class="proto-triad-focus-ring" cx="268" cy="168" r="19" fill="none" stroke="#D69E2E" stroke-width="2.5" stroke-dasharray="3 2" />
+                  <circle cx="268" cy="168" r="14" fill="#FFFFFF" stroke="#D69E2E" stroke-width="2" />
+                  <circle cx="268" cy="168" r="5" fill="#D69E2E" />
+                  <text x="268" y="205" fill="#172033" font-size="10.5" font-weight="700" text-anchor="middle" font-family="'Manrope', sans-serif">Independence</text>
+                </g>
+              </svg>
+              <div class="proto-schematic-caption" id="protoTriadCaption" aria-live="polite" style="margin-top: 10px; min-height: 46px;">
+                <strong style="color: var(--color-navy);">Concept Clarity:</strong> Understanding why a formula works before applying it.
+              </div>
+            </div>
           </div>
 
           <!-- Warm Fellowship Banner (Non-card flat editorial band) -->
@@ -275,13 +317,16 @@ export function renderHomePage(): string {
           <div class="grid grid-4 gap-4">
             ${c.vaultSummary.categories.map((cat, idx) => `
               <div class="card card-interactive" style="padding: var(--space-5); background: #FFFFFF;">
-                <span class="text-label tabular-nums" style="color: var(--color-teal-dark); display: block; margin-bottom: 6px;">0${idx + 1} &bull; FREE RESOURCE</span>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-label tabular-nums" style="color: var(--color-teal-dark);">0${idx + 1} &bull; FREE</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16366B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                </div>
                 <h3 class="text-h4" style="font-size: 17px; margin: 0; color: var(--color-ink);">${cat}</h3>
               </div>
             `).join('')}
           </div>
           <p class="text-small text-muted mt-4 mb-0">
-            <strong style="color: var(--color-navy);">[PLANNED]</strong> ${c.vaultSummary.plannedFeature}
+            <strong style="color: var(--color-navy);">Roadmap:</strong> ${c.vaultSummary.plannedFeature}
           </p>
         </div>
       </section>
@@ -364,10 +409,69 @@ export function renderHomePage(): string {
   `;
 }
 
+function bindMasteryTriadEvents(): () => void {
+  const root = document.getElementById('protoMasteryTriad');
+  if (!root) return () => {};
+  const captionEl = document.getElementById('protoTriadCaption');
+  const details: Record<string, { title: string; text: string }> = {
+    clarity: {
+      title: 'Concept Clarity',
+      text: 'Understanding why a formula works before applying it.'
+    },
+    diagnosis: {
+      title: 'Error Diagnosis',
+      text: 'Isolating the exact conceptual or calculation slip behind every mistake.'
+    },
+    independence: {
+      title: 'Independent Thinking',
+      text: 'Solving unfamiliar board and admission problems without memorized templates.'
+    }
+  };
+
+  const activate = (key: string) => {
+    const info = details[key];
+    if (!info) return;
+    root.querySelectorAll<HTMLElement>('[data-triad-node]').forEach(node => {
+      const match = node.getAttribute('data-triad-node') === key;
+      node.classList.toggle('active', match);
+      node.setAttribute('aria-pressed', String(match));
+      const outer = node.querySelector('circle');
+      if (outer) outer.setAttribute('stroke-width', match ? '2.5' : '2');
+    });
+    if (captionEl) {
+      captionEl.innerHTML = `<strong style="color: var(--color-navy);">${info.title}:</strong> ${info.text}`;
+    }
+  };
+
+  const onClick = (e: Event) => {
+    const target = (e.target as HTMLElement).closest('[data-triad-node]') as HTMLElement | null;
+    const key = target?.getAttribute('data-triad-node');
+    if (key) activate(key);
+  };
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    const target = (e.target as HTMLElement).closest('[data-triad-node]') as HTMLElement | null;
+    if (!target) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const key = target.getAttribute('data-triad-node');
+      if (key) activate(key);
+    }
+  };
+
+  root.addEventListener('click', onClick);
+  root.addEventListener('keydown', onKeyDown);
+  return () => {
+    root.removeEventListener('click', onClick);
+    root.removeEventListener('keydown', onKeyDown);
+  };
+}
+
 export function bindHomePageInteractions(): () => void {
   const cleanHero = bindHeroVisualEvents();
   const cleanLoop = bindHomeLearningLoopEvents();
   const cleanBridge = bindHomeBridgeEvents();
+  const cleanTriad = bindMasteryTriadEvents();
 
   // Single shared IntersectionObserver for progressive reveals
   const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('.proto-reveal'));
@@ -393,6 +497,7 @@ export function bindHomePageInteractions(): () => void {
     cleanHero();
     cleanLoop();
     cleanBridge();
+    cleanTriad();
     observer?.disconnect();
   };
 }
