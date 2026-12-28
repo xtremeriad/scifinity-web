@@ -12,6 +12,7 @@ import { renderHomeLearningLoopPreview, bindHomeLearningLoopEvents } from '../co
 import { renderSemicircularClassroom, bindSystemClassroomEvents } from '../components/signature/SemicircularClassroom.ts';
 import { renderDebuggingFlow, bindSystemDebugEvents } from '../components/signature/DebuggingFlow.ts';
 import { renderSystemBridgeExperience, bindSystemBridgeEvents } from '../components/signature/TenMinuteBridge.ts';
+import { renderMentorshipArchitecture, bindMentorshipArchitectureEvents } from '../components/signature/MentorshipArchitecture.ts';
 import { store } from '../state/store.ts';
 
 export function renderSystemPage(): string {
@@ -22,13 +23,6 @@ export function renderSystemPage(): string {
 
   const phaseOneMilestones = h.developmentPath.milestones.slice(0, 4);
   const phaseTwoMilestones = h.developmentPath.milestones.slice(4, 8);
-
-  const mechanismGroup = (numStr: string): string => {
-    const n = Number(numStr);
-    if (n <= 4 || n === 13) return 'mindset';
-    if (n >= 5 && n <= 9) return 'classroom';
-    return 'diagnosis';
-  };
 
   return `
     <main id="main-content" class="proto-system">
@@ -167,46 +161,11 @@ export function renderSystemPage(): string {
       </section>
 
       <!-- ==================================================================
-           7. 14 Foundational Mechanisms (Sticky Rail + Non-Destructive Filter)
+           7. 14 Foundational Mechanisms (Tri-Dimensional Mentorship Constellation)
            ================================================================== -->
       <section class="proto-section proto-reveal" id="sysMechanisms">
         <div class="container">
-          <div class="proto-editorial-split">
-            <div class="proto-sticky-rail">
-              <span class="text-label" style="color: var(--color-navy);">FOUNDATIONAL MECHANISMS</span>
-              <h2 class="text-h2 mt-2 mb-3" style="color: var(--color-ink);">How We Mentor Every Day</h2>
-              <p class="text-body text-muted mb-4" style="max-width: 340px;">
-                All 14 day-to-day pedagogical principles governing classroom questioning, explanation, homework review, and guardian partnership.
-              </p>
-
-              <div class="proto-mech-filters" role="tablist" aria-label="Filter foundational mechanisms by phase">
-                <button type="button" class="proto-mech-filter-btn" role="tab" aria-selected="true" data-mech-filter="all">All (14)</button>
-                <button type="button" class="proto-mech-filter-btn" role="tab" aria-selected="false" data-mech-filter="mindset">Inquiry &amp; Mindset</button>
-                <button type="button" class="proto-mech-filter-btn" role="tab" aria-selected="false" data-mech-filter="classroom">Class Practice</button>
-                <button type="button" class="proto-mech-filter-btn" role="tab" aria-selected="false" data-mech-filter="diagnosis">Diagnosis &amp; Home</button>
-              </div>
-            </div>
-
-            <div class="proto-pillar-list" id="protoMechanismsList">
-              ${c.sections.map((sec) => `
-                <div class="proto-pillar-row" data-mech-group="${mechanismGroup(sec.number)}">
-                  <span class="text-label tabular-nums" style="color: var(--color-teal-dark); padding-top: 4px;">${sec.number}</span>
-                  <div>
-                    <h3 class="text-h3" style="font-size: 19px; margin: 0 0 6px 0; color: var(--color-ink);">${sec.title}</h3>
-                    <p class="text-body text-muted" style="margin: 0; max-width: var(--measure-prose);">${sec.description}</p>
-                    ${sec.flow ? `
-                      <div class="mt-3 p-3" style="background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
-                        <span class="text-label" style="font-size: 10px; display: block; margin-bottom: 4px; color: var(--color-navy);">Sequence Flow:</span>
-                        <div class="flex items-center gap-2 flex-wrap text-small" style="font-weight: 700; color: var(--color-ink);">
-                          ${sec.flow.map((f, i) => `<span>${f}</span>${i < sec.flow!.length - 1 ? '<span style="color: var(--color-teal-dark);">&rarr;</span>' : ''}`).join('')}
-                        </div>
-                      </div>
-                    ` : ''}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
+          ${renderMentorshipArchitecture()}
         </div>
       </section>
 
@@ -237,6 +196,7 @@ export function bindSystemPageInteractions(): () => void {
   const cleanClassroom = bindSystemClassroomEvents();
   const cleanDebug = bindSystemDebugEvents();
   const cleanBridge = bindSystemBridgeEvents();
+  const cleanMentorship = bindMentorshipArchitectureEvents();
 
   // Hero jump pill buttons
   const onHeroJumpClick = (e: Event) => {
@@ -250,21 +210,6 @@ export function bindSystemPageInteractions(): () => void {
     }
   };
   document.addEventListener('click', onHeroJumpClick);
-
-  // Non-destructive 14 Mechanisms Phase Filtering
-  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mech-filter]'));
-  const mechRows = Array.from(document.querySelectorAll<HTMLElement>('#protoMechanismsList [data-mech-group]'));
-  const onFilterClick = (e: Event) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-mech-filter]');
-    if (!btn) return;
-    const filter = btn.getAttribute('data-mech-filter') || 'all';
-    filterBtns.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
-    mechRows.forEach(row => {
-      const match = filter === 'all' || row.getAttribute('data-mech-group') === filter;
-      row.hidden = !match;
-    });
-  };
-  filterBtns.forEach(b => b.addEventListener('click', onFilterClick));
 
   // Shared IntersectionObserver for .proto-reveal sections
   const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('.proto-system .proto-reveal'));
@@ -291,8 +236,8 @@ export function bindSystemPageInteractions(): () => void {
     cleanClassroom();
     cleanDebug();
     cleanBridge();
+    cleanMentorship();
     document.removeEventListener('click', onHeroJumpClick);
-    filterBtns.forEach(b => b.removeEventListener('click', onFilterClick));
     observer?.disconnect();
   };
 }

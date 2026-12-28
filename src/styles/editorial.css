@@ -1617,3 +1617,509 @@
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   TRI-DIMENSIONAL MENTORSHIP ARCHITECTURE (#sysMechanisms)
+   ========================================================================== */
+.proto-mech-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.proto-mech-heading-wrap {
+  max-width: var(--measure-prose);
+}
+
+.proto-mech-stage {
+  display: grid;
+  grid-template-columns: minmax(400px, 1.08fr) 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 959px) {
+  .proto-mech-stage {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.proto-mech-canvas-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FAFBFD;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--mech-accent, var(--color-navy));
+  border-radius: var(--radius-md);
+  padding: 16px 16px 12px;
+  transition: border-top-color 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.proto-mech-svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.proto-mech-canvas-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-subtle);
+  min-width: 0;
+}
+
+.proto-mech-canvas-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mech-accent, var(--color-teal));
+  flex-shrink: 0;
+  transition: background-color 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.proto-mech-sector {
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proto-mech-sector.is-sector-dimmed {
+  opacity: 0.22;
+}
+
+.proto-mech-hub rect,
+.proto-mech-hub text {
+  transition: fill 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.proto-mech-spoke {
+  stroke-width: 1.5;
+  stroke-opacity: 0.26;
+  transition: stroke-opacity 220ms cubic-bezier(0.2, 0.8, 0.2, 1), stroke-width 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.proto-mech-spoke-core {
+  stroke-width: 2;
+  stroke-opacity: 0.42;
+}
+
+.proto-mech-spoke.is-active {
+  stroke-width: 2.75;
+  stroke-opacity: 0.94;
+}
+
+.proto-mech-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.proto-mech-node-halo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.9);
+  transition: opacity 220ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.proto-mech-node.is-active .proto-mech-node-halo {
+  opacity: 0.65;
+  transform: scale(1);
+}
+
+.proto-mech-node:hover .proto-mech-node-halo {
+  opacity: 0.38;
+  transform: scale(1);
+}
+
+.proto-mech-node:focus-visible .proto-mech-node-ring {
+  stroke-width: 3.5;
+}
+
+.proto-mech-node:focus-visible .proto-mech-node-halo {
+  opacity: 1;
+  stroke-width: 2.5;
+  stroke-dasharray: 3 2;
+  transform: scale(1.06);
+}
+
+.proto-mech-node-ring,
+.proto-mech-node-num {
+  transition: fill 200ms cubic-bezier(0.2, 0.8, 0.2, 1), r 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.proto-mech-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+
+.proto-mech-inspector {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--mech-accent, var(--color-teal));
+  border-left: 3px solid var(--mech-accent, var(--color-teal));
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--elevation-1);
+  transition: border-color 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.proto-mech-inspector-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  animation: protoMechFade 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes protoMechFade {
+  from {
+    opacity: 0.55;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.proto-mech-inspector-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--mech-surface, var(--color-teal-subtle));
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.proto-mech-inspector-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.proto-mech-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--mech-accent, var(--color-teal));
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.proto-mech-dim-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mech-accent, var(--color-teal-dark));
+  letter-spacing: 0.02em;
+}
+
+.proto-mech-counter {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.proto-mech-inspector-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 22px;
+}
+
+.proto-mech-inspector-title {
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--color-ink);
+  margin: 0 0 10px 0;
+}
+
+.proto-mech-inspector-desc {
+  margin: 0;
+  line-height: 1.65;
+  max-width: var(--measure-prose);
+}
+
+.proto-mech-flow-card {
+  margin-top: 18px;
+  padding: 14px;
+  background: #FAFBFD;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.proto-mech-flow-label {
+  display: block;
+  font-size: 10.5px;
+  color: var(--color-navy);
+  margin-bottom: 10px;
+}
+
+.proto-mech-flow-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.proto-mech-flow-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  animation: protoMechStepIn 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--step-idx, 0) * 40ms);
+}
+
+@keyframes protoMechStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.proto-mech-flow-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--mech-surface, var(--color-teal-subtle));
+  color: var(--mech-accent, var(--color-teal-dark));
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.proto-mech-flow-step:not(:last-child)::after {
+  content: "\2192";
+  color: var(--mech-accent, var(--color-teal-dark));
+  margin-left: 2px;
+}
+
+.proto-mech-inspector-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.proto-mech-nav-hint {
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .proto-mech-nav-hint {
+    display: none;
+  }
+}
+
+/* Quiet Compact Index on Desktop; 44px Touch Targets on Tablet/Mobile */
+.proto-mech-index-wrap {
+  background: #FAFBFD;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.proto-mech-index-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.proto-mech-index-grid {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.proto-mech-index-btn {
+  min-height: 32px;
+  min-width: 0;
+  padding: 0 2px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-subtle);
+  background: #FFFFFF;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 200ms ease;
+}
+
+@media (max-width: 1120px) {
+  .proto-mech-index-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+@media (max-width: 959px) {
+  .proto-mech-index-btn {
+    min-height: 44px;
+    font-size: 13px;
+    border-color: var(--color-border);
+    color: var(--color-ink);
+  }
+}
+
+@media (max-width: 480px) {
+  .proto-mech-index-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.proto-mech-index-btn:hover {
+  border-color: var(--mech-accent, var(--color-navy));
+  color: var(--color-ink);
+}
+
+.proto-mech-index-btn.is-active {
+  background: var(--mech-accent, var(--color-navy));
+  border-color: var(--mech-accent, var(--color-navy));
+  color: #FFFFFF;
+}
+
+.proto-mech-index-btn.is-dimmed {
+  opacity: 0.3;
+}
+
+.proto-mech-index-btn:focus-visible,
+.proto-mech-filter-btn:focus-visible,
+.proto-mech-disclosure-btn:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
+
+/* Full Reference List Disclosure Bar & Container */
+.proto-mech-disclosure-bar {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.proto-mech-disclosure-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proto-mech-disclosure-chevron {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proto-mech-disclosure-btn[aria-expanded="true"] .proto-mech-disclosure-chevron {
+  transform: rotate(180deg);
+}
+
+.proto-mech-full-list {
+  margin-top: 20px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 8px 24px;
+}
+
+.proto-mech-full-list.is-open {
+  animation: protoMechFade 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proto-mech-full-list[hidden] {
+  display: none;
+}
+
+.proto-mech-row-meta {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Pre-enhancement / No-JS visibility: hide JS-only interactive stage until enhanced */
+.proto-mech-root:not(.is-mech-enhanced) .proto-mech-filters,
+.proto-mech-root:not(.is-mech-enhanced) .proto-mech-stage,
+.proto-mech-root:not(.is-mech-enhanced) .proto-mech-disclosure-bar {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .proto-mech-canvas-card {
+    padding: 10px;
+  }
+  .proto-mech-inspector-strip {
+    padding: 12px 16px;
+  }
+  .proto-mech-inspector-content {
+    padding: 18px 16px;
+  }
+  .proto-mech-full-list {
+    padding: 8px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-mech-canvas-card,
+  .proto-mech-canvas-dot,
+  .proto-mech-sector,
+  .proto-mech-hub rect,
+  .proto-mech-hub text,
+  .proto-mech-spoke,
+  .proto-mech-node-halo,
+  .proto-mech-node-ring,
+  .proto-mech-node-num,
+  .proto-mech-inspector,
+  .proto-mech-index-btn,
+  .proto-mech-disclosure-chevron {
+    transition: none !important;
+  }
+  .proto-mech-inspector-body,
+  .proto-mech-flow-step,
+  .proto-mech-full-list.is-open {
+    animation: none !important;
+  }
+}
