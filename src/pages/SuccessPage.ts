@@ -7,6 +7,7 @@
 import { SUCCESS_CONTENT } from '../content/en/success.ts';
 import { SCIFINITY_OWNER_DATA } from '../content/placeholders.ts';
 import { renderStatusBadge } from '../components/global/StatusBadge.ts';
+import { renderScientificMotif } from '../components/motifs/ScientificMotifs.ts';
 
 export function renderSuccessPage(): string {
   const c = SUCCESS_CONTENT;
@@ -17,16 +18,20 @@ export function renderSuccessPage(): string {
       <!-- ==================================================================
            1. Editorial Hero
            ================================================================== -->
-      <section class="proto-w3-hero">
+      <section class="proto-w3-hero proto-ambient-grid">
         <div class="container">
-          <div style="max-width: 780px;">
-            <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 10px;">
-              ${c.hero.eyebrow}
-            </span>
-            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
-            <p class="text-lead proto-w3-prose mb-0" style="color: var(--color-text-secondary);">
-              ${c.hero.supporting}
-            </p>
+          <div class="proto-motif-hero-grid">
+            <div>
+              <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 10px;">
+                ${c.hero.eyebrow}
+              </span>
+              <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+              <p class="text-lead proto-w3-prose mb-0" style="color: var(--color-text-secondary);">
+                ${c.hero.supporting}
+              </p>
+            </div>
+
+            ${renderScientificMotif('success-mastery-curve')}
           </div>
         </div>
       </section>

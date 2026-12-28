@@ -5,6 +5,7 @@
    ========================================================================== */
 
 import { GOLDEN_SEAT_CONTENT } from '../content/en/golden-seat.ts';
+import { renderScientificMotif } from '../components/motifs/ScientificMotifs.ts';
 
 export function renderGoldenSeatPage(): string {
   const c = GOLDEN_SEAT_CONTENT;
@@ -14,24 +15,28 @@ export function renderGoldenSeatPage(): string {
       <!-- ==================================================================
            1. Gold Fellowship Hero
            ================================================================== -->
-      <section class="proto-w3-hero proto-w3-hero--gold">
+      <section class="proto-w3-hero proto-w3-hero--gold proto-ambient-grid proto-ambient-grid--gold">
         <div class="container">
-          <div style="max-width: 780px;">
-            <span class="text-label" style="color: #78350F; display: block; margin-bottom: 10px;">
-              ${c.hero.eyebrow}
-            </span>
-            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
-            <p class="text-lead proto-w3-prose mb-6" style="color: var(--color-text-secondary);">
-              ${c.hero.supporting}
-            </p>
-            <div class="flex gap-3 flex-wrap">
-              <a href="/admission?type=golden-seat" class="btn btn-gold btn-lg" data-route="/admission">
-                Apply for the Golden Seat &rarr;
-              </a>
-              <a href="/admission?type=nomination" class="btn btn-secondary btn-lg" data-route="/admission">
-                Nominate a Peer
-              </a>
+          <div class="proto-motif-hero-grid">
+            <div>
+              <span class="text-label" style="color: #78350F; display: block; margin-bottom: 10px;">
+                ${c.hero.eyebrow}
+              </span>
+              <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+              <p class="text-lead proto-w3-prose mb-6" style="color: var(--color-text-secondary);">
+                ${c.hero.supporting}
+              </p>
+              <div class="flex gap-3 flex-wrap">
+                <a href="/admission?type=golden-seat" class="btn btn-gold btn-lg" data-route="/admission">
+                  Apply for the Golden Seat &rarr;
+                </a>
+                <a href="/admission?type=nomination" class="btn btn-secondary btn-lg" data-route="/admission">
+                  Nominate a Peer
+                </a>
+              </div>
             </div>
+
+            ${renderScientificMotif('golden-seat-locus', { variant: 'gold' })}
           </div>
         </div>
       </section>

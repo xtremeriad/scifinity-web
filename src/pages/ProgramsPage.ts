@@ -11,6 +11,7 @@ import {
   FINAL_SPRINT_PROGRAM_CONTENT
 } from '../content/en/programs.ts';
 import { BATCHES } from '../content/site-config.ts';
+import { renderScientificMotif } from '../components/motifs/ScientificMotifs.ts';
 
 interface TrackEntry {
   id: 'ssc' | 'hsc' | 'admission' | 'final-sprint';
@@ -79,7 +80,7 @@ export function renderProgramsPage(): string {
   return `
     <main id="main-content" class="proto-programs">
       <!-- 1. Editorial Hero + Pedagogical Logic -->
-      <section class="proto-adm-hero">
+      <section class="proto-adm-hero proto-ambient-grid">
         <div class="container">
           <div class="proto-adm-hero-grid">
             <div>
@@ -92,10 +93,13 @@ export function renderProgramsPage(): string {
               </p>
             </div>
 
-            <div class="proto-adm-mindset">
-              <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 6px;">STRUCTURE &amp; RIGOR</span>
-              <h2 class="text-h3 mb-2" style="color: var(--color-ink); font-size: 20px;">${c.pedagogicalLogic.headline}</h2>
-              <p class="text-body text-muted mb-0" style="font-size: 14.5px; line-height: 1.65;">${c.pedagogicalLogic.description}</p>
+            <div class="proto-motif-rail">
+              ${renderScientificMotif('programs-tri-track', { compact: true })}
+              <div class="proto-adm-mindset">
+                <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 6px;">STRUCTURE &amp; RIGOR</span>
+                <h2 class="text-h3 mb-2" style="color: var(--color-ink); font-size: 20px;">${c.pedagogicalLogic.headline}</h2>
+                <p class="text-body text-muted mb-0" style="font-size: 14.5px; line-height: 1.65;">${c.pedagogicalLogic.description}</p>
+              </div>
             </div>
           </div>
         </div>

@@ -6,6 +6,7 @@
 
 import { ADMISSION_PROGRAM_CONTENT } from '../content/en/programs.ts';
 import { renderSystemBridgeExperience, bindSystemBridgeEvents } from '../components/signature/TenMinuteBridge.ts';
+import { renderScientificMotif } from '../components/motifs/ScientificMotifs.ts';
 import { BANGLA_CONTENT } from '../content/bn/index.ts';
 import { store } from '../state/store.ts';
 
@@ -17,24 +18,28 @@ export function renderAdmissionProgramPage(): string {
   return `
     <main id="main-content" class="proto-hsc">
       <!-- 1. Editorial Admission Program Hero -->
-      <section class="proto-hsc-hero">
+      <section class="proto-hsc-hero proto-ambient-grid">
         <div class="container">
-          <div style="max-width: 780px;">
-            <span class="text-label" style="color: var(--color-teal-dark); display: inline-block; margin-bottom: 10px;">
-              ${c.hero.eyebrow}
-            </span>
-            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
-            <p class="text-lead mb-6" style="color: var(--color-text-secondary); max-width: var(--measure-prose);">
-              ${c.hero.positioning}
-            </p>
-            <div class="flex gap-4 flex-wrap">
-              <a href="/admission?prog=admission" class="btn btn-primary btn-lg" data-route="/admission?prog=admission" ${isBn ? 'lang="bn"' : ''}>
-                ${isBn ? bn.global.applyCta : 'Apply for Admission Batch'} &rarr;
-              </a>
-              <a href="/system" class="btn btn-secondary btn-lg" data-route="/system" ${isBn ? 'lang="bn"' : ''}>
-                ${isBn ? bn.global.exploreSystemCta : 'Explore Our System'}
-              </a>
+          <div class="proto-motif-hero-grid">
+            <div>
+              <span class="text-label" style="color: var(--color-teal-dark); display: inline-block; margin-bottom: 10px;">
+                ${c.hero.eyebrow}
+              </span>
+              <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+              <p class="text-lead mb-6" style="color: var(--color-text-secondary); max-width: var(--measure-prose);">
+                ${c.hero.positioning}
+              </p>
+              <div class="flex gap-4 flex-wrap">
+                <a href="/admission?prog=admission" class="btn btn-primary btn-lg" data-route="/admission?prog=admission" ${isBn ? 'lang="bn"' : ''}>
+                  ${isBn ? bn.global.applyCta : 'Apply for Admission Batch'} &rarr;
+                </a>
+                <a href="/system" class="btn btn-secondary btn-lg" data-route="/system" ${isBn ? 'lang="bn"' : ''}>
+                  ${isBn ? bn.global.exploreSystemCta : 'Explore Our System'}
+                </a>
+              </div>
             </div>
+
+            ${renderScientificMotif('admission-synthesis')}
           </div>
         </div>
       </section>

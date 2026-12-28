@@ -1,0 +1,151 @@
+/* ==========================================================================
+   SCIFINITY SCIENTIFIC MOTIF SYSTEM — LAYER A, B & C STYLESHEET
+   Dedicated stylesheet for shared ambient grids & route-specific motifs
+   ========================================================================== */
+
+/* Layer A: Ambient Global Background Grid (Masked so edges dissolve cleanly) */
+.proto-ambient-grid {
+  position: relative;
+  isolation: isolate;
+}
+
+.proto-ambient-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(22, 54, 107, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 54, 107, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse at 72% 42%, #000 22%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 72% 42%, #000 22%, transparent 78%);
+}
+
+.proto-ambient-grid--gold::before {
+  background-image:
+    linear-gradient(to right, rgba(151, 90, 22, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(151, 90, 22, 0.055) 1px, transparent 1px);
+}
+
+.proto-ambient-grid > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Asymmetric Hero Composition Grid for Wave 1 Routes */
+.proto-motif-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: 40px;
+  align-items: center;
+}
+
+@media (max-width: 959px) {
+  .proto-motif-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.proto-motif-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Layer B: Contextual Route-Specific Motif Frame */
+.proto-motif-frame {
+  width: 100%;
+  max-width: 440px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: 12px 12px 10px;
+  box-shadow: var(--elevation-1);
+  overflow: hidden;
+  pointer-events: none;
+  transition: transform 280ms var(--ease-spring);
+}
+
+.proto-motif-frame--gold {
+  background: #FFFDF7;
+  border-color: rgba(214, 158, 46, 0.42);
+  border-top-color: var(--color-gold-dark);
+}
+
+.proto-motif-frame--compact {
+  max-width: 100%;
+  padding: 10px 10px 8px;
+}
+
+.proto-motif-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.proto-motif-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.proto-motif-frame--gold .proto-motif-caption {
+  border-top-color: rgba(214, 158, 46, 0.25);
+  color: #78350F;
+}
+
+.proto-motif-caption-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-teal);
+  flex-shrink: 0;
+}
+
+.proto-motif-frame--gold .proto-motif-caption-dot {
+  background: var(--color-gold-dark);
+}
+
+/* Layer C: Selective Entry Draw-In (No continuous loops) */
+.proto-motif-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: protoMotifDrawIn 560ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes protoMotifDrawIn {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 959px) {
+  .proto-motif-frame {
+    max-width: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-motif-frame {
+    transition: none !important;
+  }
+  .proto-motif-draw {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
