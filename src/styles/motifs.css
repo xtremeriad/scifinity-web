@@ -1,40 +1,129 @@
 /* ==========================================================================
-   SCIFINITY SCIENTIFIC MOTIF SYSTEM — LAYER A, B & C STYLESHEET
-   Dedicated stylesheet for shared ambient grids & route-specific motifs
+   SCIFINITY SCIENTIFIC BACKGROUND SYSTEM V2 — LAYER A, B & C STYLESHEET
+   Full-page three-layer scientific atmosphere + section compositions
    ========================================================================== */
 
-/* Layer A: Ambient Global Background Grid (Masked so edges dissolve cleanly) */
-.proto-ambient-grid {
+/* Base Section Stacking Context (prevents opaque section occlusion) */
+.proto-bg-section {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
 }
 
+.proto-bg-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Layer A — 5 Calibrated Global Atmosphere Presets */
+.proto-bg-grid--precision::before,
+.proto-bg-grid--dots::before,
+.proto-bg-grid--gold::before,
+.proto-bg-grid--dark::before,
+.proto-bg-grid--quiet::before,
 .proto-ambient-grid::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(22, 54, 107, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 54, 107, 0.045) 1px, transparent 1px);
-  background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(ellipse at 72% 42%, #000 22%, transparent 78%);
-  mask-image: radial-gradient(ellipse at 72% 42%, #000 22%, transparent 78%);
 }
 
+/* Preset 1: Precision Coordinate Grid (28px minor + 140px major axis) */
+.proto-bg-grid--precision::before,
+.proto-ambient-grid::before {
+  background-image:
+    linear-gradient(to right, rgba(22, 54, 107, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 54, 107, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(22, 54, 107, 0.095) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 54, 107, 0.095) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.55) 0%, #000 55%, rgba(0, 0, 0, 0.2) 100%);
+  mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.55) 0%, #000 55%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+/* Preset 2: Coordinate Dot Matrix (Calm reading / alternating bands) */
+.proto-bg-grid--dots::before {
+  background-image: radial-gradient(circle, rgba(8, 126, 139, 0.2) 1.1px, transparent 1.1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, #000 20%, #000 80%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, #000 20%, #000 80%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+/* Preset 3: Achievement Gold Coordinate Grid */
+.proto-bg-grid--gold::before,
 .proto-ambient-grid--gold::before {
   background-image:
-    linear-gradient(to right, rgba(151, 90, 22, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(151, 90, 22, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(151, 90, 22, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(151, 90, 22, 0.075) 1px, transparent 1px),
+    linear-gradient(to right, rgba(151, 90, 22, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(151, 90, 22, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
 }
 
-.proto-ambient-grid > .container {
-  position: relative;
-  z-index: 1;
+/* Preset 4: Dark Blueprint Grid (for .section-dark CTA bands) */
+.proto-bg-grid--dark::before {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.095) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.095) 1px, transparent 1px),
+    linear-gradient(to right, rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 160px 160px, 160px 160px;
 }
 
-/* Asymmetric Hero Composition Grid for Wave 1 Routes */
+/* Preset 5: Quiet Edge-Only Grid (Legal / Form restraint) */
+.proto-bg-grid--quiet::before {
+  background-image: radial-gradient(circle, rgba(22, 54, 107, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.4) 100%);
+  mask-image: radial-gradient(ellipse at 50% 50%, transparent 42%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+/* Layer B — Unboxed Full-Page Section SVG Backgrounds */
+.proto-sec-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.85) 58%, #000 100%);
+  mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.85) 58%, #000 100%);
+}
+
+.proto-sec-bg--dark {
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.42) 0%, #000 72%);
+  mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.42) 0%, #000 72%);
+}
+
+.proto-sec-bg-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Layer C — Selective One-Shot Draw-In (Static fallback when JS unavailable) */
+.proto-bg-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.js-bg-reveal-ready .proto-bg-section:not(.is-bg-visible) .proto-bg-draw {
+  stroke-dashoffset: 100;
+}
+
+.js-bg-reveal-ready .proto-bg-section.is-bg-visible .proto-bg-draw {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile Readability Guard: soften dense background line art on narrow single-column screens */
+@media (max-width: 767px) {
+  .proto-sec-bg {
+    opacity: 0.7;
+  }
+}
+
+/* Asymmetric Hero Composition Grid for Wave 1 / Batch 1 Routes */
 .proto-motif-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
@@ -56,7 +145,7 @@
   min-width: 0;
 }
 
-/* Layer B: Contextual Route-Specific Motif Frame */
+/* Wave 1 Hero Focal Motif Frame (kept for Hero focus alongside full-page Layer A+B) */
 .proto-motif-frame {
   width: 100%;
   max-width: 440px;
@@ -118,7 +207,6 @@
   background: var(--color-gold-dark);
 }
 
-/* Layer C: Selective Entry Draw-In (No continuous loops) */
 .proto-motif-draw {
   stroke-dasharray: 100;
   stroke-dashoffset: 0;
@@ -141,11 +229,202 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .proto-motif-frame {
+  .proto-motif-frame,
+  .js-bg-reveal-ready .proto-bg-section.is-bg-visible .proto-bg-draw {
     transition: none !important;
   }
   .proto-motif-draw {
     animation: none !important;
     stroke-dashoffset: 0 !important;
+  }
+  .js-bg-reveal-ready .proto-bg-section:not(.is-bg-visible) .proto-bg-draw {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   SCIFINITY SCIENTIFIC BACKGROUND SYSTEM V3 — ADDITIVE ATLAS INFRASTRUCTURE
+   Sticky-safe layering: .atlas-section keeps overflow visible so
+   .proto-sticky-rail and .proto-w3-sticky pin reliably; clipping is isolated
+   to the absolute .atlas-plate container.
+   ========================================================================== */
+
+.atlas-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.atlas-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.atlas-plate {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: radial-gradient(ellipse at 42% 48%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.85) 56%, #000 100%);
+  mask-image: radial-gradient(ellipse at 42% 48%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.85) 56%, #000 100%);
+}
+
+.atlas-plate--left-rail {
+  -webkit-mask-image: radial-gradient(ellipse at 65% 50%, rgba(0, 0, 0, 0.26) 0%, #000 70%);
+  mask-image: radial-gradient(ellipse at 65% 50%, rgba(0, 0, 0, 0.26) 0%, #000 70%);
+}
+
+.atlas-plate--dark {
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.40) 0%, #000 72%);
+  mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.40) 0%, #000 72%);
+}
+
+.atlas-plate-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.atlas-plate-svg--mobile {
+  display: none;
+}
+
+.atlas-ui-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+  .atlas-plate {
+    opacity: 0.78;
+  }
+}
+
+@media (max-width: 767px) {
+  .atlas-section {
+    padding-bottom: 116px;
+  }
+
+  .atlas-plate {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    opacity: 0.90;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.62) 48%, #000 72%, #000 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.62) 48%, #000 72%, #000 100%);
+  }
+
+  .atlas-plate--dark {
+    opacity: 0.96;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.72) 48%, #000 72%, #000 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.72) 48%, #000 72%, #000 100%);
+  }
+
+  .atlas-plate--left-rail {
+    justify-content: flex-start;
+  }
+
+  .atlas-plate-svg {
+    width: 210%;
+    max-width: none;
+    height: auto;
+    flex-shrink: 0;
+    transform: translate(8px, 44px);
+  }
+
+  /* Wide-span hero & chemistry curves */
+  .atlas-plate[data-atlas-plate="MTH-06"] .atlas-plate-svg,
+  .atlas-plate[data-atlas-plate="PHY-01"] .atlas-plate-svg,
+  .atlas-plate[data-atlas-plate="PHY-04"] .atlas-plate-svg,
+  .atlas-plate[data-atlas-plate="CHM-05"] .atlas-plate-svg,
+  .atlas-plate[data-atlas-plate="ENG-06"] .atlas-plate-svg {
+    width: 195%;
+    transform: translate(8px, 40px);
+  }
+
+  /* Left-rail plates (PHY-02, PHY-03, ENG-02 already sit lower in viewBox) */
+  .atlas-plate--left-rail .atlas-plate-svg {
+    width: 210%;
+    transform: translate(-18px, 18px);
+  }
+
+  /* Compact right-quadrant plates (CHM-06, ENG-01, ABS-01, etc.) */
+  .atlas-plate[data-atlas-plate="CHM-06"] .atlas-plate-svg,
+  .atlas-plate[data-atlas-plate="CHM-07"] .atlas-plate-svg,
+  .atlas-plate[data-atlas-plate="MTH-07"] .atlas-plate-svg,
+  .atlas-plate[data-atlas-plate="ENG-01"] .atlas-plate-svg,
+  .atlas-plate[data-atlas-plate="ENG-04"] .atlas-plate-svg,
+  .atlas-plate[data-atlas-plate="ENG-05"] .atlas-plate-svg,
+  .atlas-plate[data-atlas-plate="ABS-01"] .atlas-plate-svg {
+    width: 225%;
+    transform: translate(8px, 56px);
+  }
+
+  /* Targeted mobile fixes: CHM-02 (primary), CHM-01, PHY-07, MTH-08 */
+  .atlas-section:has(.atlas-plate[data-atlas-plate="CHM-02"]) {
+    padding-bottom: 152px;
+  }
+  .atlas-plate[data-atlas-plate="CHM-02"] .atlas-plate-svg {
+    width: 255%;
+    transform: translate(16px, 118px);
+  }
+
+  .atlas-section:has(.atlas-plate[data-atlas-plate="CHM-01"]) {
+    padding-bottom: 132px;
+  }
+  .atlas-plate[data-atlas-plate="CHM-01"] .atlas-plate-svg {
+    width: 225%;
+    transform: translate(10px, 84px);
+  }
+
+  .atlas-plate-svg--desktop {
+    display: none;
+  }
+
+  .atlas-plate-svg--mobile {
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  .atlas-section:has(.atlas-plate[data-atlas-plate="PHY-07"]) {
+    padding-bottom: 248px;
+  }
+
+  .atlas-section:has(.atlas-plate[data-atlas-plate="MTH-08"]) {
+    padding-bottom: 254px;
+  }
+
+  /* Section-specific tighter spacing for compact lower-edge plates */
+  .atlas-section:has(.atlas-plate--left-rail),
+  .atlas-section:has(.atlas-plate[data-atlas-plate="ABS-02"]),
+  .atlas-section:has(.atlas-plate[data-atlas-plate="ABS-03"]) {
+    padding-bottom: 92px;
+  }
+}
+
+@media (max-width: 639px) {
+  .atlas-detail {
+    display: none;
+  }
+
+  /* Preserve essential annotations on CHM-02, PHY-07, and MTH-08 below 640px */
+  .atlas-plate[data-atlas-plate="CHM-02"] .atlas-detail,
+  .atlas-plate[data-atlas-plate="PHY-07"] .atlas-detail,
+  .atlas-plate[data-atlas-plate="MTH-08"] .atlas-detail {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-plate,
+  .atlas-plate-svg {
+    transition: none !important;
+    animation: none !important;
   }
 }

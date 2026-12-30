@@ -5,7 +5,9 @@
    ========================================================================== */
 
 import { FINAL_SPRINT_PROGRAM_CONTENT } from '../content/en/programs.ts';
-import { renderScientificMotif } from '../components/motifs/ScientificMotifs.ts';
+import { renderAtlasPlate } from '../components/motifs/atlasRenderer.ts';
+import { PHY_03_INCLINED_PLANE, PHY_04_PROJECTILE_TRAJECTORY, PHY_07_SIMPLE_PENDULUM } from '../components/motifs/domains/physics.ts';
+import { ENG_06_OPTICAL_BENCH } from '../components/motifs/domains/engineering.ts';
 import { BANGLA_CONTENT } from '../content/bn/index.ts';
 import { store } from '../state/store.ts';
 
@@ -17,34 +19,33 @@ export function renderFinalSprintPage(): string {
   return `
     <main id="main-content" class="proto-hsc">
       <!-- 1. Exclusive Achievement Gold Editorial Hero -->
-      <section class="proto-w3-hero proto-w3-hero--gold proto-ambient-grid proto-ambient-grid--gold">
+      <section class="proto-w3-hero proto-w3-hero--gold atlas-section proto-bg-grid--gold">
+        ${renderAtlasPlate(PHY_04_PROJECTILE_TRAJECTORY, { theme: 'gold', placement: 'hero' })}
         <div class="container">
-          <div class="proto-motif-hero-grid">
-            <div>
-              <span class="text-label" style="color: #854D0E; display: inline-block; margin-bottom: 10px;">
-                ${c.hero.eyebrow}
-              </span>
-              <h1 class="text-display mb-4" style="color: #452102;">${c.hero.headline}</h1>
-              <p class="text-lead mb-6" style="color: #582C03; max-width: var(--measure-prose);">
-                ${c.hero.positioning}
-              </p>
-              <div class="flex gap-4 flex-wrap">
-                <a href="/admission" class="btn btn-gold btn-lg" data-route="/admission" ${isBn ? 'lang="bn"' : ''}>
-                  ${isBn ? bn.global.applyCta : 'Apply for Admission'} &rarr;
-                </a>
-                <a href="/programs" class="btn btn-secondary btn-lg" data-route="/programs" ${isBn ? 'lang="bn"' : ''}>
-                  ${isBn ? bn.global.exploreProgramsCta : 'View All Programs'}
-                </a>
-              </div>
+          <div style="max-width: var(--measure-prose);">
+            <span class="text-label" style="color: #854D0E; display: inline-block; margin-bottom: 10px;">
+              ${c.hero.eyebrow}
+            </span>
+            <h1 class="text-display mb-4" style="color: #452102;">${c.hero.headline}</h1>
+            <p class="text-lead mb-6" style="color: #582C03; max-width: var(--measure-prose);">
+              ${c.hero.positioning}
+            </p>
+            <div class="flex gap-4 flex-wrap">
+              <a href="/admission" class="btn btn-gold btn-lg" data-route="/admission" ${isBn ? 'lang="bn"' : ''}>
+                ${isBn ? bn.global.applyCta : 'Apply for Admission'} &rarr;
+              </a>
+              <a href="/programs" class="btn btn-secondary btn-lg" data-route="/programs" ${isBn ? 'lang="bn"' : ''}>
+                ${isBn ? bn.global.exploreProgramsCta : 'View All Programs'}
+              </a>
             </div>
-
-            ${renderScientificMotif('final-sprint-trajectory', { variant: 'gold' })}
           </div>
         </div>
       </section>
 
       <!-- 2. Key Focus Areas (Hairline Editorial Index with Gold Accents) -->
-      <section class="proto-section" style="background: #FFFFFF;">
+      <section class="proto-section atlas-section proto-bg-grid--dots" style="background: #FFFFFF;">
+        ${renderAtlasPlate(PHY_03_INCLINED_PLANE, { theme: 'light', placement: 'left-rail' })}
+        ${renderAtlasPlate(PHY_07_SIMPLE_PENDULUM, { theme: 'light', placement: 'section' })}
         <div class="container">
           <div class="proto-editorial-split">
             <div class="proto-sticky-rail">
@@ -71,7 +72,8 @@ export function renderFinalSprintPage(): string {
       </section>
 
       <!-- 3. Final Conversion Band -->
-      <section class="proto-section section-dark text-center" style="background: linear-gradient(180deg, #0D1B36 0%, #081020 100%);">
+      <section class="proto-section section-dark text-center atlas-section proto-bg-grid--dark" style="background: linear-gradient(180deg, #0D1B36 0%, #081020 100%);">
+        ${renderAtlasPlate(ENG_06_OPTICAL_BENCH, { theme: 'dark', placement: 'section' })}
         <div class="container container-narrow">
           <h2 class="text-h2 mb-4" style="color: #FFFFFF;">${c.hero.headline}</h2>
           <p class="text-lead mb-6 mx-auto" style="color: #CBD5E1; max-width: 600px;">

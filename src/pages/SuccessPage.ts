@@ -7,7 +7,11 @@
 import { SUCCESS_CONTENT } from '../content/en/success.ts';
 import { SCIFINITY_OWNER_DATA } from '../content/placeholders.ts';
 import { renderStatusBadge } from '../components/global/StatusBadge.ts';
-import { renderScientificMotif } from '../components/motifs/ScientificMotifs.ts';
+import { renderAtlasPlate } from '../components/motifs/atlasRenderer.ts';
+import { MTH_02_CIRCLE_THEOREM, MTH_04_RIEMANN_INTEGRAL, MTH_08_GEOMETRIC_SERIES } from '../components/motifs/domains/math.ts';
+import { CHM_07_TITRATION_CURVE } from '../components/motifs/domains/chemistry.ts';
+import { ENG_02_VERNIER_SCALE, ENG_04_LISSAJOUS_FIGURE } from '../components/motifs/domains/engineering.ts';
+import { ABS_03_GEODESIC_DOME } from '../components/motifs/domains/abstract.ts';
 
 export function renderSuccessPage(): string {
   const c = SUCCESS_CONTENT;
@@ -18,20 +22,18 @@ export function renderSuccessPage(): string {
       <!-- ==================================================================
            1. Editorial Hero
            ================================================================== -->
-      <section class="proto-w3-hero proto-ambient-grid">
+      <section class="proto-w3-hero atlas-section proto-bg-grid--precision">
+        ${renderAtlasPlate(MTH_04_RIEMANN_INTEGRAL, { theme: 'light', placement: 'hero' })}
+        ${renderAtlasPlate(CHM_07_TITRATION_CURVE, { theme: 'light', placement: 'left-rail' })}
         <div class="container">
-          <div class="proto-motif-hero-grid">
-            <div>
-              <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 10px;">
-                ${c.hero.eyebrow}
-              </span>
-              <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
-              <p class="text-lead proto-w3-prose mb-0" style="color: var(--color-text-secondary);">
-                ${c.hero.supporting}
-              </p>
-            </div>
-
-            ${renderScientificMotif('success-mastery-curve')}
+          <div style="max-width: var(--measure-prose);">
+            <span class="text-label" style="color: var(--color-teal-dark); display: block; margin-bottom: 10px;">
+              ${c.hero.eyebrow}
+            </span>
+            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+            <p class="text-lead proto-w3-prose mb-0" style="color: var(--color-text-secondary);">
+              ${c.hero.supporting}
+            </p>
           </div>
         </div>
       </section>
@@ -39,7 +41,8 @@ export function renderSuccessPage(): string {
       <!-- ==================================================================
            2. Six Dimensions of Real Student Mastery (3x2 Hairline Matrix)
            ================================================================== -->
-      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section atlas-section proto-bg-grid--dots" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+        ${renderAtlasPlate(MTH_02_CIRCLE_THEOREM, { theme: 'light', placement: 'section' })}
         <div class="container">
           <div class="proto-w3-prose mb-8">
             <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 8px;">
@@ -63,7 +66,8 @@ export function renderSuccessPage(): string {
       <!-- ==================================================================
            3. Evidence Framework (5-Step Ledger)
            ================================================================== -->
-      <section class="proto-section" style="background: #FAFBFD; border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section atlas-section proto-bg-grid--precision" style="background: #FAFBFD; border-bottom: 1px solid var(--color-border);">
+        ${renderAtlasPlate(ENG_02_VERNIER_SCALE, { theme: 'light', placement: 'left-rail' })}
         <div class="container">
           <div class="proto-w3-split">
             <div class="proto-w3-sticky">
@@ -91,7 +95,8 @@ export function renderSuccessPage(): string {
       <!-- ==================================================================
            4. Institutional Integrity Charter (COMING_SOON & [PLACEHOLDER])
            ================================================================== -->
-      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section atlas-section proto-bg-grid--dots" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+        ${renderAtlasPlate(MTH_08_GEOMETRIC_SERIES, { theme: 'light', placement: 'section' })}
         <div class="container">
           <div class="proto-success-charter">
             <div class="flex items-center gap-3 flex-wrap mb-3">
@@ -115,7 +120,8 @@ export function renderSuccessPage(): string {
       <!-- ==================================================================
            5. Guardian Perspective (3-Column Hairline Strip)
            ================================================================== -->
-      <section class="proto-section" style="background: #FAFBFD;">
+      <section class="proto-section atlas-section proto-bg-grid--precision" style="background: #FAFBFD;">
+        ${renderAtlasPlate(ENG_04_LISSAJOUS_FIGURE, { theme: 'light', placement: 'section' })}
         <div class="container">
           <div class="proto-w3-prose mb-8">
             <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 8px;">
@@ -139,7 +145,8 @@ export function renderSuccessPage(): string {
       <!-- ==================================================================
            6. Final Dark CTA
            ================================================================== -->
-      <section class="proto-section section-dark text-center">
+      <section class="proto-section section-dark text-center atlas-section proto-bg-grid--dark">
+        ${renderAtlasPlate(ABS_03_GEODESIC_DOME, { theme: 'dark', placement: 'section' })}
         <div class="container container-narrow">
           <h2 class="text-h2 mb-5" style="color: #FFFFFF;">${c.cta.headline}</h2>
           <div class="flex gap-4 justify-center flex-wrap">

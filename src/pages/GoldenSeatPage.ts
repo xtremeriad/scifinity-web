@@ -5,7 +5,10 @@
    ========================================================================== */
 
 import { GOLDEN_SEAT_CONTENT } from '../content/en/golden-seat.ts';
-import { renderScientificMotif } from '../components/motifs/ScientificMotifs.ts';
+import { renderAtlasPlate, renderInlineIcon } from '../components/motifs/atlasRenderer.ts';
+import { MTH_02_CIRCLE_THEOREM, MTH_06_GOLDEN_SPIRAL } from '../components/motifs/domains/math.ts';
+import { ENG_02_VERNIER_SCALE } from '../components/motifs/domains/engineering.ts';
+import { ABS_01_ISOMETRIC_BLUEPRINT, ABS_02_KNOWLEDGE_GRAPH } from '../components/motifs/domains/abstract.ts';
 
 export function renderGoldenSeatPage(): string {
   const c = GOLDEN_SEAT_CONTENT;
@@ -15,28 +18,25 @@ export function renderGoldenSeatPage(): string {
       <!-- ==================================================================
            1. Gold Fellowship Hero
            ================================================================== -->
-      <section class="proto-w3-hero proto-w3-hero--gold proto-ambient-grid proto-ambient-grid--gold">
+      <section class="proto-w3-hero proto-w3-hero--gold atlas-section proto-bg-grid--gold">
+        ${renderAtlasPlate(MTH_06_GOLDEN_SPIRAL, { theme: 'gold', placement: 'hero' })}
         <div class="container">
-          <div class="proto-motif-hero-grid">
-            <div>
-              <span class="text-label" style="color: #78350F; display: block; margin-bottom: 10px;">
-                ${c.hero.eyebrow}
-              </span>
-              <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
-              <p class="text-lead proto-w3-prose mb-6" style="color: var(--color-text-secondary);">
-                ${c.hero.supporting}
-              </p>
-              <div class="flex gap-3 flex-wrap">
-                <a href="/admission?type=golden-seat" class="btn btn-gold btn-lg" data-route="/admission">
-                  Apply for the Golden Seat &rarr;
-                </a>
-                <a href="/admission?type=nomination" class="btn btn-secondary btn-lg" data-route="/admission">
-                  Nominate a Peer
-                </a>
-              </div>
+          <div style="max-width: var(--measure-prose);">
+            <span class="text-label" style="color: #78350F; display: block; margin-bottom: 10px;">
+              ${c.hero.eyebrow}
+            </span>
+            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+            <p class="text-lead proto-w3-prose mb-6" style="color: var(--color-text-secondary);">
+              ${c.hero.supporting}
+            </p>
+            <div class="flex gap-3 flex-wrap">
+              <a href="/admission?type=golden-seat" class="btn btn-gold btn-lg" data-route="/admission">
+                Apply for the Golden Seat &rarr;
+              </a>
+              <a href="/admission?type=nomination" class="btn btn-secondary btn-lg" data-route="/admission">
+                Nominate a Peer
+              </a>
             </div>
-
-            ${renderScientificMotif('golden-seat-locus', { variant: 'gold' })}
           </div>
         </div>
       </section>
@@ -44,7 +44,8 @@ export function renderGoldenSeatPage(): string {
       <!-- ==================================================================
            2. Eligibility & Mindset (2x2 Gold Hairline Criteria Ledger)
            ================================================================== -->
-      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section atlas-section proto-bg-grid--dots" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+        ${renderAtlasPlate(MTH_02_CIRCLE_THEOREM, { theme: 'light', placement: 'section' })}
         <div class="container">
           <div class="proto-w3-prose mb-8">
             <span class="text-label" style="color: #78350F; display: block; margin-bottom: 8px;">
@@ -69,7 +70,8 @@ export function renderGoldenSeatPage(): string {
       <!-- ==================================================================
            3. Two Pathways to the Golden Seat (Diptych)
            ================================================================== -->
-      <section class="proto-section" style="background: #FAFBFD; border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section atlas-section proto-bg-grid--precision" style="background: #FAFBFD; border-bottom: 1px solid var(--color-border);">
+        ${renderAtlasPlate(ABS_02_KNOWLEDGE_GRAPH, { theme: 'light', placement: 'section' })}
         <div class="container">
           <div class="proto-w3-prose mb-8">
             <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 8px;">
@@ -100,7 +102,8 @@ export function renderGoldenSeatPage(): string {
       <!-- ==================================================================
            4. Application Schedule, Evaluation & Coverage (3-Column Strip)
            ================================================================== -->
-      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section atlas-section proto-bg-grid--dots" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+        ${renderAtlasPlate(ENG_02_VERNIER_SCALE, { theme: 'light', placement: 'left-rail' })}
         <div class="container">
           <div class="proto-w3-grid-3">
             <div class="proto-w3-ruled-item proto-w3-ruled-item--navy">
@@ -133,7 +136,8 @@ export function renderGoldenSeatPage(): string {
       <!-- ==================================================================
            5. Accountability & Approved Continuation Criteria (Charter)
            ================================================================== -->
-      <section class="proto-section" style="background: #FAFBFD;">
+      <section class="proto-section atlas-section proto-bg-grid--gold" style="background: #FAFBFD;">
+        ${renderAtlasPlate(MTH_06_GOLDEN_SPIRAL, { theme: 'gold', placement: 'section' })}
         <div class="container">
           <div class="proto-gs-charter" style="max-width: 820px; margin: 0 auto;">
             <span class="text-label" style="color: #78350F; display: block; margin-bottom: 8px;">
@@ -146,7 +150,7 @@ export function renderGoldenSeatPage(): string {
             <ul class="flex flex-col gap-3" style="list-style: none; padding: 0; margin: 0;">
               ${c.accountability.criteria.map(crit => `
                 <li class="flex items-start gap-3" style="font-size: 15px; color: #451A03; line-height: 1.6;">
-                  <span style="font-weight: 800; color: #78350F; font-size: 16px; line-height: 1.4;" aria-hidden="true">&#10022;</span>
+                  <span style="padding-top: 3px;" aria-hidden="true">${renderInlineIcon('star', '#78350F')}</span>
                   <span>${crit}</span>
                 </li>
               `).join('')}
@@ -158,7 +162,8 @@ export function renderGoldenSeatPage(): string {
       <!-- ==================================================================
            6. Final Dark CTA
            ================================================================== -->
-      <section class="proto-section section-dark text-center">
+      <section class="proto-section section-dark text-center atlas-section proto-bg-grid--dark">
+        ${renderAtlasPlate(ABS_01_ISOMETRIC_BLUEPRINT, { theme: 'dark', placement: 'section' })}
         <div class="container container-narrow">
           <h2 class="text-h2 mb-5" style="color: #FFFFFF;">${c.cta.headline}</h2>
           <div class="flex gap-4 justify-center flex-wrap">

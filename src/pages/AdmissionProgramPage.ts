@@ -6,7 +6,11 @@
 
 import { ADMISSION_PROGRAM_CONTENT } from '../content/en/programs.ts';
 import { renderSystemBridgeExperience, bindSystemBridgeEvents } from '../components/signature/TenMinuteBridge.ts';
-import { renderScientificMotif } from '../components/motifs/ScientificMotifs.ts';
+import { renderAtlasPlate } from '../components/motifs/atlasRenderer.ts';
+import { MTH_07_ARGAND_PLANE } from '../components/motifs/domains/math.ts';
+import { PHY_01_PRISM_DISPERSION, PHY_02_DOUBLE_SLIT } from '../components/motifs/domains/physics.ts';
+import { CHM_01_BENZENE_SP3, CHM_02_TETRAHEDRAL_SP3, CHM_05_REACTION_ENERGY } from '../components/motifs/domains/chemistry.ts';
+import { ENG_01_WHEATSTONE_BRIDGE } from '../components/motifs/domains/engineering.ts';
 import { BANGLA_CONTENT } from '../content/bn/index.ts';
 import { store } from '../state/store.ts';
 
@@ -18,34 +22,34 @@ export function renderAdmissionProgramPage(): string {
   return `
     <main id="main-content" class="proto-hsc">
       <!-- 1. Editorial Admission Program Hero -->
-      <section class="proto-hsc-hero proto-ambient-grid">
+      <section class="proto-hsc-hero atlas-section proto-bg-grid--precision">
+        ${renderAtlasPlate(PHY_01_PRISM_DISPERSION, { theme: 'light', placement: 'hero' })}
+        ${renderAtlasPlate(MTH_07_ARGAND_PLANE, { theme: 'light', placement: 'left-rail' })}
         <div class="container">
-          <div class="proto-motif-hero-grid">
-            <div>
-              <span class="text-label" style="color: var(--color-teal-dark); display: inline-block; margin-bottom: 10px;">
-                ${c.hero.eyebrow}
-              </span>
-              <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
-              <p class="text-lead mb-6" style="color: var(--color-text-secondary); max-width: var(--measure-prose);">
-                ${c.hero.positioning}
-              </p>
-              <div class="flex gap-4 flex-wrap">
-                <a href="/admission?prog=admission" class="btn btn-primary btn-lg" data-route="/admission?prog=admission" ${isBn ? 'lang="bn"' : ''}>
-                  ${isBn ? bn.global.applyCta : 'Apply for Admission Batch'} &rarr;
-                </a>
-                <a href="/system" class="btn btn-secondary btn-lg" data-route="/system" ${isBn ? 'lang="bn"' : ''}>
-                  ${isBn ? bn.global.exploreSystemCta : 'Explore Our System'}
-                </a>
-              </div>
+          <div style="max-width: var(--measure-prose);">
+            <span class="text-label" style="color: var(--color-teal-dark); display: inline-block; margin-bottom: 10px;">
+              ${c.hero.eyebrow}
+            </span>
+            <h1 class="text-display mb-4" style="color: var(--color-ink);">${c.hero.headline}</h1>
+            <p class="text-lead mb-6" style="color: var(--color-text-secondary); max-width: var(--measure-prose);">
+              ${c.hero.positioning}
+            </p>
+            <div class="flex gap-4 flex-wrap">
+              <a href="/admission?prog=admission" class="btn btn-primary btn-lg" data-route="/admission?prog=admission" ${isBn ? 'lang="bn"' : ''}>
+                ${isBn ? bn.global.applyCta : 'Apply for Admission Batch'} &rarr;
+              </a>
+              <a href="/system" class="btn btn-secondary btn-lg" data-route="/system" ${isBn ? 'lang="bn"' : ''}>
+                ${isBn ? bn.global.exploreSystemCta : 'Explore Our System'}
+              </a>
             </div>
-
-            ${renderScientificMotif('admission-synthesis')}
           </div>
         </div>
       </section>
 
       <!-- 2. Subjects Mentored at Admission Depth + Foundation vs Shortcuts -->
-      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section atlas-section proto-bg-grid--dots" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+        ${renderAtlasPlate(CHM_01_BENZENE_SP3, { theme: 'light', placement: 'left-rail' })}
+        ${renderAtlasPlate(CHM_02_TETRAHEDRAL_SP3, { theme: 'light', placement: 'section' })}
         <div class="container">
           <div style="max-width: var(--measure-prose); margin-bottom: 28px;">
             <span class="text-label" style="color: var(--color-navy);">ENGINEERING &amp; A-UNIT PREPARATION</span>
@@ -75,7 +79,8 @@ export function renderAdmissionProgramPage(): string {
       </section>
 
       <!-- 3. Interactive 10-Minute Bridge in Admission Context -->
-      <section class="proto-section">
+      <section class="proto-section atlas-section proto-bg-grid--precision">
+        ${renderAtlasPlate(PHY_02_DOUBLE_SLIT, { theme: 'light', placement: 'left-rail' })}
         <div class="container">
           <div style="max-width: var(--measure-prose);">
             <span class="text-label" style="color: var(--color-purple);">CONTINUOUS INTEGRATION</span>
@@ -86,7 +91,8 @@ export function renderAdmissionProgramPage(): string {
       </section>
 
       <!-- 4. Vault Resources Integration -->
-      <section class="proto-section" style="background: #FFFFFF; border-top: 1px solid var(--color-border);">
+      <section class="proto-section atlas-section proto-bg-grid--dots" style="background: #FFFFFF; border-top: 1px solid var(--color-border);">
+        ${renderAtlasPlate(CHM_05_REACTION_ENERGY, { theme: 'light', placement: 'section' })}
         <div class="container">
           <div style="max-width: 820px; border-left: 3.5px solid var(--color-teal); padding-left: 24px;">
             <div class="flex items-center justify-between flex-wrap gap-4 mb-3">
@@ -105,7 +111,8 @@ export function renderAdmissionProgramPage(): string {
       </section>
 
       <!-- 5. Final CTA -->
-      <section class="proto-section section-dark text-center" style="background: linear-gradient(180deg, #0D1B36 0%, #081020 100%);">
+      <section class="proto-section section-dark text-center atlas-section proto-bg-grid--dark" style="background: linear-gradient(180deg, #0D1B36 0%, #081020 100%);">
+        ${renderAtlasPlate(ENG_01_WHEATSTONE_BRIDGE, { theme: 'dark', placement: 'section' })}
         <div class="container container-narrow">
           <h2 class="text-h2 mb-4" style="color: #FFFFFF;">Prepare with First-Principles Clarity</h2>
           <p class="text-lead mb-6 mx-auto" style="color: #CBD5E1; max-width: 600px;">Apply for an upcoming Admission Test cohort.</p>
@@ -124,5 +131,8 @@ export function renderAdmissionProgramPage(): string {
 }
 
 export function bindAdmissionProgramEvents(): () => void {
-  return bindSystemBridgeEvents();
+  const cleanBridge = bindSystemBridgeEvents();
+  return () => {
+    cleanBridge();
+  };
 }

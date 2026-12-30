@@ -11,7 +11,11 @@ import {
   FINAL_SPRINT_PROGRAM_CONTENT
 } from '../content/en/programs.ts';
 import { BATCHES } from '../content/site-config.ts';
-import { renderScientificMotif } from '../components/motifs/ScientificMotifs.ts';
+import { renderAtlasPlate } from '../components/motifs/atlasRenderer.ts';
+import { MTH_01_UNIT_CIRCLE_CONIC, MTH_04_RIEMANN_INTEGRAL } from '../components/motifs/domains/math.ts';
+import { ENG_05_CANTILEVER_BEAM } from '../components/motifs/domains/engineering.ts';
+import { CHM_06_FCC_LATTICE } from '../components/motifs/domains/chemistry.ts';
+import { ABS_01_ISOMETRIC_BLUEPRINT, ABS_02_KNOWLEDGE_GRAPH } from '../components/motifs/domains/abstract.ts';
 
 interface TrackEntry {
   id: 'ssc' | 'hsc' | 'admission' | 'final-sprint';
@@ -80,7 +84,8 @@ export function renderProgramsPage(): string {
   return `
     <main id="main-content" class="proto-programs">
       <!-- 1. Editorial Hero + Pedagogical Logic -->
-      <section class="proto-adm-hero proto-ambient-grid">
+      <section class="proto-adm-hero atlas-section proto-bg-grid--precision">
+        ${renderAtlasPlate(MTH_01_UNIT_CIRCLE_CONIC, { theme: 'light', placement: 'hero' })}
         <div class="container">
           <div class="proto-adm-hero-grid">
             <div>
@@ -94,7 +99,6 @@ export function renderProgramsPage(): string {
             </div>
 
             <div class="proto-motif-rail">
-              ${renderScientificMotif('programs-tri-track', { compact: true })}
               <div class="proto-adm-mindset">
                 <span class="text-label" style="color: var(--color-navy); display: block; margin-bottom: 6px;">STRUCTURE &amp; RIGOR</span>
                 <h2 class="text-h3 mb-2" style="color: var(--color-ink); font-size: 20px;">${c.pedagogicalLogic.headline}</h2>
@@ -106,7 +110,8 @@ export function renderProgramsPage(): string {
       </section>
 
       <!-- 2. Interactive Track Comparison Matrix -->
-      <section class="proto-section" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+      <section class="proto-section atlas-section proto-bg-grid--dots" style="background: #FFFFFF; border-bottom: 1px solid var(--color-border);">
+        ${renderAtlasPlate(MTH_04_RIEMANN_INTEGRAL, { theme: 'light', placement: 'section' })}
         <div class="container" id="protoTrackMatrix">
           <div style="max-width: var(--measure-prose); margin-bottom: 20px;">
             <span class="text-label" style="color: var(--color-navy);">ACADEMIC OFFERINGS</span>
@@ -162,7 +167,9 @@ export function renderProgramsPage(): string {
       </section>
 
       <!-- 3. Small Batch Architecture & Campus Schedules -->
-      <section class="proto-section">
+      <section class="proto-section atlas-section proto-bg-grid--precision">
+        ${renderAtlasPlate(ENG_05_CANTILEVER_BEAM, { theme: 'light', placement: 'left-rail' })}
+        ${renderAtlasPlate(CHM_06_FCC_LATTICE, { theme: 'light', placement: 'section' })}
         <div class="container">
           <div style="max-width: var(--measure-prose); margin-bottom: 24px;">
             <span class="text-label" style="color: var(--color-teal-dark);">COACHING INTEGRITY</span>
@@ -199,7 +206,8 @@ export function renderProgramsPage(): string {
       </section>
 
       <!-- 4. Adyanta Ecosystem Distinction -->
-      <section class="proto-section" style="background: #FFFFFF; border-top: 1px solid var(--color-border);">
+      <section class="proto-section atlas-section proto-bg-grid--dots" style="background: #FFFFFF; border-top: 1px solid var(--color-border);">
+        ${renderAtlasPlate(ABS_02_KNOWLEDGE_GRAPH, { theme: 'light', placement: 'section' })}
         <div class="container">
           <div style="max-width: 780px; border-left: 3.5px solid var(--color-purple); padding-left: 24px;">
             <span class="text-label" style="color: var(--color-purple);">PUBLISHING ECOSYSTEM &bull; SEPARATE BUSINESS</span>
@@ -210,7 +218,8 @@ export function renderProgramsPage(): string {
       </section>
 
       <!-- 5. Final CTA -->
-      <section class="proto-section section-dark text-center" style="background: linear-gradient(180deg, #0D1B36 0%, #081020 100%);">
+      <section class="proto-section section-dark text-center atlas-section proto-bg-grid--dark" style="background: linear-gradient(180deg, #0D1B36 0%, #081020 100%);">
+        ${renderAtlasPlate(ABS_01_ISOMETRIC_BLUEPRINT, { theme: 'dark', placement: 'section' })}
         <div class="container container-narrow">
           <h2 class="text-h2 mb-4" style="color: #FFFFFF;">Ready to Experience Conceptual Learning?</h2>
           <p class="text-lead mb-6 mx-auto" style="color: #CBD5E1; max-width: 600px;">Apply for an upcoming batch in Uttara or Patuatuli.</p>
